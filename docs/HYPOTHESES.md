@@ -5,7 +5,7 @@ The code that evaluates them is `lab/analysis/analyze.py` (function `hypotheses`
 
 | Date committed | By | Commit hash |
 |---|---|---|
-| *(fill in)* | | |
+| 2026-12-05 16:43 UTC | Elvis Murati | 53a347449ad729b169f0fc7fd431d8eebb3b6f49 |
 
 ## Research questions
 
