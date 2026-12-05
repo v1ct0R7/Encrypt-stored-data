@@ -1,0 +1,105 @@
+% References for the T4-A paper. Every entry marked [verified] was looked up on the publisher/venue/indexing page on 2026-11-15
+% (title, authors, venue, year, pages). Entries from the lecturer's core-literature list are marked [core].
+% BEFORE YOU CITE a paper in a sentence, READ ITS ABSTRACT AT LEAST: the sentences in the paper describe each study in one line,
+% and you must be able to defend that line in the oral defence.
+
+% ---------------------------------------------------------------- peer-reviewed, 2019 or later (the rubric needs >= 5)
+% [verified] doi.org/10.1145/3318464.3386141
+@inproceedings{antonopoulos2020,
+  author    = {Antonopoulos, Panagiotis and Arasu, Arvind and Singh, Kunal D. and Eguro, Ken and Gupta, Nitish and Jain, Rajat and Kaushik, Raghav and Kodavalla, Hanuma and Kossmann, Donald and Ogg, Nikolas and Ramamurthy, Ravi and Szymaszek, Jakub and Trimmer, Jeffrey and Vaswani, Kapil and Venkatesan, Ramarathnam and Zwilling, Mike},
+  title     = {{Azure SQL} Database Always Encrypted},
+  booktitle = {Proc. 2020 ACM SIGMOD Int. Conf. Management of Data},
+  year      = {2020}, pages = {1511--1525}, doi = {10.1145/3318464.3386141}
+}
+% [verified] doi 10.2478/popets-2019-0052
+@article{vinayagamurthy2019,
+  author  = {Vinayagamurthy, Dhinakaran and Gribov, Alexey and Gorbunov, Sergey},
+  title   = {{StealthDB}: a Scalable Encrypted Database with Full {SQL} Query Support},
+  journal = {Proc. Privacy Enhancing Technologies}, volume = {2019}, number = {3}, pages = {370--388}, year = {2019},
+  doi     = {10.2478/popets-2019-0052}
+}
+% [verified] doi 10.3390/cryptography9040077
+@article{carvalho2025,
+  author  = {Carvalho, M{\'a}rcio and S{\'a}, Filipe and Bernardino, Jorge},
+  title   = {Evaluation of the Impact of {AES} Encryption on Query Read Performance Across {Oracle}, {MySQL}, and {SQL Server} Databases},
+  journal = {Cryptography}, volume = {9}, number = {4}, pages = {77}, year = {2025}, doi = {10.3390/cryptography9040077}
+}
+% [verified] EPiC Series in Computing, vol. 82, pp. 122-130
+@inproceedings{daoud2022,
+  author    = {Daoud, Luka and Huen, Hingkwan},
+  title     = {Performance Study of Software-based Encrypting Data at Rest},
+  booktitle = {Proc. 37th Int. Conf. Computers and Their Applications (CATA)},
+  series    = {EPiC Series in Computing}, volume = {82}, pages = {122--130}, year = {2022}
+}
+% [verified] doi 10.1007/s10664-019-09681-1
+@article{laaber2019,
+  author  = {Laaber, Christoph and Scheuner, Joel and Leitner, Philipp},
+  title   = {Software microbenchmarking in the cloud. {How} bad is it really?},
+  journal = {Empirical Software Engineering}, volume = {24}, number = {4}, pages = {2469--2508}, year = {2019},
+  doi     = {10.1007/s10664-019-09681-1}
+}
+% [verified] ICPE '20, pp. 100-107 (DOI not checked: add it from the ACM page)
+@inproceedings{bulej2020,
+  author    = {Bulej, Lubom{\'i}r and Hork{\'y}, Vojt{\v{e}}ch and T{\r{u}}ma, Petr and Farquet, Fran{\c{c}}ois and Prokopec, Aleksandar},
+  title     = {Duet Benchmarking: Improving Measurement Accuracy in the Cloud},
+  booktitle = {Proc. ACM/SPEC Int. Conf. Performance Engineering (ICPE '20)},
+  address   = {Edmonton, AB, Canada}, pages = {100--107}, year = {2020}
+}
+
+% ---------------------------------------------------------------- other prior work (not peer-reviewed: thesis, vendor white paper)
+% [verified] diva-portal / uppsatser.se record; only the abstract was read
+@mastersthesis{istifan2022,
+  author = {Istifan, Stewart and Makovac, Mattias},
+  title  = {Performance benchmarking of data-at-rest encryption in relational databases},
+  school = {University of Sk{\"o}vde}, type = {Bachelor's thesis}, year = {2022}, note = {urn:nbn:se:his:diva-21309}
+}
+% [verified] vendor white paper (pg_tde 2.2.2); authors/date not stated in the PDF
+@techreport{percona2026,
+  author      = {{Percona}},
+  title       = {The Performance Cost of Transparent Data Encryption in {PostgreSQL}},
+  institution = {Percona LLC}, type = {White paper}, year = {2026},
+  note        = {Available: https://learn.percona.com/hubfs/Resource/Whitepaper/The-Performance-Cost-of-Transparent-Data-Encryption-in-PostgreSQL.pdf}
+}
+
+% ---------------------------------------------------------------- core literature of the assignment [core]
+@article{saltzer1975,
+  author  = {Saltzer, Jerome H. and Schroeder, Michael D.},
+  title   = {The protection of information in computer systems},
+  journal = {Proceedings of the IEEE}, volume = {63}, number = {9}, pages = {1278--1308}, year = {1975}
+}
+@techreport{nist80053,
+  author = {{Joint Task Force}}, title = {Security and Privacy Controls for Information Systems and Organizations},
+  institution = {NIST}, number = {SP 800-53 Rev. 5}, year = {2020}, doi = {10.6028/NIST.SP.800-53r5}
+}
+@techreport{nist800218,
+  author = {Souppaya, Murugiah and Scarfone, Karen and Dodson, Donna}, title = {Secure Software Development Framework ({SSDF}) Version 1.1},
+  institution = {NIST}, number = {SP 800-218}, year = {2022}, doi = {10.6028/NIST.SP.800-218}
+}
+@misc{owaspdbcs,
+  author = {{OWASP Foundation}}, title = {Database Security Cheat Sheet},
+  howpublished = {\url{https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html}}, note = {Accessed: Nov. 2026}
+}
+@misc{cis,
+  author = {{Center for Internet Security}}, title = {{CIS} Benchmarks ({PostgreSQL}, {MySQL}, {MariaDB}, {Docker})},
+  howpublished = {\url{https://www.cisecurity.org/cis-benchmarks}}, note = {Accessed: Nov. 2026}
+}
+@misc{cwe,
+  author = {{MITRE}}, title = {Common Weakness Enumeration ({CWE})}, howpublished = {\url{https://cwe.mitre.org/}}, note = {Accessed: Nov. 2026}
+}
+@misc{gdpr,
+  author = {{European Parliament and Council}}, title = {Regulation ({EU}) 2016/679 (General Data Protection Regulation), Arts. 5, 25, 32},
+  howpublished = {\url{https://eur-lex.europa.eu/eli/reg/2016/679/oj}}, year = {2016}
+}
+@misc{pgbackup,
+  author = {{PostgreSQL Global Development Group}}, title = {{PostgreSQL} Documentation: Backup and Restore},
+  howpublished = {\url{https://www.postgresql.org/docs/current/backup.html}}, note = {Accessed: Nov. 2026}
+}
+@misc{pgcryptodoc,
+  author = {{PostgreSQL Global Development Group}}, title = {{PostgreSQL} Documentation: {F.26} pgcrypto},
+  howpublished = {\url{https://www.postgresql.org/docs/current/interactive/pgcrypto.html}}, note = {Accessed: Nov. 2026}
+}
+@misc{mariadbear,
+  author = {{MariaDB Foundation / MariaDB plc}}, title = {{MariaDB} Documentation: Data-at-Rest Encryption Overview},
+  howpublished = {\url{https://mariadb.com/docs/server/security/securing-mariadb/encryption/data-at-rest-encryption/data-at-rest-encryption-overview}},
+  note = {Accessed: Nov. 2026}
+}

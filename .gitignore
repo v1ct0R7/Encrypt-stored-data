@@ -1,0 +1,17 @@
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+# Python
+__pycache__/
+# Throw-away synthetic secrets and rehearsal output (see lab/.gitignore)
+lab/secrets/
+lab/results/smoke/
+lab/tests/synthetic/
+lab/results/tmp_backup/

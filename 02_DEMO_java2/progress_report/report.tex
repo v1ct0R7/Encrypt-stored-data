@@ -1,0 +1,61 @@
+% =============================================================================================================
+% T4-A progress report for the Demo (2 pages, IEEE format).  Compile: latexmk -pdf report.tex
+% Numbers come ONLY from  make analyze-demo  (-> generated/*.tex, figures/*.pdf).  Red text = fill in after the demo measurements.
+% Rubric: RQ + hypotheses + metrics (2) | working lab (2) | real first measurements + >= 6 sources, >= 3 peer-reviewed (2).
+% =============================================================================================================
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\TBD}[1]{\textcolor{red}{[TBD: #1]}}
+\newcommand{\gen}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1.tex}}{\TBD{run \texttt{make analyze-demo} to create generated/#1.tex}}}
+\newcommand{\fig}[2]{\IfFileExists{figures/#1.pdf}{\includegraphics[width=#2]{figures/#1.pdf}}{\fbox{\parbox{0.9\linewidth}{\TBD{figure #1 comes from \texttt{make analyze-demo}}}}}}
+\newcommand{\pp}{\,\mathrm{pp}}
+
+\begin{document}
+\title{T4-A Progress Report: What Does Encryption at Rest Really Cost?}
+\author{\IEEEauthorblockN{\TBD{Student 1}, \TBD{Student 2}}\IEEEauthorblockA{MSc Cybersecurity -- Software and Database Security, group research assignment, topic T4-A, Demo (end of Week 2)}}
+\maketitle
+
+\begin{abstract}
+We compare the cost and the threat coverage of disk-level (LUKS), DBMS-level (MariaDB) and column-level (\texttt{pgcrypto}) encryption at rest on one VM and one workload.
+This report states the adapted research questions and pre-registered hypotheses, the lab, and the first real measurements (PostgreSQL, in-RAM data, two repetitions).
+\end{abstract}
+
+\section{Research questions and hypotheses}
+\textbf{RQ1} Throughput/latency overhead of LUKS, MariaDB native encryption and \texttt{pgcrypto}. \textbf{RQ2} How it scales with data size (in RAM vs.\ $>$ RAM) and read/write mix (90/50\,\% reads). \textbf{RQ3} Which threats (stolen disk, logical/physical backup, privileged DBA) each option really stops.
+Hypotheses were committed to Git before the first measurement (\TBD{commit hash, date}). With \emph{overhead} $=1-\overline{\mathrm{TPS}}_{cfg}/\overline{\mathrm{TPS}}_{plain}$ (same DBMS) and the upper bound of a 95\,\% bootstrap CI:
+\textbf{H1.1} LUKS overhead $<10\,\%$ for in-RAM data; \textbf{H1.2} the same for MariaDB native; \textbf{H1.3} \texttt{pgcrypto} overhead $>$ LUKS overhead in every cell;
+\textbf{H2.1} disk-/DBMS-level overhead is larger for data $>$ RAM; \textbf{H2.2} \texttt{pgcrypto} overhead is size-independent ($\pm5\pp$); \textbf{H2.3} on large data the write-heavier mix has the higher overhead;
+\textbf{H3.1} observed threat coverage equals the prediction in \texttt{threat/expected.csv}. \textbf{Metrics:} TPS, mean/p95/p99 latency, host CPU (user+sys), database size; mean, SD, CV, bootstrap CI, Welch and Mann--Whitney tests, Hedges' $g$, Holm correction;
+RQ3: presence of two planted synthetic canary strings in each attacker-obtained artefact.
+
+\textbf{Closest work.} TDE cost for read queries~\cite{carvalho2025}, key-length effects in MySQL/MariaDB~\cite{istifan2022}, dm-crypt on NVMe~\cite{daoud2022}, a vendor TDE for PostgreSQL~\cite{percona2026},
+column encryption in Azure SQL~\cite{antonopoulos2020} and the SGX-based StealthDB~\cite{vinayagamurthy2019}; none compares the three layers on one workload or tests the threat coverage. VM noise~\cite{laaber2019,bulej2020} motivates repetitions and random run order; controls follow NIST SC-28~\cite{nist80053} and OWASP~\cite{owaspdbcs}.
+
+\section{Method and lab}
+\textbf{Systems.} PostgreSQL~17 and MariaDB~11.4 in Docker (pinned by digest: \TBD{from pinned\_versions.env}); VM: \TBD{vCPU/RAM/disk/AES-NI from results/env.txt}. Plain and LUKS volumes use the same device and file system (ext4); only the dm-crypt layer differs.
+\textbf{Data/workload.} Synthetic table \texttt{customer} (200\,000 rows small, 12\,M rows large), point read/update mix with autocommit and fsync, 16 clients; per run: drop caches, restart DBMS, 30\,s warm-up, 120\,s measurement; \texttt{pgbench} (PostgreSQL) and \texttt{sysbench} (MariaDB) use equivalent scripts.
+\textbf{Rigour.} Five repetitions per cell in the final matrix (120 runs), seeded random run order, effective configuration recorded in \texttt{results/env.txt}. The demo set uses \textbf{two} repetitions of the small size only (\TBD{n} runs), archived separately and \emph{not} reused in the final paper.
+\textbf{Status.} The lab (\texttt{make pin/env/demo/perf/threats/analyze/paper}) runs end-to-end \TBD{confirm after your own live run}; \TBD{state how many of the pre-registered threat predictions the canary harness reproduced in your demo run}.
+All data are synthetic and all systems are our own; no exploit tooling is used.
+
+\section{First measurements}
+\begin{table*}[t]\centering\caption{Demo set: throughput loss and p95 latency increase vs.\ plain PostgreSQL (\%); mean [95\,\% bootstrap CI]; $n=2$ repetitions only, so intervals are not yet informative; $^{*}$ Holm-adjusted $p<0.05$.}\scriptsize\gen{table_overhead}\end{table*}
+\begin{table}[t]\centering\caption{Threat coverage (Y: protected; P: sensitive canary protected, other exposed; N: exposed)}\scriptsize\gen{table_threat}\end{table}
+\TBD{3--4 sentences describing ONLY what the generated tables show: which option costs most/least in this demo set, whether the threat table matches the prediction, and what the variance (CV) looks like. State that $n=2$ cannot support the hypotheses yet and that H2.* need the large data set, which the final matrix will provide.}
+
+\section{Next steps and risks}
+Week 3: full matrix (6 configurations $\times$ 2 sizes $\times$ 2 mixes $\times$ 5 repetitions), MariaDB and LUKS rows, statistics and threat map; Week 4: paper, replication package (\texttt{make all}), joint section with T4-B/T4-C using the raw data shared at this Demo.
+Risks: AES-NI not exposed to the guest, large set not $\ge2\times$ RAM, VM noise (CV\,$>5\,\%$ flagged), run time (resumable).
+
+\section*{Acknowledgement (AI use)}
+Claude (Anthropic) assisted with scripts, analysis code and drafting; measurements were produced by our own runs of the released scripts. \TBD{adapt to the truth.}
+
+\bibliographystyle{IEEEtran}
+\bibliography{../../03_FINAL_java4/paper/references}
+\end{document}

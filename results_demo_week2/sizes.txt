@@ -1,0 +1,3 @@
+pgcrypto_pgp db_bytes=90404531
+none db_bytes=75273907
+luks db_bytes=75273907

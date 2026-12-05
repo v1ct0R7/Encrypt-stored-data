@@ -1,0 +1,17 @@
+# Throw-away synthetic keys/passwords: regenerate with scripts/common.sh (ensure_secrets), never commit
+secrets/
+# Smoke-test output never belongs in the repo
+results/smoke/
+# Backups produced by the threat tests (contain canaries) and per-run scratch
+results/tmp_backup/
+results/raw/*/txlogs/
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+__pycache__/
