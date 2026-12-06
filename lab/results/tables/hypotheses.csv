@@ -1,0 +1,8 @@
+id,rq,statement,supported_cells,total_cells,status
+H1.1,RQ1,"LUKS throughput overhead < 10 % when the data fit in RAM (95 % CI upper bound, both DBMSs, both mixes)",4,4,SUPPORTED
+H1.2,RQ1,MariaDB native encryption throughput overhead < 10 % when the data fit in RAM,2,2,SUPPORTED
+H1.3,RQ1,Column-level (pgcrypto) overhead exceeds LUKS overhead in every cell (CI of the difference > 0),3,4,PARTIALLY SUPPORTED
+H2.1,RQ2,Disk- and DBMS-level overhead is larger for data bigger than RAM than for in-RAM data (CI of the difference > 0),2,6,PARTIALLY SUPPORTED
+H2.2,RQ2,Column-level overhead is size-independent: CI of (large - small) lies within +/-5 pp,0,2,NOT SUPPORTED
+H2.3,RQ2,"For data bigger than RAM, the write-heavier mix has a higher disk-/DBMS-level overhead than the read-heavier mix",0,3,NOT SUPPORTED
+H3.1,RQ3,"Observed threat coverage equals the pre-registered prediction (threat/expected.csv), canary by canary",54,54,SUPPORTED

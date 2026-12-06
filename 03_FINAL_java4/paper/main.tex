@@ -10,6 +10,7 @@
 \usepackage{graphicx}
 \usepackage[table]{xcolor}
 \usepackage{url}
+\def\UrlBreaks{\do\/\do\-\do\.}
 \usepackage[hidelinks]{hyperref}
 
 % --- placeholders -----------------------------------------------------------------------------------------
@@ -17,6 +18,7 @@
 \newcommand{\gen}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1.tex}}{\TBD{run \texttt{make analyze} to create generated/#1.tex}}}
 \newcommand{\fig}[2]{\IfFileExists{figures/#1.pdf}{\includegraphics[width=#2]{figures/#1.pdf}}{\fbox{\parbox{0.9\linewidth}{\TBD{figure #1 is created by \texttt{make analyze}}}}}}
 \newcommand{\pp}{\,\mathrm{pp}}
+\newcommand{\tabsm}{\scriptsize\setlength{\tabcolsep}{3pt}}
 
 \begin{document}
 
@@ -24,19 +26,18 @@
 A Performance and Threat-Coverage Comparison of Disk-, DBMS- and Column-Level Encryption\\
 in PostgreSQL and MariaDB}
 
-\author{\IEEEauthorblockN{\TBD{Student 1 name}\IEEEauthorrefmark{1}, \TBD{Student 2 name}\IEEEauthorrefmark{1}}
-\IEEEauthorblockA{\IEEEauthorrefmark{1}MSc Cybersecurity, \TBD{university}\\ Course: Software and Database Security (group research assignment, topic T4-A)}}
+\author{\IEEEauthorblockN{Elvis Murati\IEEEauthorrefmark{1}, Evis Xhafa\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}MSc Cybersecurity, FSHN University\\ Course: Software and Database Security (group research assignment, topic T4-A)}}
 
 \maketitle
 
 \begin{abstract}
-Encrypting a database ``at rest'' is required by regulation and recommended by every hardening guide, yet teams disagree on \emph{where} to encrypt:
-in the block layer (LUKS/dm-crypt), inside the DBMS (MariaDB InnoDB encryption), or per column (PostgreSQL \texttt{pgcrypto}).
-We measure all three on the same virtual machine, the same synthetic data set and the same OLTP workload, for two data sizes (in-RAM and larger than RAM)
-and two read/write mixes, with five randomly ordered repetitions per cell, and report throughput loss, latency percentiles, CPU and storage cost with bootstrap
-confidence intervals and Holm-corrected tests. In addition, a canary-string experiment checks which of four threats (stolen disk, logical backup,
-physical backup, privileged DBA) each option really stops. \TBD{two sentences with the headline numbers, written from generated/table\_overhead.tex and generated/table\_threat.tex after Week 3}.
-All scripts, raw data and the pre-registered hypotheses are released as a one-command replication package.
+Encrypting a database ``at rest'' is required by regulation, yet teams disagree on \emph{where} to encrypt: in the block layer (LUKS), inside the DBMS (MariaDB InnoDB encryption) or per column (PostgreSQL \texttt{pgcrypto}).
+We measure all three on one virtual machine with identical synthetic data and OLTP workload, for two data sizes (in-RAM and larger than RAM) and two read/write mixes, with five repetitions per cell, and report throughput, latency, CPU and storage cost with bootstrap confidence intervals.
+A canary-string experiment checks which of four threats (stolen disk, logical backup, physical backup, privileged DBA) each option stops.
+For in-RAM data, LUKS and MariaDB native encryption changed throughput by $-7$ to $+6\,\%$ (upper confidence bound below 10\,\% in all six cells), whereas \texttt{pgcrypto} cost 38\,\% and 71\,\% at 50 and 90\,\% reads. On larger data, unstable baselines widen the intervals to up to $\pm$19 percentage points.
+LUKS and native encryption stopped only the stolen disk (native also the physical backup); \texttt{pgcrypto} alone hid values from a database superuser, until the key was read from the database. All 54 predicted outcomes were observed.
+Code, data and pre-registered hypotheses are released.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -75,8 +76,8 @@ the application (or a SQL function) must apply them, and the key must be availab
 
 \subsection{Closest published studies}
 Table~\ref{tab:related} lists the closest work we found (search in IEEE Xplore, ACM DL, Springer/MDPI, the indexing pages of Swedish university theses, and general web search, November 2026).
-\begin{table}[t]\centering\caption{Closest related work and how this study differs}\label{tab:related}\scriptsize
-\begin{tabular}{@{}p{0.2\linewidth}p{0.36\linewidth}p{0.36\linewidth}@{}}\toprule
+\begin{table}[t]\centering\caption{Closest related work and how this study differs}\label{tab:related}\tabsm
+\begin{tabular}{@{}p{0.25\linewidth}p{0.33\linewidth}p{0.33\linewidth}@{}}\toprule
 Study & What was measured / built & Difference to this study\\\midrule
 Carvalho et al.\ 2025~\cite{carvalho2025} & TDE on Oracle, MySQL, SQL~Server; TPC-H read queries at three scale factors & Mostly commercial/enterprise editions, analytical reads only; no disk- or column-level layer, no writes, no threat analysis\\
 Istifan \& Makovac 2022~\cite{istifan2022} & AES-128/192/256 data-at-rest in MySQL and MariaDB, HammerDB OLTP throughput (thesis; abstract read) & Compares key lengths inside the DBMS only; as far as the abstract shows, no disk-level or column-level option and no threat mapping\\
@@ -87,13 +88,13 @@ Vinayagamurthy et al.\ 2019~\cite{vinayagamurthy2019} & StealthDB: SGX-based enc
 \bottomrule\end{tabular}\end{table}
 None of them places disk-, DBMS- and column-level encryption on the same hardware and workload, varies data size and read/write mix, \emph{and} checks the claimed threat coverage by experiment.
 \emph{Measurement methodology.} Performance numbers from virtual machines are noisy: Laaber et al.~\cite{laaber2019} quantify this for cloud benchmarks, and Bulej et al.~\cite{bulej2020}
-propose duet benchmarking to reduce it. We address the same problem with repeated runs, a seeded random run order and an explicit variance analysis (Section~\ref{sec:design}).
+propose duet benchmarking to reduce it. We address the same problem with repeated runs, a seeded random order of the configurations and of the runs within each configuration, and an explicit variance analysis (Section~\ref{sec:design}).
 The privileged-DBA scenario is an instance of the least-privilege and separation-of-privilege principles of Saltzer and Schroeder~\cite{saltzer1975}: a layer that is transparent to every process on the host cannot separate duties it does not see. A control must therefore be judged by what it \emph{prevents}, not by what it \emph{encrypts}.
 
 %% ====================================================================================================== III
 \section{Study Design}\label{sec:design}
 \subsection{Hypotheses (fixed before any measurement)}\label{sec:hyp}
-The thresholds below were committed to Git before the first measured run (see the repository history). ``Overhead'' is the throughput loss $1-\bar{x}_{cfg}/\bar{x}_{plain}$ against the \emph{same DBMS without encryption}.
+The thresholds below were committed to Git (commit \texttt{53a3474}, 5~December 2026, 16:43~UTC) and pushed to the private repository before the full measurement matrix was started (see the repository history). Only the 12 manual runs of the Demo and short script-validation (smoke) runs predate that commit; they are archived separately and are not used in any table or figure. ``Overhead'' is the throughput loss $1-\bar{x}_{cfg}/\bar{x}_{plain}$ against the \emph{same DBMS without encryption}.
 \begin{itemize}\setlength\itemsep{0pt}
 \item \textbf{H1.1} LUKS throughput overhead is $<10\,\%$ when the data fit in RAM (upper bound of the 95\,\% CI, both DBMSs, both mixes). \emph{Rationale:} with a warm cache, reads never reach the block layer.
 \item \textbf{H1.2} MariaDB native encryption overhead is $<10\,\%$ when the data fit in RAM.
@@ -105,28 +106,30 @@ The thresholds below were committed to Git before the first measured run (see th
 \end{itemize}
 
 \subsection{Systems under test}
-Table~\ref{tab:cfg} shows the six configurations. All run on one VM (\TBD{vCPUs, RAM, disk type, host CPU model with AES-NI, hypervisor -- copy from results/env.txt}),
-with PostgreSQL~17 and MariaDB~11.4 in Docker containers pinned by image digest (\TBD{digests from config/pinned\_versions.env}). The data directory of every configuration lives on the \emph{same} block device and file system (ext4, \texttt{noatime});
-the only difference between ``plain'' and ``LUKS'' is the dm-crypt layer (LUKS2, \texttt{aes-xts-plain64}, \TBD{key size from results/luks\_status.txt}).
-\begin{table}[t]\centering\caption{Configurations}\label{tab:cfg}\scriptsize
-\begin{tabular}{@{}lll@{}}\toprule
+Table~\ref{tab:cfg} shows the six configurations. All run on one VirtualBox VM (2~vCPUs, 1642\,MB RAM, guest Ubuntu~26.04.1~LTS with kernel 7.0.0-44-generic, AES-NI exposed to the guest; host CPU as seen by the guest: 12th Gen Intel Core i7-1270P).
+The benchmark data live on a dedicated 30\,GB fixed-size virtual disk; VirtualBox's ``Use Host I/O Cache'' option is not enabled.
+PostgreSQL~17.12 and MariaDB~11.4.14 run in Docker~29.1.3 containers pinned by image digest (\texttt{sha256:0d938e97\ldots} and \texttt{sha256:221c31c8\ldots}; full values in \texttt{config/pinned\_versions.env}). The data directory of every configuration lives on the \emph{same} block device and file system (ext4, \texttt{noatime});
+the only difference between ``plain'' and ``LUKS'' is the dm-crypt layer (LUKS2, \texttt{aes-xts-plain64}, 512-bit key, i.e.\ AES-256-XTS).
+\begin{table}[t]\centering\caption{Configurations}\label{tab:cfg}\tabsm
+\begin{tabular}{@{}p{0.31\linewidth}p{0.14\linewidth}p{0.45\linewidth}@{}}\toprule
 Name & Layer & Implementation\\\midrule
 PG plain / MariaDB plain & none (per-DBMS baseline) & unmodified\\
 PG + LUKS / MariaDB + LUKS & disk & dm-crypt/LUKS2 under ext4\\
-MariaDB native & DBMS & \texttt{innodb\_encrypt\_tables=FORCE}, \texttt{innodb\_encrypt\_log=ON}, \texttt{file\_key\_management}\\
+MariaDB native & DBMS & \texttt{innodb\_\allowbreak encrypt\_\allowbreak tables=FORCE}, \texttt{innodb\_\allowbreak encrypt\_\allowbreak log=ON}, \texttt{file\_\allowbreak key\_\allowbreak management}\\
 PG + pgcrypto & column & \texttt{pgp\_sym\_encrypt/decrypt} on the sensitive column\\
 \bottomrule\end{tabular}\end{table}
 
 \subsection{Data and workload}
-A synthetic table \texttt{customer(id, name, email, pii, balance, notes)} of about \TBD{bytes/row from storage.csv} per row; \texttt{pii} is the ``sensitive'' column and the only one encrypted by \texttt{pgcrypto}.
-\emph{Small} = 200\,000 rows (fits in RAM and in the buffer pool); \emph{large} = 12\,M rows (more than twice the VM's RAM; \TBD{GiB from storage.csv}).
+A synthetic table \texttt{customer(id, name, email, pii, balance, notes)} that occupies about 346\,B (PostgreSQL) and 324\,B (MariaDB) per row in the plain configuration (database size including indexes, divided by the 12\,M rows of the large data set); \texttt{pii} is the ``sensitive'' column and the only one encrypted by \texttt{pgcrypto}.
+\emph{Small} = 200\,000 rows (fits in RAM and in the buffer pool); \emph{large} = 12\,M rows (3.6--4.7\,GiB on disk, i.e.\ 2.3--2.9$\times$ the VM's RAM).
 The workload is a point-read/point-update mix with autocommit and fsync on commit, identical in both DBMSs (\texttt{pgbench} custom script, \texttt{sysbench} Lua script): 90\,\% and 50\,\% reads.
 The application always goes through two functions (\texttt{app\_read}, \texttt{app\_write}) so that the benchmark script is byte-for-byte identical in all configurations.
 No real data are used; all secrets are throw-away synthetic values.
 
 \subsection{Procedure}
 Per run: drop the OS page cache, restart the DBMS, warm up for 30\,s, measure 120\,s with 16 clients; \texttt{vmstat} records host CPU. Every (DBMS, config, size, mix) cell is repeated \textbf{five} times;
-the order of the 120 runs is a random permutation with a fixed seed (reproducible, and free of time-drift bias). Transaction latencies for PostgreSQL come from the per-transaction log (exact percentiles);
+the order is randomised on two levels with fixed seeds: the configurations of each DBMS are shuffled, each configuration is loaded once with both data sizes, and its 20 runs (2 sizes $\times$ 2 mixes $\times$ 5 repetitions) are then shuffled.
+The order is reproducible and is recorded in \texttt{runs.csv}, but it is \emph{not} one permutation of all 120 runs, so slow host drift between configuration blocks is not averaged out (Section~\ref{sec:threats}). Transaction latencies for PostgreSQL come from the per-transaction log (exact, linearly interpolated percentiles computed with the Python standard library);
 sysbench percentiles are histogram-based (construct limitation, Section~\ref{sec:threats}).
 
 \subsection{Statistics}
@@ -146,34 +149,57 @@ Only our own throw-away lab is used; there is no exploit or attack tooling.
 \subsection{RQ1: overhead of the three layers}
 \begin{table*}[t]\centering\caption{Throughput loss (\%) and p95 latency increase (\%) vs.\ the same DBMS without encryption; mean overhead [95\,\% bootstrap CI]; $^{*}$: Holm-adjusted Welch $p<0.05$; R = share of reads.}\label{tab:overhead}\scriptsize
 \gen{table_overhead}\end{table*}
-\begin{figure}[t]\centering\fig{fig_overhead_tps}{\linewidth}\caption{Throughput loss per configuration and cell (error bars: 95\,\% bootstrap CI).}\label{fig:ov}\end{figure}
-\TBD{Answer RQ1 in 4--6 sentences: which layer is cheapest, which is most expensive, by how much, with CIs. State for H1.1--H1.3 whether the CI criterion was met (see Table~\ref{tab:hyp}).}
-\begin{table}[t]\centering\caption{p95 latency (ms), mean $\pm$ SD of five repetitions}\label{tab:lat}\scriptsize\gen{table_latency}\end{table}
-\begin{figure}[t]\centering\fig{fig_cpu}{\linewidth}\caption{Host CPU busy (user+system) during the measured interval.}\label{fig:cpu}\end{figure}
-\TBD{CPU and latency paragraph: where does the extra CPU go? Is p95/p99 affected more than the mean?}
+\begin{figure}[t]\centering\fig{fig_overhead_tps}{\linewidth}\caption{Throughput loss versus the plain configuration of the same DBMS, per cell; bars show the loss of the mean of five repetitions, error bars the 95\,\% bootstrap CI. Negative values mean faster than plain (see Section~\ref{sec:threats}). Large = data larger than RAM.}\label{fig:ov}\end{figure}
+\textbf{Answer to RQ1.} For data that fit in RAM, disk-level and DBMS-level encryption are cheap. LUKS lowered PostgreSQL throughput by 3.0\,\% [1.1, 5.2] at 50\,\% reads and by 1.2\,\% [$-0.7$, 3.2] at 90\,\% reads; MariaDB lost 6.1\,\% [2.9, 9.3] with LUKS and 5.6\,\% [2.6, 8.5] with native encryption at 50\,\% reads.
+At 90\,\% reads both MariaDB variants were \emph{faster} than plain MariaDB ($-6.6$\,\% [$-8.9$, $-3.6$] and $-5.8$\,\% [$-7.8$, $-3.3$]). Encryption cannot speed up a database, so we read this as a block effect of our design (Section~\ref{sec:threats}) and as a bound of about 6\,\% on what one comparison can resolve here, not as a gain.
+Column-level \texttt{pgcrypto} was by far the most expensive option: 38.4\,\% [37.3, 39.6] at 50\,\% reads and 70.9\,\% [70.3, 71.5] at 90\,\% reads. H1.1 and H1.2 are supported in every cell (the largest upper bound is 9.3\,\%, close to the 10\,\% limit), H1.3 in three of four cells (not at 50\,\% reads on large data, where the \texttt{pgcrypto} interval spans $-15.0$ to 19.2\,\%; Table~\ref{tab:hyp}).
+On data larger than RAM, three of the four plain baselines scatter strongly (CV 16--22\,\%), so the intervals are wide (up to $\pm$19 percentage points). Three intervals exclude zero, all at 90\,\% reads (MariaDB LUKS 4.4\,\% [3.3, 5.5], MariaDB native 9.4\,\% [2.0, 17.4], \texttt{pgcrypto} 29.6\,\% [17.9, 37.9]); after Holm adjustment only MariaDB LUKS remains significant.
+The upper bounds of the LUKS and native intervals on large data range from 2.2 to 17.4\,\%, so an overhead of 10\,\% or more cannot be excluded there.
+\begin{table}[t]\centering\caption{p95 latency (ms), mean $\pm$ SD of five repetitions}\label{tab:lat}\tabsm\gen{table_latency}\end{table}
+\begin{figure}[t]\centering\fig{fig_cpu}{\linewidth}\caption{Host CPU busy (user+system), mean of five repetitions per cell, during the 120\,s measured interval; host-wide, so it includes the load generator.}\label{fig:cpu}\end{figure}
+\textbf{CPU and latency.} With small data and 90\,\% reads the VM is CPU-bound (plain PostgreSQL 90.0\,\% host CPU busy, plain MariaDB 90.7\,\%), and LUKS did not raise that load (PostgreSQL $-0.6$\,pp [$-1.9$, 1.0], MariaDB $-4.0$\,pp [$-4.8$, $-3.2$]).
+With \texttt{pgcrypto} the busy share rose from 41.3 to 78.7\,\% at 50\,\% reads and from 90.0 to 99.0\,\% (saturation) at 90\,\% reads. The extra CPU is mostly user time (PostgreSQL user CPU 27.6 $\to$ 56.3\,\% at 50\,\% reads, 55.2 $\to$ 66.2\,\% at 90\,\%), i.e.\ the cipher runs inside the SQL engine, not in the kernel (Fig.~\ref{fig:cpu}); the CPU figure is host-wide and includes the load generator.
+The tail does not suffer more than the mean. For \texttt{pgcrypto} on small data p95 rose by 44.1\,\% [41.3, 46.9] and 110.6\,\% [105.9, 115.2] and p99 by 46.0\,\% and 101.0\,\%, while the mean latency rose by 62.5\,\% and 249.8\,\%. LUKS changed p95 by 3.3\,\% [0.9, 6.0] and 1.8\,\% [$-0.6$, 4.2] in PostgreSQL and by 6.4\,\% [3.3, 9.9] and $-2.4$\,\% [$-4.4$, $-0.2$] in MariaDB (Table~\ref{tab:overhead}).
 
 \subsection{RQ2: scaling with data size and read/write mix}
-\begin{table}[t]\centering\caption{Change of the overhead between factor levels (percentage points, bootstrap 95\,\% CI)}\label{tab:scaling}\scriptsize\gen{table_scaling}\end{table}
-\begin{table}[t]\centering\caption{Storage cost (database size after loading)}\label{tab:storage}\scriptsize\gen{table_storage}\end{table}
-\TBD{Answer RQ2: how the overhead changes from small to large data and from 90\,\% to 50\,\% reads; storage growth of ciphertext columns; link to H2.1--H2.3.}
+\begin{table}[t]\centering\caption{Change of the overhead between factor levels (percentage points, bootstrap 95\,\% CI)}\label{tab:scaling}\tabsm\gen{table_scaling}\end{table}
+\begin{table}[t]\centering\caption{Storage cost (database size after loading)}\label{tab:storage}\tabsm\gen{table_storage}\end{table}
+\textbf{Answer to RQ2.} The overhead does \emph{not} grow in a simple way with data size, and the pre-registered expectation was met only in part (Table~\ref{tab:scaling}). For disk- and DBMS-level encryption, large data raised the overhead at 90\,\% reads in MariaDB (LUKS +10.9\,pp [7.8, 13.6], native +15.2\,pp [7.4, 23.7]), but at 50\,\% reads the change was negative (LUKS $-14.2$\,pp [$-29.9$, $-1.6$], native $-15.5$\,pp [$-31.3$, $-2.8$]) and in PostgreSQL LUKS its interval contains zero ($-7.5$\,pp [$-30.3$, 7.2] and $-8.0$\,pp [$-24.1$, 3.8]). H2.1 is therefore supported in 2 of 6 cells.
+We attribute the negative values to the plain baselines on large data, which scatter strongly at 50\,\% reads (CV 16--22\,\%), and not to a benefit of encryption: with the baseline unstable, a difference of 15\,pp cannot be interpreted.
+For \texttt{pgcrypto} the \emph{relative} loss shrinks with data size ($-31.4$\,pp [$-53.2$, $-19.0$] at 50\,\% reads, $-41.7$\,pp [$-53.0$, $-33.0$] at 90\,\%), so H2.2 (size independence) is not supported. In absolute terms \texttt{pgcrypto} still removed throughput on large data (3836 $\to$ 3540 and 6742 $\to$ 4749 tps), but plain PostgreSQL is already limited by I/O there (host iowait 46--56\,\% against 5--29\,\% for small data), which hides part of the CPU cost.
+The write-heavier mix did not give a higher overhead on large data (H2.3, 0 of 3 cells: MariaDB LUKS $-12.5$\,pp [$-27.5$, $-0.4$], native $-19.3$\,pp [$-37.1$, $-4.5$], PostgreSQL LUKS +2.4\,pp [$-23.3$, 24.2]); on small data MariaDB showed the opposite (+12.7\,pp [8.4, 16.8] and +11.4\,pp [7.5, 15.1]), partly because the negative values at 90\,\% reads discussed above enter the difference.
+Storage: LUKS and MariaDB native encryption did not change the database size ($-0.1$ to $+0.1$\,\%), whereas the ciphertext column of \texttt{pgcrypto} enlarged the PostgreSQL database by 20.1\,\% (small) and 22.2\,\% (large) (Table~\ref{tab:storage}).
 
 \subsection{RQ3: threat coverage}
-\begin{table}[t]\centering\caption{Observed coverage. Y: neither canary found (protected); P: sensitive canary protected, unencrypted canary exposed (partial); N: sensitive canary exposed.}\label{tab:threat}\scriptsize\gen{table_threat}\end{table}
-\TBD{Answer RQ3 per threat. State explicitly any cell where the observation differs from the prediction (generated/threat\_observed\_vs\_expected.csv) and why.}
+\begin{table}[t]\centering\caption{Observed coverage. Y: neither canary found (protected); P: sensitive canary protected, unencrypted canary exposed (partial); N: sensitive canary exposed; --: scenario defined for PostgreSQL only.}\label{tab:threat}\tabsm\gen{table_threat}\end{table}
+\textbf{Answer to RQ3.} All 54 canary observations (6 systems, 2 canaries, 4 or 5 scenarios) equal the prediction in \texttt{threat/expected.csv}, which was committed before the measurements; H3.1 is supported with no deviating cell (Table~\ref{tab:threat}). The match shows that the harness works, but it is not a surprise: the predictions follow from where each layer sits.
+\emph{Stolen disk.} Plain PostgreSQL and MariaDB expose both canaries on the raw device; LUKS and MariaDB native encryption expose neither. With \texttt{pgcrypto} the encrypted \texttt{pii} value is absent from the raw device, but the unencrypted \texttt{email} canary is found: column encryption protects only the column it is applied to.
+\emph{Logical backup.} \texttt{pg\_dump} and \texttt{mariadb-dump} contain plaintext in every system except \texttt{pgcrypto}, where the dump holds ciphertext for \texttt{pii} (and plaintext \texttt{email}); a mounted LUKS volume and MariaDB's tablespace encryption are invisible to the dump.
+\emph{Physical backup.} A \texttt{pg\_basebackup} of the LUKS volume and a \texttt{mariadb-backup} of the LUKS volume contain plaintext, because the backup is read through the mounted file system; the MariaDB native backup copies encrypted tablespaces and exposes neither canary, and the \texttt{pgcrypto} backup hides only \texttt{pii}.
+\emph{Privileged DBA.} A superuser \texttt{SELECT} returns plaintext in every system except \texttt{pgcrypto}, whose \texttt{pii} column returns ciphertext; once the superuser calls the application's decrypt function, the \texttt{pgcrypto} protection is gone because the key is kept as a database setting (the weak ``key next to the data'' pattern that we chose on purpose).
+No layer closes every scenario, and only MariaDB native encryption closes the stolen-disk and the physical-backup scenario together.
 
 \subsection{Hypotheses}
-\begin{table}[t]\centering\caption{Mechanical verdict on the pre-registered hypotheses}\label{tab:hyp}\scriptsize\gen{table_hypotheses}\end{table}
+\begin{table}[t]\centering\caption{Mechanical verdict on the pre-registered hypotheses. Cells: cells that meet the criterion / cells evaluated; Partial: some but not all cells.}\label{tab:hyp}\tabsm\gen{table_hypotheses}\end{table}
 
 %% ====================================================================================================== V
 \section{Discussion}
-\textbf{Implications for developers and DBAs.} \TBD{3--5 sentences from the results. Expected structure: (1) use LUKS/TDE for the stolen-disk and discarded-hardware threats because the measured overhead is X; (2) they do \emph{not} help against a privileged DBA, a logical backup or a compromised application, because the data are plaintext once the volume is mounted; (3) column-level encryption is the only option that changes the DBA threat, but only if the key is \emph{not} stored with the data -- our lab deliberately uses the weak ``key in a database setting'' pattern to show this; (4) layers are complementary, not alternatives.}
+\textbf{Implications for developers and DBAs.} For the stolen-disk and discarded-hardware threats, LUKS and MariaDB native encryption closed the scenario in our test, and for data that fit in RAM their measured throughput cost was at most 6.1\,\% (point estimate; upper confidence bound 9.3\,\%). On data larger than RAM our intervals reach 17\,\%, so a disk-bound workload should be measured before the decision.
+Neither layer helped against a logical backup or a privileged DBA, because the data are plaintext once the volume is mounted or the tablespace is opened by the server; only MariaDB native encryption also kept a physical backup unreadable.
+Column-level encryption was the only option that changed the DBA result, but it cost 38--71\,\% of throughput on in-RAM data, protected only the column it was applied to, and lost its value as soon as the key was readable from the same database (our lab deliberately uses this weak pattern to show it); key management, not the cipher, decides its worth.
+The three layers address different threats and are therefore complementary, not alternatives.
 
-\textbf{Link to the other sub-topics of T4.} The queries in this study run over a local unencrypted connection; the TLS cost measured by sub-topic T4-B is additive to the numbers here, and the driver defaults it finds decide whether the connection of a stolen credential is protected at all.
+\textbf{Link to the other sub-topics of T4.} The queries in this study run over a local unencrypted connection; the TLS cost measured by sub-topic T4-B (below) is therefore not contained in our numbers, and the driver defaults it finds decide whether the connection of a stolen credential is protected at all.
 The keys used here (\texttt{luks.key}, the \texttt{pgcrypto} key, the MariaDB key file) are exactly the kind of secret that sub-topic T4-C looks for in code and configuration; our lab therefore never commits them.
-\TBD{one paragraph with the concrete numbers of T4-B and T4-C once the team has exchanged data (Demo) and a joint appendix -- required for the team-integration bonus.}
+\textbf{Numbers from T4-B and T4-C.} The three sub-topics used different test beds, so we report their headline numbers side by side and do not add them (Appendix~\ref{app:joint}).
+T4-B~\cite{t4b} tested 15 database client components (13 independent drivers and two ORM integrations) in Python, Java, JavaScript and Go. Five of them (MariaDB Connector/J, node-postgres, mysql2, Prisma and go-sql-driver/mysql) connected without TLS by default, and all five Python drivers accepted an untrusted certificate and a wrong hostname although TLS~1.3 was negotiated (5/5 trials each for Psycopg~3 and MySQL Connector/Python, one trial each for the other three); four Python drivers also fell back to plaintext when the server offered no TLS (5/5 trials each). With explicit verification, all 39 Python observations matched the expected outcome and every Java, JavaScript and Go component rejected 5/5 untrusted certificates and, except mysql2 with an IP-literal host, 5/5 hostname mismatches. Verified TLS raised the median time to open a new connection from 25.5 to 79.5\,ms (+212\,\%) for Psycopg~3/PostgreSQL and from 15.0 to 26.5\,ms (+77\,\%) for MySQL Connector/Python, whereas the median overhead on established connections was 4--33\,\% with wide intervals (six of twelve intervals include zero). Our benchmark clients keep their connections open, so this set-up cost is not part of our throughput figures.
+
+T4-C~\cite{t4c} scanned 3\,600 synthetic files (600 with database credentials) with Gitleaks~8.30.0, TruffleHog~3.100.1 and detect-secrets~1.5.0. By default Gitleaks found none of the 600 and TruffleHog 11 (1.8\,\% recall); tuned, they found 229 (38.2\,\%) and 240 (40.0\,\%), each with 261 false positives, and missed every credential in YAML, Properties, INI, Java, JavaScript and SQL files, whereas detect-secrets found all 600 but raised 559 (default) and 615 (tuned) false positives. A local pre-commit control blocked all 600 positive commits and 615 of 3\,000 clean ones; these are observed commit outcomes, not verified hook detections.
+
+Read together, encryption at rest is one control among several: a credential that a scanner misses (T4-C) may be used over a connection whose server identity the driver does not verify (T4-B), and a session that holds a valid credential sees plaintext under LUKS or native encryption (our \texttt{dba\_direct\_select} scenario).
 
 \textbf{Standards mapping.}
-\begin{table}[t]\centering\caption{Findings and the standards they relate to (items to be checked against the exact versions used)}\label{tab:std}\scriptsize
+\begin{table}[t]\centering\caption{Findings and the standards they relate to (items to be checked against the exact versions used)}\label{tab:std}\tabsm
 \begin{tabular}{@{}p{0.27\linewidth}p{0.66\linewidth}@{}}\toprule
 Source & Relevance\\\midrule
 CWE-311, CWE-312, CWE-313~\cite{cwe} & Missing encryption / cleartext storage of sensitive data: the ``plain'' and (for DBAs and backups) the ``LUKS'' rows of Table~\ref{tab:threat}\\
@@ -187,10 +213,12 @@ GDPR Arts.~25, 32~\cite{gdpr} & Encryption as an appropriate technical measure; 
 
 %% ====================================================================================================== VI
 \section{Threats to Validity}\label{sec:threats}
-\textbf{Internal.} All runs share one VM; noisy neighbours, CPU frequency and host caching can change between runs~\cite{laaber2019}. Mitigations: a seeded random order of all runs, five repetitions, page-cache drop and DBMS restart before each run,
-and a coefficient-of-variation check (cells with CV$>5\,\%$ are flagged in the analysis log: \TBD{list them}). If the volumes are image files on loop devices instead of a dedicated virtual disk, an additional loop layer sits under both the plain and the LUKS volume; \TBD{state which setup was used}.
+\textbf{Internal.} All runs share one VM; noisy neighbours, CPU frequency and host caching can change between runs~\cite{laaber2019}. Mitigations: a seeded random order of the configurations and of the runs within each configuration, five repetitions, page-cache drop and DBMS restart before each run,
+and a coefficient-of-variation check (cells with CV$>5\,\%$ are flagged in the analysis log). Five cells exceed it, all on large data: plain PostgreSQL at 50\,\% reads (21.9\,\%) and 90\,\% reads (15.9\,\%), plain MariaDB at 50\,\% reads (16.2\,\%), MariaDB native at 90\,\% reads (11.0\,\%) and PostgreSQL with \texttt{pgcrypto} at 90\,\% reads (7.4\,\%); no run was removed. Each configuration is measured as one block, so slow drift of the host between blocks is confounded with the configuration; we therefore compare ratios within a DBMS only. The block effect is visible: in MariaDB at 90\,\% reads on small data the plain block, measured first, was 5.8--6.6\,\% slower than both encrypted blocks, which cannot be a cost of encryption and gives the size of the effect.
+The MariaDB LUKS block was interrupted once, after its first run, by an accidental terminal interrupt of ours. The run in progress had completed normally (120.01\,s) and was kept; the matrix is resumable, so the LUKS volume was rebuilt and the same data re-loaded (identical database size, 3\,890\,216\,960\,B), and the remaining 19 runs were measured about 3.5\,h later (timestamps in \texttt{runs.csv}). The virtual disk's I/O passes through the hypervisor, so absolute throughput is not comparable with bare metal, and we cannot observe the host device's own write cache.
+The performance matrix uses the dedicated virtual disk directly, so there is no loop layer under the plain or the LUKS volume. The threat experiment, which needs only the small data set, runs on a separate 6\,GB loop image that is overwritten with zeros before each configuration; that layer does not affect any throughput figure.
 The MariaDB and PostgreSQL load generators differ (sysbench vs.\ pgbench), so overhead is only ever computed against the same DBMS' own baseline and the two DBMSs are not ranked against each other.
-\textbf{External.} One hardware platform with AES-NI (\TBD{confirm}), one SSD type, two data sizes and two mixes, point operations only, synthetic data, localhost without TLS, current minor versions. Results do not transfer to analytical scans (see~\cite{carvalho2025}), other ciphers or hardware without AES instructions.
+\textbf{External.} One hardware platform with AES-NI exposed to the guest, one virtualised disk type, two data sizes and two mixes, point operations only, synthetic data, localhost without TLS, current minor versions. Results do not transfer to analytical scans (see~\cite{carvalho2025}), other ciphers or hardware without AES instructions.
 \textbf{Construct.} Throughput loss is a proxy for the cost experienced by an application. \texttt{pgp\_sym\_*} includes a per-call key derivation, so a raw-cipher \texttt{pgcrypto} variant would be cheaper but is not authenticated; we measure the documented high-level API.
 sysbench p50/p99 come from a histogram and are less exact than the PostgreSQL per-transaction log. CPU is host-wide. The canary experiment proves the \emph{presence of a string}, not the absence of all leakage (for example swap, core dumps or WAL archives are outside the tested scenarios); key management is not evaluated.
 \textbf{Conclusion.} With $n=5$, bootstrap intervals are wide; several comparisons are made, hence Holm adjustment; thresholds were fixed in advance.
@@ -199,21 +227,33 @@ sysbench p50/p99 come from a histogram and are less exact than the PostgreSQL pe
 \section{Ethics, Responsible Disclosure and Conclusion}
 All experiments ran on our own local virtual machine with synthetic data; no third-party system was touched, no real personal data or secrets were used and no exploit or attack tool was written (the threat scenarios only read our own disk and our own backups).
 We observed no product vulnerability. Had we found one, we would have reported it to the vendor's security contact and waited for a fix before publishing details.
-\TBD{Conclusion (5--6 sentences): the answer to each RQ in one sentence each, the main limitation, and the one recommendation for practitioners. Mention the replication package.}
+\textbf{Conclusion.} We measured three layers of encryption at rest on one VM with identical data and workload. For RQ1, LUKS and MariaDB native encryption changed in-RAM throughput by $-7$ to $+6$\,\% (upper bound below 10\,\% in all six cells), while \texttt{pgcrypto} cost 38\,\% and 71\,\%.
+For RQ2, the overhead did not grow consistently with data size: on data larger than RAM the variance of the plain baselines (CV up to 22\,\%) limits what can be concluded, and only the relative loss of \texttt{pgcrypto} clearly shrank. For RQ3, all 54 predicted canary outcomes were observed: disk-level encryption stops the stolen disk only, MariaDB native encryption also the physical backup, and \texttt{pgcrypto} alone hides data from a database superuser, but only while the key is kept outside the database.
+The main limitation is one virtualised platform with five repetitions per cell and configuration-wise measurement blocks. Our recommendation is to choose the layer by threat first: a disk or DBMS layer for stolen media, and column encryption with an externally held key only where a DBA belongs to the threat model.
+Scripts, raw data, pre-registered hypotheses and all tables are in the replication package.
 
 \section*{Acknowledgements and AI-use declaration}
-We used Claude (Anthropic) as an AI assistant to draft the lab scripts, the analysis code and the first structure of this manuscript, and to explain concepts. It also executed a small rehearsal on its own sandbox to test the scripts;
-those runs are tagged \texttt{smoke} in the repository and are \textbf{not} used in any table or figure. All reported measurements were produced by running the released scripts on our own VM; we reviewed, ran and take responsibility for all code and text.
-\TBD{adapt to what you really did; the assignment requires this declaration.}
+We used Claude (Anthropic) as an AI assistant to draft the lab scripts, the analysis code and the first structure of this manuscript, and to explain concepts. It also ran a small rehearsal on synthetic data in its own sandbox to test the scripts, and it ran the released analysis script on the raw result files that we copied from our VM and uploaded; it did not have access to our VM.
+The smoke-test runs that we executed on the VM and the sandbox rehearsal are \textbf{not} used in any table or figure. All reported measurements were produced by running the released scripts on our own VM; we reviewed, ran and take responsibility for all code, numbers and text.
 
 \appendices
 \section{Replication instructions}
-On a fresh Ubuntu~24.04 VM with Docker, \texttt{cryptsetup}, Python~3 and a dedicated empty virtual disk:\\
-\texttt{git clone \TBD{repo} \&\& cd T4A\_project/lab}\\
-\texttt{sudo make pin \&\& sudo T4A\_DEVICE=/dev/vdb T4A\_CONFIRM\_WIPE=yes make all}\\
-\texttt{make all} records the environment, runs the 120-run matrix (about \TBD{hours} h), the threat tests, the analysis and compiles this paper. A 1-minute rehearsal without Docker or LUKS: \texttt{make rehearsal}.
+On a fresh Ubuntu~26.04.1~LTS VM with Docker, \texttt{cryptsetup}, Python~3 and a dedicated empty virtual disk (here \texttt{/dev/sdb}; the device is wiped):\\
+\texttt{git clone https://github.com/v1ct0R7/}\\\texttt{Encrypt-stored-data.git \&\& cd Encrypt-stored-data/lab}\\
+\texttt{sudo make pin}\\\texttt{sudo T4A\_DEVICE=/dev/sdb T4A\_CONFIRM\_WIPE=yes make all}\\
+\texttt{make all} records the environment, runs the 120-run matrix (about 5.5\,h of wall-clock time on our VM, an interruption of 3.5\,h not counted), the threat tests, the analysis and compiles this paper. The effective-configuration block of \texttt{results/env.txt} shows an empty \texttt{T4A\_DEVICE} because it was recorded in a separate call; the matrix used \texttt{/dev/sdb} (see the performance logs and \texttt{luks\_status\_pg.txt}, \texttt{luks\_status\_maria.txt}). A 1-minute rehearsal without Docker or LUKS: \texttt{make rehearsal}.
 \section{Joint section with T4-B and T4-C}
-\TBD{Joint table/figure that combines the three sub-topics (cost of encrypted storage, cost and defaults of encrypted connections, residual secret-leak risk). Agree the format with the other two groups at the Demo.}
+\label{app:joint}
+Table~\ref{tab:joint} places the headline result of each sub-topic next to the others: the cost and coverage of encrypted storage (T4-A), the defaults and cost of encrypted connections (T4-B) and the residual risk of leaked database credentials (T4-C). The studies used different test beds, so the rows are complementary evidence for one defence-in-depth argument and not one combined experiment; the percentages must not be added.
+\begin{table}[!t]\centering\caption{Joint view of the three sub-topics}\label{tab:joint}\tabsm
+\begin{tabular}{@{}p{0.8cm}p{2.5cm}p{4.9cm}@{}}
+\toprule
+ & Test bed & Headline result \\ \midrule
+T4-A & One VM; PostgreSQL 17.12, MariaDB 11.4.14; 120 runs, 54 canary observations & In-RAM throughput change $-7$ to $+6$\,\% (LUKS, native) vs.\ 38--71\,\% loss (\texttt{pgcrypto}); disk/DBMS layers stop the stolen disk, only \texttt{pgcrypto} with an external key hides data from a DBA \\
+T4-B & Local Docker; PostgreSQL 15, MySQL 8.0; 15 components, 120\,000 timed measurements & 5 of 15 components: no TLS by default; Python defaults accepted untrusted certificate and wrong hostname; verified TLS: new connection +212\,\% (PostgreSQL) and +77\,\% (MySQL) \\
+T4-C & 3\,600 synthetic files; 3 scanners, 2 configurations each & Recall of tuned Gitleaks and TruffleHog 38--40\,\%; detect-secrets 100\,\% with 559--615 false positives; pre-commit blocked 600/600 positive and 615/3\,000 clean commits \\ \bottomrule
+\end{tabular}
+\end{table}
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

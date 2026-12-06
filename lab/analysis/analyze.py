@@ -51,7 +51,7 @@ _DRAWS = {}
 
 # ----------------------------------------------------------------------------- helpers
 def esc(s):
-    return str(s).replace("\\", r"\textbackslash{}").replace("_", r"\_").replace("%", r"\%").replace("&", r"\&")
+    return str(s).replace("\\", r"\textbackslash{}").replace("_", r"\_").replace("%", r"\%").replace("&", r"\&").replace("<", r"$<$").replace(">", r"$>$")
 
 
 def holm(p):
@@ -334,13 +334,15 @@ def tex_latency(desc):
     rps = sorted(d.read_pct.unique())
     cols = [(s, rp) for s in SIZES for rp in rps]
     L = [r"\begin{tabular}{@{}l" + "r" * len(cols) + r"@{}}", r"\toprule",
-         "System & " + " & ".join(f"{s[:1].upper()}{s[1:]}, {rp}\\% R" for s, rp in cols) + r" \\", r"\midrule"]
+         "System & " + " & ".join(rf"\multicolumn{{{len(rps)}}}{{c}}{{{'data fit in RAM' if s == 'small' else 'data $>$ RAM'}}}" for s in SIZES) + r" \\",
+         r"\cmidrule(lr){2-" + str(1 + len(rps)) + r"}\cmidrule(lr){" + str(2 + len(rps)) + "-" + str(1 + 2 * len(rps)) + "}",
+         " & " + " & ".join(f"{rp}\\% R" for _, rp in cols) + r" \\", r"\midrule"]
     for dbms in ("pg", "maria"):
         for cfg in ORDER[dbms]:
             cells = []
             for s, rp in cols:
                 r = d[(d.dbms == dbms) & (d.config == cfg) & (d["size"] == s) & (d.read_pct == rp)]
-                cells.append("--" if r.empty else f"{r.iloc[0]['mean']:.2f} $\\pm$ {0 if np.isnan(r.iloc[0]['sd']) else r.iloc[0]['sd']:.2f}")
+                cells.append("--" if r.empty else f"{r.iloc[0]['mean']:.2f}\\,$\\pm$\\,{0 if np.isnan(r.iloc[0]['sd']) else r.iloc[0]['sd']:.2f}")
             if any(c != "--" for c in cells):
                 L.append(f"{esc(NAMES[(dbms, cfg)])} & " + " & ".join(cells) + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
@@ -350,9 +352,22 @@ def tex_latency(desc):
 def tex_scaling(sc):
     if sc.empty:
         return r"\textit{no data}"
-    L = [r"\begin{tabular}{@{}llllr@{}}", r"\toprule", r"System & Factor & Level & $\Delta$ overhead (pp) & 95\% CI \\", r"\midrule"]
-    for _, r in sc.iterrows():
-        L.append(f"{esc(NAMES[(r.dbms, r.config)])} & {esc(r.factor)} & {esc(r.level)} & {r.delta_pp:.1f} & [{r.ci_lo:.1f}, {r.ci_hi:.1f}] \\\\")
+    # two stacked blocks of two columns, each cell "delta [95 % CI]" in percentage points (fits one IEEE column)
+    blocks = [(r"large $-$ small data", "size (large - small)", ["50% reads", "90% reads"], [r"50\% reads", r"90\% reads"]),
+              (r"50\% $-$ 90\% reads", "mix (50% - 90% reads)", ["small", "large"], ["small data", "large data"])]
+    L = [r"\begin{tabular}{@{}lrr@{}}", r"\toprule"]
+    for bi, (title, factor, levels, heads) in enumerate(blocks):
+        if bi:
+            L.append(r"\midrule")
+        L += [rf"System & \multicolumn{{2}}{{c}}{{{title}}} \\", r"\cmidrule(lr){2-3}", " & " + " & ".join(heads) + r" \\", r"\midrule"]
+        for dbms in ("pg", "maria"):
+            for cfg in [c for c in ORDER[dbms] if c != BASE]:
+                cells = []
+                for level in levels:
+                    g = sc[(sc.dbms == dbms) & (sc.config == cfg) & (sc.factor == factor) & (sc.level == level)]
+                    cells.append("--" if g.empty else f"{g.iloc[0].delta_pp:.1f} [{g.iloc[0].ci_lo:.1f}, {g.iloc[0].ci_hi:.1f}]")
+                if any(c != "--" for c in cells):
+                    L.append(f"{esc(NAMES[(dbms, cfg)])} & " + " & ".join(cells) + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(L)
 
@@ -367,7 +382,7 @@ def tex_storage(s):
                 r = s[(s.dbms == dbms) & (s.config == cfg) & (s["size"] == size)]
                 if not r.empty:
                     r = r.iloc[0]
-                    L.append(f"{esc(NAMES[(dbms, cfg)])} & {size} & {r.MiB:.0f} & {r.vs_plain_pct:+.1f} \\\\")
+                    L.append(f"{esc(NAMES[(dbms, cfg)])} & {size} & {r.MiB:.0f} & {(r.vs_plain_pct if abs(r.vs_plain_pct) >= 0.05 else 0.0):+.1f} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(L)
 
@@ -376,7 +391,8 @@ def tex_threat(obs):
     if obs is None or obs.empty:
         return r"\textit{no data}"
     L = [r"\begin{tabular}{@{}l" + "c" * len(SCENARIOS) + r"@{}}", r"\toprule",
-         "System & " + " & ".join(n for _, n in SCENARIOS) + r" \\", r"\midrule"]
+         "System & " + " & ".join(r"\shortstack{" + n.replace(" + ", " +\\\\ ").replace(" ", "\\\\ ", 1) + "}" if " " in n else n
+                                  for _, n in SCENARIOS) + r" \\", r"\midrule"]
     for dbms in ("pg", "maria"):
         for cfg in ORDER[dbms]:
             cells = []
@@ -397,9 +413,10 @@ def tex_threat(obs):
 def tex_hyp(h):
     if h.empty:
         return r"\textit{no data}"
-    L = [r"\begin{tabular}{@{}llp{5.4cm}rl@{}}", r"\toprule", r"ID & RQ & Hypothesis & Cells & Verdict \\", r"\midrule"]
+    L = [r"\begin{tabular}{@{}lp{4.4cm}rl@{}}", r"\toprule", r"ID & Hypothesis & Cells & Verdict \\", r"\midrule"]
     for _, r in h.iterrows():
-        L.append(f"{r.id} & {r.rq} & {esc(r.statement)} & {r.supported_cells}/{r.total_cells} & {r.status.title()} \\\\")
+        verdict = {"SUPPORTED": "Supported", "PARTIALLY SUPPORTED": "Partial", "NOT SUPPORTED": "Not supp."}.get(r.status, r.status.title())
+        L.append(f"{r.id} & {esc(r.statement)} & {r.supported_cells}/{r.total_cells} & {verdict} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(L)
 
@@ -436,7 +453,7 @@ def fig_overhead(ov, rps, path, synth):
             x = np.arange(len(cells)) + (i - (len(cfgs) - 1) / 2) * w
             ax.bar(x, v, w, yerr=[lo, hi], capsize=1.5, color=PALETTE[i], label=NAMES[(dbms, cfg)], linewidth=0)
         ax.set_xticks(range(len(cells)))
-        ax.set_xticklabels([f"{'small' if s == 'small' else 'large'}\n{rp}% R" for s, rp in cells])
+        ax.set_xticklabels([f"{s}\n{rp}% reads" for s, rp in cells])
         ax.axhline(0, color="black", linewidth=0.5)
         ax.set_title(DBMS_NAME[dbms]); ax.legend(frameon=False)
     axes[0].set_ylabel("Throughput loss vs. plain (%)")
@@ -458,7 +475,7 @@ def fig_latency(desc, rps, path, synth):
             x = np.arange(len(cells)) + (i - (len(cfgs) - 1) / 2) * w
             ax.bar(x, m, w, yerr=e, capsize=1.5, color=(["#999999"] + PALETTE)[i], label=NAMES[(dbms, cfg)], linewidth=0)
         ax.set_xticks(range(len(cells)))
-        ax.set_xticklabels([f"{s}\n{rp}% R" for s, rp in cells])
+        ax.set_xticklabels([f"{s}\n{rp}% reads" for s, rp in cells])
         ax.set_title(DBMS_NAME[dbms]); ax.set_ylabel("p95 latency (ms), mean $\\pm$ SD"); ax.legend(frameon=False)
     stamp(fig, synth); fig.tight_layout(); fig.savefig(path); plt.close(fig)
 
@@ -476,8 +493,9 @@ def fig_cpu(desc, rps, path, synth):
                 m.append(0 if r.empty else r.iloc[0]["mean"])
             x = np.arange(len(cells)) + (i - (len(cfgs) - 1) / 2) * w
             ax.bar(x, m, w, color=(["#999999"] + PALETTE)[i], label=NAMES[(dbms, cfg)], linewidth=0)
-        ax.set_xticks(range(len(cells))); ax.set_xticklabels([f"{s}\n{rp}% R" for s, rp in cells])
-        ax.set_title(DBMS_NAME[dbms]); ax.legend(frameon=False)
+        ax.set_xticks(range(len(cells))); ax.set_xticklabels([f"{s}\n{rp}% reads" for s, rp in cells])
+        ax.set_ylim(0, 130); ax.set_yticks(range(0, 101, 20))          # head-room: the legend must not lie on the bars
+        ax.set_title(DBMS_NAME[dbms]); ax.legend(frameon=False, loc="upper center", ncol=3)
     axes[0].set_ylabel("Host CPU busy, user+sys (%)")
     stamp(fig, synth); fig.tight_layout(); fig.savefig(path); plt.close(fig)
 
