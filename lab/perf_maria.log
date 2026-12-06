@@ -1,0 +1,422 @@
+sudo: Authentication failed, try again.
+[19:59:37] === maria / none  (volume: plain) ===
+[19:59:38] volume up: mode=plain device=/dev/sdb target=/dev/sdb mnt=/mnt/t4a
+[19:59:45] MariaDB load: config=none size=small rows=200000
+[19:59:46]   bench_small: rows 1-200000 of 200000 inserted
+Table	Op	Msg_type	Msg_text
+bench_small.customer	analyze	status	OK
+[19:59:46] loaded bench_small: 200000 rows, 63520768 bytes
+[19:59:46] MariaDB load: config=none size=large rows=12000000
+[19:59:49]   bench_large: rows 250001-500000 of 12000000 inserted
+[19:59:49]   bench_large: rows 1-250000 of 12000000 inserted
+[19:59:50]   bench_large: rows 500001-750000 of 12000000 inserted
+[19:59:51]   bench_large: rows 750001-1000000 of 12000000 inserted
+[19:59:52]   bench_large: rows 1000001-1250000 of 12000000 inserted
+[19:59:52]   bench_large: rows 1250001-1500000 of 12000000 inserted
+[19:59:54]   bench_large: rows 1500001-1750000 of 12000000 inserted
+[19:59:54]   bench_large: rows 1750001-2000000 of 12000000 inserted
+[19:59:56]   bench_large: rows 2000001-2250000 of 12000000 inserted
+[19:59:56]   bench_large: rows 2250001-2500000 of 12000000 inserted
+[19:59:58]   bench_large: rows 2500001-2750000 of 12000000 inserted
+[19:59:58]   bench_large: rows 2750001-3000000 of 12000000 inserted
+[20:00:00]   bench_large: rows 3250001-3500000 of 12000000 inserted
+[20:00:00]   bench_large: rows 3000001-3250000 of 12000000 inserted
+[20:00:02]   bench_large: rows 3500001-3750000 of 12000000 inserted
+[20:00:02]   bench_large: rows 3750001-4000000 of 12000000 inserted
+[20:00:04]   bench_large: rows 4000001-4250000 of 12000000 inserted
+[20:00:04]   bench_large: rows 4250001-4500000 of 12000000 inserted
+[20:00:06]   bench_large: rows 4750001-5000000 of 12000000 inserted
+[20:00:06]   bench_large: rows 4500001-4750000 of 12000000 inserted
+[20:00:08]   bench_large: rows 5000001-5250000 of 12000000 inserted
+[20:00:08]   bench_large: rows 5250001-5500000 of 12000000 inserted
+[20:00:10]   bench_large: rows 5500001-5750000 of 12000000 inserted
+[20:00:10]   bench_large: rows 5750001-6000000 of 12000000 inserted
+[20:00:12]   bench_large: rows 6000001-6250000 of 12000000 inserted
+[20:00:12]   bench_large: rows 6250001-6500000 of 12000000 inserted
+[20:00:14]   bench_large: rows 6500001-6750000 of 12000000 inserted
+[20:00:14]   bench_large: rows 6750001-7000000 of 12000000 inserted
+[20:00:15]   bench_large: rows 7000001-7250000 of 12000000 inserted
+[20:00:16]   bench_large: rows 7250001-7500000 of 12000000 inserted
+[20:00:18]   bench_large: rows 7500001-7750000 of 12000000 inserted
+[20:00:18]   bench_large: rows 7750001-8000000 of 12000000 inserted
+[20:00:19]   bench_large: rows 8000001-8250000 of 12000000 inserted
+[20:00:20]   bench_large: rows 8250001-8500000 of 12000000 inserted
+[20:00:21]   bench_large: rows 8500001-8750000 of 12000000 inserted
+[20:00:21]   bench_large: rows 8750001-9000000 of 12000000 inserted
+[20:00:23]   bench_large: rows 9000001-9250000 of 12000000 inserted
+[20:00:23]   bench_large: rows 9250001-9500000 of 12000000 inserted
+[20:00:25]   bench_large: rows 9500001-9750000 of 12000000 inserted
+[20:00:25]   bench_large: rows 9750001-10000000 of 12000000 inserted
+[20:00:27]   bench_large: rows 10000001-10250000 of 12000000 inserted
+[20:00:27]   bench_large: rows 10250001-10500000 of 12000000 inserted
+[20:00:29]   bench_large: rows 10500001-10750000 of 12000000 inserted
+[20:00:29]   bench_large: rows 10750001-11000000 of 12000000 inserted
+[20:00:31]   bench_large: rows 11000001-11250000 of 12000000 inserted
+[20:00:31]   bench_large: rows 11250001-11500000 of 12000000 inserted
+[20:00:33]   bench_large: rows 11500001-11750000 of 12000000 inserted
+[20:00:33]   bench_large: rows 11750001-12000000 of 12000000 inserted
+Table	Op	Msg_type	Msg_text
+bench_large.customer	analyze	status	OK
+[20:00:56] loaded bench_large: 12000000 rows, 3893362688 bytes
+[20:00:59] warm-up   maria_none_small_r90_rep5 (30s)
+[20:01:29] measuring maria_none_small_r90_rep5 (120s)
+recorded maria_none_small_r90_rep5: tps=29420.99
+[20:03:34] warm-up   maria_none_large_r90_rep4 (30s)
+[20:04:04] measuring maria_none_large_r90_rep4 (120s)
+recorded maria_none_large_r90_rep4: tps=9088.6
+[20:06:08] warm-up   maria_none_small_r50_rep4 (30s)
+[20:06:38] measuring maria_none_small_r50_rep4 (120s)
+recorded maria_none_small_r50_rep4: tps=8848.37
+[20:08:44] warm-up   maria_none_small_r50_rep2 (30s)
+[20:09:14] measuring maria_none_small_r50_rep2 (120s)
+recorded maria_none_small_r50_rep2: tps=9392.34
+[20:11:18] warm-up   maria_none_large_r90_rep2 (30s)
+[20:11:48] measuring maria_none_large_r90_rep2 (120s)
+recorded maria_none_large_r90_rep2: tps=9100.97
+[20:13:53] warm-up   maria_none_small_r50_rep5 (30s)
+[20:14:23] measuring maria_none_small_r50_rep5 (120s)
+recorded maria_none_small_r50_rep5: tps=9147.78
+[20:16:27] warm-up   maria_none_small_r50_rep3 (30s)
+[20:16:57] measuring maria_none_small_r50_rep3 (120s)
+recorded maria_none_small_r50_rep3: tps=9163.09
+[20:19:01] warm-up   maria_none_large_r50_rep2 (30s)
+[20:19:31] measuring maria_none_large_r50_rep2 (120s)
+recorded maria_none_large_r50_rep2: tps=5071.43
+[20:21:35] warm-up   maria_none_large_r90_rep3 (30s)
+[20:22:06] measuring maria_none_large_r90_rep3 (120s)
+recorded maria_none_large_r90_rep3: tps=9232.21
+[20:24:09] warm-up   maria_none_small_r90_rep4 (30s)
+[20:24:39] measuring maria_none_small_r90_rep4 (120s)
+recorded maria_none_small_r90_rep4: tps=28159.05
+[20:26:44] warm-up   maria_none_small_r50_rep1 (30s)
+[20:27:15] measuring maria_none_small_r50_rep1 (120s)
+recorded maria_none_small_r50_rep1: tps=8694.31
+[20:29:19] warm-up   maria_none_small_r90_rep2 (30s)
+[20:29:50] measuring maria_none_small_r90_rep2 (120s)
+recorded maria_none_small_r90_rep2: tps=27788.49
+[20:31:53] warm-up   maria_none_large_r50_rep4 (30s)
+[20:32:24] measuring maria_none_large_r50_rep4 (120s)
+recorded maria_none_large_r50_rep4: tps=5089.61
+[20:34:28] warm-up   maria_none_large_r90_rep1 (30s)
+[20:34:58] measuring maria_none_large_r90_rep1 (120s)
+recorded maria_none_large_r90_rep1: tps=9277.9
+[20:37:03] warm-up   maria_none_large_r50_rep1 (30s)
+[20:37:33] measuring maria_none_large_r50_rep1 (120s)
+recorded maria_none_large_r50_rep1: tps=3667.31
+[20:39:39] warm-up   maria_none_small_r90_rep1 (30s)
+[20:40:09] measuring maria_none_small_r90_rep1 (120s)
+recorded maria_none_small_r90_rep1: tps=28051.7
+[20:42:14] warm-up   maria_none_large_r50_rep3 (30s)
+[20:42:45] measuring maria_none_large_r50_rep3 (120s)
+recorded maria_none_large_r50_rep3: tps=5063.06
+[20:44:50] warm-up   maria_none_large_r90_rep5 (30s)
+[20:45:20] measuring maria_none_large_r90_rep5 (120s)
+recorded maria_none_large_r90_rep5: tps=9237.73
+[20:47:25] warm-up   maria_none_large_r50_rep5 (30s)
+[20:47:55] measuring maria_none_large_r50_rep5 (120s)
+recorded maria_none_large_r50_rep5: tps=3807.62
+[20:50:01] warm-up   maria_none_small_r90_rep3 (30s)
+[20:50:32] measuring maria_none_small_r90_rep3 (120s)
+recorded maria_none_small_r90_rep3: tps=27806.13
+[20:52:32] volume down: mode=plain
+[20:52:32] === maria / luks  (volume: luks) ===
+[20:52:40] volume up: mode=luks device=/dev/sdb target=/dev/mapper/t4a_crypt mnt=/mnt/t4a
+[20:52:48] MariaDB load: config=luks size=small rows=200000
+[20:52:49]   bench_small: rows 1-200000 of 200000 inserted
+Table	Op	Msg_type	Msg_text
+bench_small.customer	analyze	status	OK
+[20:52:49] loaded bench_small: 200000 rows, 63520768 bytes
+[20:52:49] MariaDB load: config=luks size=large rows=12000000
+[20:52:52]   bench_large: rows 1-250000 of 12000000 inserted
+[20:52:52]   bench_large: rows 250001-500000 of 12000000 inserted
+[20:52:53]   bench_large: rows 500001-750000 of 12000000 inserted
+[20:52:54]   bench_large: rows 750001-1000000 of 12000000 inserted
+[20:52:55]   bench_large: rows 1000001-1250000 of 12000000 inserted
+[20:52:56]   bench_large: rows 1250001-1500000 of 12000000 inserted
+[20:52:57]   bench_large: rows 1500001-1750000 of 12000000 inserted
+[20:52:58]   bench_large: rows 1750001-2000000 of 12000000 inserted
+[20:52:59]   bench_large: rows 2000001-2250000 of 12000000 inserted
+[20:53:00]   bench_large: rows 2250001-2500000 of 12000000 inserted
+[20:53:01]   bench_large: rows 2500001-2750000 of 12000000 inserted
+[20:53:02]   bench_large: rows 2750001-3000000 of 12000000 inserted
+[20:53:03]   bench_large: rows 3000001-3250000 of 12000000 inserted
+[20:53:04]   bench_large: rows 3250001-3500000 of 12000000 inserted
+[20:53:05]   bench_large: rows 3500001-3750000 of 12000000 inserted
+[20:53:06]   bench_large: rows 3750001-4000000 of 12000000 inserted
+[20:53:07]   bench_large: rows 4000001-4250000 of 12000000 inserted
+[20:53:08]   bench_large: rows 4250001-4500000 of 12000000 inserted
+[20:53:10]   bench_large: rows 4500001-4750000 of 12000000 inserted
+[20:53:10]   bench_large: rows 4750001-5000000 of 12000000 inserted
+[20:53:12]   bench_large: rows 5000001-5250000 of 12000000 inserted
+[20:53:12]   bench_large: rows 5250001-5500000 of 12000000 inserted
+[20:53:14]   bench_large: rows 5500001-5750000 of 12000000 inserted
+[20:53:14]   bench_large: rows 5750001-6000000 of 12000000 inserted
+[20:53:16]   bench_large: rows 6000001-6250000 of 12000000 inserted
+[20:53:16]   bench_large: rows 6250001-6500000 of 12000000 inserted
+[20:53:18]   bench_large: rows 6750001-7000000 of 12000000 inserted
+[20:53:18]   bench_large: rows 6500001-6750000 of 12000000 inserted
+[20:53:21]   bench_large: rows 7250001-7500000 of 12000000 inserted
+[20:53:21]   bench_large: rows 7000001-7250000 of 12000000 inserted
+[20:53:23]   bench_large: rows 7500001-7750000 of 12000000 inserted
+[20:53:23]   bench_large: rows 7750001-8000000 of 12000000 inserted
+[20:53:25]   bench_large: rows 8000001-8250000 of 12000000 inserted
+[20:53:25]   bench_large: rows 8250001-8500000 of 12000000 inserted
+[20:53:27]   bench_large: rows 8500001-8750000 of 12000000 inserted
+[20:53:27]   bench_large: rows 8750001-9000000 of 12000000 inserted
+[20:53:29]   bench_large: rows 9000001-9250000 of 12000000 inserted
+[20:53:29]   bench_large: rows 9250001-9500000 of 12000000 inserted
+[20:53:31]   bench_large: rows 9500001-9750000 of 12000000 inserted
+[20:53:31]   bench_large: rows 9750001-10000000 of 12000000 inserted
+[20:53:33]   bench_large: rows 10000001-10250000 of 12000000 inserted
+[20:53:33]   bench_large: rows 10250001-10500000 of 12000000 inserted
+[20:53:35]   bench_large: rows 10500001-10750000 of 12000000 inserted
+[20:53:36]   bench_large: rows 10750001-11000000 of 12000000 inserted
+[20:53:37]   bench_large: rows 11000001-11250000 of 12000000 inserted
+[20:53:38]   bench_large: rows 11250001-11500000 of 12000000 inserted
+[20:53:39]   bench_large: rows 11500001-11750000 of 12000000 inserted
+[20:53:40]   bench_large: rows 11750001-12000000 of 12000000 inserted
+Table	Op	Msg_type	Msg_text
+bench_large.customer	analyze	status	OK
+[20:54:04] loaded bench_large: 12000000 rows, 3890216960 bytes
+[20:54:07] warm-up   maria_luks_large_r90_rep5 (30s)
+[20:54:37] measuring maria_luks_large_r90_rep5 (120s)
+[00:26:30] config maria/none complete (20 runs), skipping
+[00:26:30] === maria / luks  (volume: luks) ===
+[00:26:37] volume up: mode=luks device=/dev/sdb target=/dev/mapper/t4a_crypt mnt=/mnt/t4a
+[00:26:47] MariaDB load: config=luks size=small rows=200000
+[00:26:48]   bench_small: rows 1-200000 of 200000 inserted
+Table	Op	Msg_type	Msg_text
+bench_small.customer	analyze	status	OK
+[00:26:48] loaded bench_small: 200000 rows, 63520768 bytes
+[00:26:48] MariaDB load: config=luks size=large rows=12000000
+[00:26:50]   bench_large: rows 1-250000 of 12000000 inserted
+[00:26:50]   bench_large: rows 250001-500000 of 12000000 inserted
+[00:26:52]   bench_large: rows 500001-750000 of 12000000 inserted
+[00:26:52]   bench_large: rows 750001-1000000 of 12000000 inserted
+[00:26:53]   bench_large: rows 1000001-1250000 of 12000000 inserted
+[00:26:54]   bench_large: rows 1250001-1500000 of 12000000 inserted
+[00:26:55]   bench_large: rows 1500001-1750000 of 12000000 inserted
+[00:26:56]   bench_large: rows 1750001-2000000 of 12000000 inserted
+[00:26:57]   bench_large: rows 2000001-2250000 of 12000000 inserted
+[00:26:58]   bench_large: rows 2250001-2500000 of 12000000 inserted
+[00:26:59]   bench_large: rows 2500001-2750000 of 12000000 inserted
+[00:26:59]   bench_large: rows 2750001-3000000 of 12000000 inserted
+[00:27:01]   bench_large: rows 3000001-3250000 of 12000000 inserted
+[00:27:01]   bench_large: rows 3250001-3500000 of 12000000 inserted
+[00:27:03]   bench_large: rows 3500001-3750000 of 12000000 inserted
+[00:27:03]   bench_large: rows 3750001-4000000 of 12000000 inserted
+[00:27:05]   bench_large: rows 4000001-4250000 of 12000000 inserted
+[00:27:05]   bench_large: rows 4250001-4500000 of 12000000 inserted
+[00:27:07]   bench_large: rows 4500001-4750000 of 12000000 inserted
+[00:27:07]   bench_large: rows 4750001-5000000 of 12000000 inserted
+[00:27:08]   bench_large: rows 5000001-5250000 of 12000000 inserted
+[00:27:09]   bench_large: rows 5250001-5500000 of 12000000 inserted
+[00:27:10]   bench_large: rows 5500001-5750000 of 12000000 inserted
+[00:27:11]   bench_large: rows 5750001-6000000 of 12000000 inserted
+[00:27:12]   bench_large: rows 6000001-6250000 of 12000000 inserted
+[00:27:12]   bench_large: rows 6250001-6500000 of 12000000 inserted
+[00:27:14]   bench_large: rows 6750001-7000000 of 12000000 inserted
+[00:27:14]   bench_large: rows 6500001-6750000 of 12000000 inserted
+[00:27:16]   bench_large: rows 7000001-7250000 of 12000000 inserted
+[00:27:16]   bench_large: rows 7250001-7500000 of 12000000 inserted
+[00:27:18]   bench_large: rows 7500001-7750000 of 12000000 inserted
+[00:27:18]   bench_large: rows 7750001-8000000 of 12000000 inserted
+[00:27:20]   bench_large: rows 8000001-8250000 of 12000000 inserted
+[00:27:20]   bench_large: rows 8250001-8500000 of 12000000 inserted
+[00:27:22]   bench_large: rows 8750001-9000000 of 12000000 inserted
+[00:27:22]   bench_large: rows 8500001-8750000 of 12000000 inserted
+[00:27:24]   bench_large: rows 9250001-9500000 of 12000000 inserted
+[00:27:24]   bench_large: rows 9000001-9250000 of 12000000 inserted
+[00:27:26]   bench_large: rows 9500001-9750000 of 12000000 inserted
+[00:27:26]   bench_large: rows 9750001-10000000 of 12000000 inserted
+[00:27:28]   bench_large: rows 10000001-10250000 of 12000000 inserted
+[00:27:28]   bench_large: rows 10250001-10500000 of 12000000 inserted
+[00:27:30]   bench_large: rows 10500001-10750000 of 12000000 inserted
+[00:27:30]   bench_large: rows 10750001-11000000 of 12000000 inserted
+[00:27:32]   bench_large: rows 11000001-11250000 of 12000000 inserted
+[00:27:32]   bench_large: rows 11250001-11500000 of 12000000 inserted
+[00:27:34]   bench_large: rows 11500001-11750000 of 12000000 inserted
+[00:27:34]   bench_large: rows 11750001-12000000 of 12000000 inserted
+Table	Op	Msg_type	Msg_text
+bench_large.customer	analyze	status	OK
+[00:28:00] loaded bench_large: 12000000 rows, 3890216960 bytes
+[00:28:01] skip maria_luks_large_r90_rep5 (already recorded)
+[00:28:04] warm-up   maria_luks_small_r90_rep1 (30s)
+[00:28:35] measuring maria_luks_small_r90_rep1 (120s)
+recorded maria_luks_small_r90_rep1: tps=28990.95
+[00:30:38] warm-up   maria_luks_large_r50_rep1 (30s)
+[00:31:09] measuring maria_luks_large_r50_rep1 (120s)
+recorded maria_luks_large_r50_rep1: tps=4760.34
+[00:33:13] warm-up   maria_luks_large_r90_rep2 (30s)
+[00:33:43] measuring maria_luks_large_r90_rep2 (120s)
+recorded maria_luks_large_r90_rep2: tps=8913.87
+[00:35:46] warm-up   maria_luks_small_r90_rep5 (30s)
+[00:36:17] measuring maria_luks_small_r90_rep5 (120s)
+recorded maria_luks_small_r90_rep5: tps=30220.01
+[00:38:20] warm-up   maria_luks_large_r50_rep3 (30s)
+[00:38:51] measuring maria_luks_large_r50_rep3 (120s)
+recorded maria_luks_large_r50_rep3: tps=4902.43
+[00:40:56] warm-up   maria_luks_small_r90_rep4 (30s)
+[00:41:26] measuring maria_luks_small_r90_rep4 (120s)
+recorded maria_luks_small_r90_rep4: tps=30564.84
+[00:43:30] warm-up   maria_luks_small_r50_rep5 (30s)
+[00:44:00] measuring maria_luks_small_r50_rep5 (120s)
+recorded maria_luks_small_r50_rep5: tps=8727.42
+[00:46:03] warm-up   maria_luks_large_r90_rep1 (30s)
+[00:46:34] measuring maria_luks_large_r90_rep1 (120s)
+recorded maria_luks_large_r90_rep1: tps=8796.34
+[00:48:37] warm-up   maria_luks_large_r90_rep3 (30s)
+[00:49:08] measuring maria_luks_large_r90_rep3 (120s)
+recorded maria_luks_large_r90_rep3: tps=8812.91
+[00:51:11] warm-up   maria_luks_small_r50_rep4 (30s)
+[00:51:42] measuring maria_luks_small_r50_rep4 (120s)
+recorded maria_luks_small_r50_rep4: tps=8617.58
+[00:53:44] warm-up   maria_luks_small_r90_rep3 (30s)
+[00:54:14] measuring maria_luks_small_r90_rep3 (120s)
+recorded maria_luks_small_r90_rep3: tps=30156.73
+[00:56:16] warm-up   maria_luks_large_r50_rep4 (30s)
+[00:56:47] measuring maria_luks_large_r50_rep4 (120s)
+recorded maria_luks_large_r50_rep4: tps=4899.78
+[00:58:51] warm-up   maria_luks_small_r50_rep2 (30s)
+[00:59:21] measuring maria_luks_small_r50_rep2 (120s)
+recorded maria_luks_small_r50_rep2: tps=8193.42
+[01:01:25] warm-up   maria_luks_small_r90_rep2 (30s)
+[01:01:55] measuring maria_luks_small_r90_rep2 (120s)
+recorded maria_luks_small_r90_rep2: tps=30577.19
+[01:04:00] warm-up   maria_luks_small_r50_rep3 (30s)
+[01:04:30] measuring maria_luks_small_r50_rep3 (120s)
+recorded maria_luks_small_r50_rep3: tps=8703.05
+[01:06:34] warm-up   maria_luks_large_r50_rep2 (30s)
+[01:07:04] measuring maria_luks_large_r50_rep2 (120s)
+recorded maria_luks_large_r50_rep2: tps=4936.9
+[01:09:08] warm-up   maria_luks_large_r50_rep5 (30s)
+[01:09:39] measuring maria_luks_large_r50_rep5 (120s)
+recorded maria_luks_large_r50_rep5: tps=4951.87
+[01:11:43] warm-up   maria_luks_small_r50_rep1 (30s)
+[01:12:13] measuring maria_luks_small_r50_rep1 (120s)
+recorded maria_luks_small_r50_rep1: tps=8225.21
+[01:14:17] warm-up   maria_luks_large_r90_rep4 (30s)
+[01:14:47] measuring maria_luks_large_r90_rep4 (120s)
+recorded maria_luks_large_r90_rep4: tps=8766.69
+[01:16:48] volume down: mode=luks
+[01:16:48] === maria / native  (volume: plain) ===
+[01:16:48] volume up: mode=plain device=/dev/sdb target=/dev/sdb mnt=/mnt/t4a
+[01:16:57] MariaDB load: config=native size=small rows=200000
+[01:16:59]   bench_small: rows 1-200000 of 200000 inserted
+Table	Op	Msg_type	Msg_text
+bench_small.customer	analyze	status	OK
+[01:17:00] loaded bench_small: 200000 rows, 63520768 bytes
+[01:17:00] MariaDB load: config=native size=large rows=12000000
+[01:17:03]   bench_large: rows 250001-500000 of 12000000 inserted
+[01:17:03]   bench_large: rows 1-250000 of 12000000 inserted
+[01:17:06]   bench_large: rows 500001-750000 of 12000000 inserted
+[01:17:06]   bench_large: rows 750001-1000000 of 12000000 inserted
+[01:17:10]   bench_large: rows 1250001-1500000 of 12000000 inserted
+[01:17:10]   bench_large: rows 1000001-1250000 of 12000000 inserted
+[01:17:13]   bench_large: rows 1500001-1750000 of 12000000 inserted
+[01:17:13]   bench_large: rows 1750001-2000000 of 12000000 inserted
+[01:17:15]   bench_large: rows 2000001-2250000 of 12000000 inserted
+[01:17:15]   bench_large: rows 2250001-2500000 of 12000000 inserted
+[01:17:19]   bench_large: rows 2750001-3000000 of 12000000 inserted
+[01:17:19]   bench_large: rows 2500001-2750000 of 12000000 inserted
+[01:17:22]   bench_large: rows 3250001-3500000 of 12000000 inserted
+[01:17:22]   bench_large: rows 3000001-3250000 of 12000000 inserted
+[01:17:25]   bench_large: rows 3500001-3750000 of 12000000 inserted
+[01:17:25]   bench_large: rows 3750001-4000000 of 12000000 inserted
+[01:17:28]   bench_large: rows 4250001-4500000 of 12000000 inserted
+[01:17:28]   bench_large: rows 4000001-4250000 of 12000000 inserted
+[01:17:31]   bench_large: rows 4500001-4750000 of 12000000 inserted
+[01:17:31]   bench_large: rows 4750001-5000000 of 12000000 inserted
+[01:17:34]   bench_large: rows 5000001-5250000 of 12000000 inserted
+[01:17:34]   bench_large: rows 5250001-5500000 of 12000000 inserted
+[01:17:37]   bench_large: rows 5500001-5750000 of 12000000 inserted
+[01:17:38]   bench_large: rows 5750001-6000000 of 12000000 inserted
+[01:17:41]   bench_large: rows 6250001-6500000 of 12000000 inserted
+[01:17:41]   bench_large: rows 6000001-6250000 of 12000000 inserted
+[01:17:44]   bench_large: rows 6500001-6750000 of 12000000 inserted
+[01:17:44]   bench_large: rows 6750001-7000000 of 12000000 inserted
+[01:17:47]   bench_large: rows 7000001-7250000 of 12000000 inserted
+[01:17:47]   bench_large: rows 7250001-7500000 of 12000000 inserted
+[01:17:50]   bench_large: rows 7500001-7750000 of 12000000 inserted
+[01:17:50]   bench_large: rows 7750001-8000000 of 12000000 inserted
+[01:17:53]   bench_large: rows 8000001-8250000 of 12000000 inserted
+[01:17:53]   bench_large: rows 8250001-8500000 of 12000000 inserted
+[01:17:56]   bench_large: rows 8500001-8750000 of 12000000 inserted
+[01:17:56]   bench_large: rows 8750001-9000000 of 12000000 inserted
+[01:17:59]   bench_large: rows 9000001-9250000 of 12000000 inserted
+[01:17:59]   bench_large: rows 9250001-9500000 of 12000000 inserted
+[01:18:03]   bench_large: rows 9750001-10000000 of 12000000 inserted
+[01:18:03]   bench_large: rows 9500001-9750000 of 12000000 inserted
+[01:18:06]   bench_large: rows 10000001-10250000 of 12000000 inserted
+[01:18:06]   bench_large: rows 10250001-10500000 of 12000000 inserted
+[01:18:09]   bench_large: rows 10500001-10750000 of 12000000 inserted
+[01:18:09]   bench_large: rows 10750001-11000000 of 12000000 inserted
+[01:18:12]   bench_large: rows 11000001-11250000 of 12000000 inserted
+[01:18:12]   bench_large: rows 11250001-11500000 of 12000000 inserted
+[01:18:15]   bench_large: rows 11750001-12000000 of 12000000 inserted
+[01:18:15]   bench_large: rows 11500001-11750000 of 12000000 inserted
+Table	Op	Msg_type	Msg_text
+bench_large.customer	analyze	status	OK
+[01:18:39] loaded bench_large: 12000000 rows, 3895459840 bytes
+[01:18:42] warm-up   maria_native_large_r90_rep5 (30s)
+[01:19:13] measuring maria_native_large_r90_rep5 (120s)
+recorded maria_native_large_r90_rep5: tps=8964.3
+[01:21:15] warm-up   maria_native_small_r90_rep2 (30s)
+[01:21:45] measuring maria_native_small_r90_rep2 (120s)
+recorded maria_native_small_r90_rep2: tps=29149.07
+[01:23:49] warm-up   maria_native_small_r90_rep3 (30s)
+[01:24:20] measuring maria_native_small_r90_rep3 (120s)
+recorded maria_native_small_r90_rep3: tps=30141.36
+[01:26:24] warm-up   maria_native_small_r50_rep3 (30s)
+[01:26:54] measuring maria_native_small_r50_rep3 (120s)
+recorded maria_native_small_r50_rep3: tps=8611.18
+[01:28:58] warm-up   maria_native_large_r50_rep3 (30s)
+[01:29:28] measuring maria_native_large_r50_rep3 (120s)
+recorded maria_native_large_r50_rep3: tps=4967.78
+[01:31:32] warm-up   maria_native_small_r50_rep4 (30s)
+[01:32:03] measuring maria_native_small_r50_rep4 (120s)
+recorded maria_native_small_r50_rep4: tps=8827.67
+[01:34:06] warm-up   maria_native_small_r90_rep4 (30s)
+[01:34:37] measuring maria_native_small_r90_rep4 (120s)
+recorded maria_native_small_r90_rep4: tps=30206.57
+[01:36:39] warm-up   maria_native_small_r50_rep1 (30s)
+[01:37:09] measuring maria_native_small_r50_rep1 (120s)
+recorded maria_native_small_r50_rep1: tps=8508.42
+[01:39:13] warm-up   maria_native_small_r50_rep2 (30s)
+[01:39:43] measuring maria_native_small_r50_rep2 (120s)
+recorded maria_native_small_r50_rep2: tps=8245.09
+[01:41:47] warm-up   maria_native_large_r50_rep1 (30s)
+[01:42:17] measuring maria_native_large_r50_rep1 (120s)
+recorded maria_native_large_r50_rep1: tps=4941.33
+[01:44:21] warm-up   maria_native_small_r90_rep1 (30s)
+[01:44:52] measuring maria_native_small_r90_rep1 (120s)
+recorded maria_native_small_r90_rep1: tps=29850.85
+[01:46:56] warm-up   maria_native_large_r90_rep4 (30s)
+[01:47:26] measuring maria_native_large_r90_rep4 (120s)
+recorded maria_native_large_r90_rep4: tps=8952.24
+[01:49:29] warm-up   maria_native_large_r50_rep4 (30s)
+[01:50:00] measuring maria_native_large_r50_rep4 (120s)
+recorded maria_native_large_r50_rep4: tps=5004.42
+[01:52:02] warm-up   maria_native_small_r50_rep5 (30s)
+[01:52:33] measuring maria_native_small_r50_rep5 (120s)
+recorded maria_native_small_r50_rep5: tps=8502.45
+[01:54:36] warm-up   maria_native_large_r50_rep5 (30s)
+[01:55:07] measuring maria_native_large_r50_rep5 (120s)
+recorded maria_native_large_r50_rep5: tps=5000.32
+[01:57:11] warm-up   maria_native_small_r90_rep5 (30s)
+[01:57:41] measuring maria_native_small_r90_rep5 (120s)
+recorded maria_native_small_r90_rep5: tps=30002.89
+[01:59:46] warm-up   maria_native_large_r50_rep2 (30s)
+[02:00:16] measuring maria_native_large_r50_rep2 (120s)
+recorded maria_native_large_r50_rep2: tps=4927.43
+[02:02:20] warm-up   maria_native_large_r90_rep1 (30s)
+[02:02:51] measuring maria_native_large_r90_rep1 (120s)
+recorded maria_native_large_r90_rep1: tps=9046.41
+[02:04:54] warm-up   maria_native_large_r90_rep3 (30s)
+[02:05:24] measuring maria_native_large_r90_rep3 (120s)
+recorded maria_native_large_r90_rep3: tps=7178.14
+[02:07:30] warm-up   maria_native_large_r90_rep2 (30s)
+[02:08:01] measuring maria_native_large_r90_rep2 (120s)
+recorded maria_native_large_r90_rep2: tps=7467.11
+[02:10:01] volume down: mode=plain
+[02:10:01] matrix finished: 120 runs in /home/viktori/T4A_project/lab/results/runs.csv

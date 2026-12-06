@@ -1,0 +1,11 @@
+/dev/mapper/t4a_crypt is active.
+  type:    LUKS2
+  cipher:  aes-xts-plain64
+  keysize: 512 [bits]
+  key location: keyring
+  device:  /dev/loop5
+  loop:    /var/lib/t4a/disk_threats.img
+  sector size:  512 [bytes]
+  offset:  32768 [512-byte units] (16777216 [bytes])
+  size:    12550144 [512-byte units] (6425673728 [bytes])
+  mode:    read/write

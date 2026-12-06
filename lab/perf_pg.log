@@ -1,0 +1,355 @@
+[17:03:11] === pg / pgcrypto_pgp  (volume: plain) ===
+[17:03:12] volume up: mode=plain device=/dev/sdb target=/dev/sdb mnt=/mnt/t4a
+[17:03:15] PostgreSQL load: config=pgcrypto_pgp size=small rows=200000
+NOTICE:  database "bench_small" does not exist, skipping
+[17:03:39]   bench_small: rows 1-200000 of 200000 inserted
+[17:03:40] loaded bench_small: 200000 rows, 90404531 bytes
+[17:03:40] PostgreSQL load: config=pgcrypto_pgp size=large rows=12000000
+NOTICE:  database "bench_large" does not exist, skipping
+[17:04:14]   bench_large: rows 250001-500000 of 12000000 inserted
+[17:04:15]   bench_large: rows 1-250000 of 12000000 inserted
+[17:04:49]   bench_large: rows 500001-750000 of 12000000 inserted
+[17:04:50]   bench_large: rows 750001-1000000 of 12000000 inserted
+[17:05:24]   bench_large: rows 1000001-1250000 of 12000000 inserted
+[17:05:25]   bench_large: rows 1250001-1500000 of 12000000 inserted
+[17:06:00]   bench_large: rows 1500001-1750000 of 12000000 inserted
+[17:06:01]   bench_large: rows 1750001-2000000 of 12000000 inserted
+[17:06:37]   bench_large: rows 2000001-2250000 of 12000000 inserted
+[17:06:37]   bench_large: rows 2250001-2500000 of 12000000 inserted
+[17:07:14]   bench_large: rows 2500001-2750000 of 12000000 inserted
+[17:07:14]   bench_large: rows 2750001-3000000 of 12000000 inserted
+[17:07:51]   bench_large: rows 3000001-3250000 of 12000000 inserted
+[17:07:51]   bench_large: rows 3250001-3500000 of 12000000 inserted
+[17:08:29]   bench_large: rows 3500001-3750000 of 12000000 inserted
+[17:08:30]   bench_large: rows 3750001-4000000 of 12000000 inserted
+[17:09:07]   bench_large: rows 4000001-4250000 of 12000000 inserted
+[17:09:08]   bench_large: rows 4250001-4500000 of 12000000 inserted
+[17:09:46]   bench_large: rows 4500001-4750000 of 12000000 inserted
+[17:09:48]   bench_large: rows 4750001-5000000 of 12000000 inserted
+[17:10:26]   bench_large: rows 5000001-5250000 of 12000000 inserted
+[17:10:28]   bench_large: rows 5250001-5500000 of 12000000 inserted
+[17:11:06]   bench_large: rows 5500001-5750000 of 12000000 inserted
+[17:11:07]   bench_large: rows 5750001-6000000 of 12000000 inserted
+[17:11:45]   bench_large: rows 6000001-6250000 of 12000000 inserted
+[17:11:46]   bench_large: rows 6250001-6500000 of 12000000 inserted
+[17:12:25]   bench_large: rows 6500001-6750000 of 12000000 inserted
+[17:12:26]   bench_large: rows 6750001-7000000 of 12000000 inserted
+[17:13:06]   bench_large: rows 7000001-7250000 of 12000000 inserted
+[17:13:07]   bench_large: rows 7250001-7500000 of 12000000 inserted
+[17:13:47]   bench_large: rows 7500001-7750000 of 12000000 inserted
+[17:13:48]   bench_large: rows 7750001-8000000 of 12000000 inserted
+[17:14:28]   bench_large: rows 8000001-8250000 of 12000000 inserted
+[17:14:30]   bench_large: rows 8250001-8500000 of 12000000 inserted
+[17:15:07]   bench_large: rows 8500001-8750000 of 12000000 inserted
+[17:15:10]   bench_large: rows 8750001-9000000 of 12000000 inserted
+[17:15:47]   bench_large: rows 9000001-9250000 of 12000000 inserted
+[17:15:49]   bench_large: rows 9250001-9500000 of 12000000 inserted
+[17:16:27]   bench_large: rows 9500001-9750000 of 12000000 inserted
+[17:16:30]   bench_large: rows 9750001-10000000 of 12000000 inserted
+[17:17:06]   bench_large: rows 10000001-10250000 of 12000000 inserted
+[17:17:09]   bench_large: rows 10250001-10500000 of 12000000 inserted
+[17:17:45]   bench_large: rows 10500001-10750000 of 12000000 inserted
+[17:17:48]   bench_large: rows 10750001-11000000 of 12000000 inserted
+[17:18:25]   bench_large: rows 11000001-11250000 of 12000000 inserted
+[17:18:28]   bench_large: rows 11250001-11500000 of 12000000 inserted
+[17:19:05]   bench_large: rows 11500001-11750000 of 12000000 inserted
+[17:19:08]   bench_large: rows 11750001-12000000 of 12000000 inserted
+[17:19:14] loaded bench_large: 12000000 rows, 5067863731 bytes
+[17:19:16] warm-up   pg_pgcrypto_pgp_large_r90_rep3 (30s)
+[17:19:46] measuring pg_pgcrypto_pgp_large_r90_rep3 (120s)
+recorded pg_pgcrypto_pgp_large_r90_rep3: tps=5133.336902
+[17:21:50] warm-up   pg_pgcrypto_pgp_small_r50_rep2 (30s)
+[17:22:20] measuring pg_pgcrypto_pgp_small_r50_rep2 (120s)
+recorded pg_pgcrypto_pgp_small_r50_rep2: tps=5738.806736
+[17:24:22] warm-up   pg_pgcrypto_pgp_small_r90_rep2 (30s)
+[17:24:52] measuring pg_pgcrypto_pgp_small_r90_rep2 (120s)
+recorded pg_pgcrypto_pgp_small_r90_rep2: tps=8017.459328
+[17:26:55] warm-up   pg_pgcrypto_pgp_large_r50_rep1 (30s)
+[17:27:25] measuring pg_pgcrypto_pgp_large_r50_rep1 (120s)
+recorded pg_pgcrypto_pgp_large_r50_rep1: tps=3581.088485
+[17:29:29] warm-up   pg_pgcrypto_pgp_large_r90_rep2 (30s)
+[17:29:59] measuring pg_pgcrypto_pgp_large_r90_rep2 (120s)
+recorded pg_pgcrypto_pgp_large_r90_rep2: tps=4977.918799
+[17:32:02] warm-up   pg_pgcrypto_pgp_small_r50_rep5 (30s)
+[17:32:32] measuring pg_pgcrypto_pgp_small_r50_rep5 (120s)
+recorded pg_pgcrypto_pgp_small_r50_rep5: tps=5536.199517
+[17:34:35] warm-up   pg_pgcrypto_pgp_large_r50_rep2 (30s)
+[17:35:05] measuring pg_pgcrypto_pgp_large_r50_rep2 (120s)
+recorded pg_pgcrypto_pgp_large_r50_rep2: tps=3536.352371
+[17:37:09] warm-up   pg_pgcrypto_pgp_small_r90_rep4 (30s)
+[17:37:39] measuring pg_pgcrypto_pgp_small_r90_rep4 (120s)
+recorded pg_pgcrypto_pgp_small_r90_rep4: tps=7841.886284
+[17:39:42] warm-up   pg_pgcrypto_pgp_small_r50_rep3 (30s)
+[17:40:12] measuring pg_pgcrypto_pgp_small_r50_rep3 (120s)
+recorded pg_pgcrypto_pgp_small_r50_rep3: tps=5387.564437
+[17:42:15] warm-up   pg_pgcrypto_pgp_large_r90_rep1 (30s)
+[17:42:45] measuring pg_pgcrypto_pgp_large_r90_rep1 (120s)
+recorded pg_pgcrypto_pgp_large_r90_rep1: tps=4734.886313
+[17:44:48] warm-up   pg_pgcrypto_pgp_large_r50_rep5 (30s)
+[17:45:18] measuring pg_pgcrypto_pgp_large_r50_rep5 (120s)
+recorded pg_pgcrypto_pgp_large_r50_rep5: tps=3534.78781
+[17:47:22] warm-up   pg_pgcrypto_pgp_small_r90_rep3 (30s)
+[17:47:52] measuring pg_pgcrypto_pgp_small_r90_rep3 (120s)
+recorded pg_pgcrypto_pgp_small_r90_rep3: tps=7918.915706
+[17:49:55] warm-up   pg_pgcrypto_pgp_small_r90_rep5 (30s)
+[17:50:25] measuring pg_pgcrypto_pgp_small_r90_rep5 (120s)
+recorded pg_pgcrypto_pgp_small_r90_rep5: tps=7952.303296
+[17:52:28] warm-up   pg_pgcrypto_pgp_small_r90_rep1 (30s)
+[17:52:58] measuring pg_pgcrypto_pgp_small_r90_rep1 (120s)
+recorded pg_pgcrypto_pgp_small_r90_rep1: tps=8205.447193
+[17:55:01] warm-up   pg_pgcrypto_pgp_small_r50_rep1 (30s)
+[17:55:31] measuring pg_pgcrypto_pgp_small_r50_rep1 (120s)
+recorded pg_pgcrypto_pgp_small_r50_rep1: tps=5640.709292
+[17:57:33] warm-up   pg_pgcrypto_pgp_small_r50_rep4 (30s)
+[17:58:04] measuring pg_pgcrypto_pgp_small_r50_rep4 (120s)
+recorded pg_pgcrypto_pgp_small_r50_rep4: tps=5608.986764
+[18:00:06] warm-up   pg_pgcrypto_pgp_large_r50_rep4 (30s)
+[18:00:36] measuring pg_pgcrypto_pgp_large_r50_rep4 (120s)
+recorded pg_pgcrypto_pgp_large_r50_rep4: tps=3505.424709
+[18:02:40] warm-up   pg_pgcrypto_pgp_large_r50_rep3 (30s)
+[18:03:10] measuring pg_pgcrypto_pgp_large_r50_rep3 (120s)
+recorded pg_pgcrypto_pgp_large_r50_rep3: tps=3541.416396
+[18:05:13] warm-up   pg_pgcrypto_pgp_large_r90_rep5 (30s)
+[18:05:44] measuring pg_pgcrypto_pgp_large_r90_rep5 (120s)
+recorded pg_pgcrypto_pgp_large_r90_rep5: tps=4209.694544
+[18:07:47] warm-up   pg_pgcrypto_pgp_large_r90_rep4 (30s)
+[18:08:17] measuring pg_pgcrypto_pgp_large_r90_rep4 (120s)
+recorded pg_pgcrypto_pgp_large_r90_rep4: tps=4689.131943
+[18:10:18] volume down: mode=plain
+[18:10:18] === pg / none  (volume: plain) ===
+[18:10:19] volume up: mode=plain device=/dev/sdb target=/dev/sdb mnt=/mnt/t4a
+[18:10:22] PostgreSQL load: config=none size=small rows=200000
+NOTICE:  database "bench_small" does not exist, skipping
+[18:10:24]   bench_small: rows 1-200000 of 200000 inserted
+[18:10:25] loaded bench_small: 200000 rows, 75273907 bytes
+[18:10:25] PostgreSQL load: config=none size=large rows=12000000
+NOTICE:  database "bench_large" does not exist, skipping
+[18:10:26]   bench_large: rows 250001-500000 of 12000000 inserted
+[18:10:26]   bench_large: rows 1-250000 of 12000000 inserted
+[18:10:28]   bench_large: rows 750001-1000000 of 12000000 inserted
+[18:10:28]   bench_large: rows 500001-750000 of 12000000 inserted
+[18:10:30]   bench_large: rows 1000001-1250000 of 12000000 inserted
+[18:10:31]   bench_large: rows 1250001-1500000 of 12000000 inserted
+[18:10:34]   bench_large: rows 1500001-1750000 of 12000000 inserted
+[18:10:34]   bench_large: rows 1750001-2000000 of 12000000 inserted
+[18:10:36]   bench_large: rows 2250001-2500000 of 12000000 inserted
+[18:10:37]   bench_large: rows 2000001-2250000 of 12000000 inserted
+[18:10:38]   bench_large: rows 2500001-2750000 of 12000000 inserted
+[18:10:38]   bench_large: rows 2750001-3000000 of 12000000 inserted
+[18:10:39]   bench_large: rows 3250001-3500000 of 12000000 inserted
+[18:10:40]   bench_large: rows 3000001-3250000 of 12000000 inserted
+[18:10:41]   bench_large: rows 3500001-3750000 of 12000000 inserted
+[18:10:41]   bench_large: rows 3750001-4000000 of 12000000 inserted
+[18:10:42]   bench_large: rows 4000001-4250000 of 12000000 inserted
+[18:10:43]   bench_large: rows 4250001-4500000 of 12000000 inserted
+[18:10:44]   bench_large: rows 4500001-4750000 of 12000000 inserted
+[18:10:44]   bench_large: rows 4750001-5000000 of 12000000 inserted
+[18:10:45]   bench_large: rows 5250001-5500000 of 12000000 inserted
+[18:10:45]   bench_large: rows 5000001-5250000 of 12000000 inserted
+[18:10:47]   bench_large: rows 5500001-5750000 of 12000000 inserted
+[18:10:47]   bench_large: rows 5750001-6000000 of 12000000 inserted
+[18:10:48]   bench_large: rows 6250001-6500000 of 12000000 inserted
+[18:10:48]   bench_large: rows 6000001-6250000 of 12000000 inserted
+[18:10:50]   bench_large: rows 6750001-7000000 of 12000000 inserted
+[18:10:50]   bench_large: rows 6500001-6750000 of 12000000 inserted
+[18:10:51]   bench_large: rows 7000001-7250000 of 12000000 inserted
+[18:10:51]   bench_large: rows 7250001-7500000 of 12000000 inserted
+[18:10:52]   bench_large: rows 7500001-7750000 of 12000000 inserted
+[18:10:52]   bench_large: rows 7750001-8000000 of 12000000 inserted
+[18:10:54]   bench_large: rows 8250001-8500000 of 12000000 inserted
+[18:10:54]   bench_large: rows 8000001-8250000 of 12000000 inserted
+[18:10:55]   bench_large: rows 8500001-8750000 of 12000000 inserted
+[18:10:55]   bench_large: rows 8750001-9000000 of 12000000 inserted
+[18:10:57]   bench_large: rows 9000001-9250000 of 12000000 inserted
+[18:10:57]   bench_large: rows 9250001-9500000 of 12000000 inserted
+[18:10:58]   bench_large: rows 9750001-10000000 of 12000000 inserted
+[18:10:58]   bench_large: rows 9500001-9750000 of 12000000 inserted
+[18:11:00]   bench_large: rows 10250001-10500000 of 12000000 inserted
+[18:11:00]   bench_large: rows 10000001-10250000 of 12000000 inserted
+[18:11:01]   bench_large: rows 10500001-10750000 of 12000000 inserted
+[18:11:01]   bench_large: rows 10750001-11000000 of 12000000 inserted
+[18:11:02]   bench_large: rows 11000001-11250000 of 12000000 inserted
+[18:11:03]   bench_large: rows 11250001-11500000 of 12000000 inserted
+[18:11:04]   bench_large: rows 11500001-11750000 of 12000000 inserted
+[18:11:04]   bench_large: rows 11750001-12000000 of 12000000 inserted
+[18:11:17] loaded bench_large: 12000000 rows, 4146747059 bytes
+[18:11:19] warm-up   pg_none_large_r50_rep4 (30s)
+[18:11:50] measuring pg_none_large_r50_rep4 (120s)
+recorded pg_none_large_r50_rep4: tps=3608.061222
+[18:13:54] warm-up   pg_none_large_r50_rep5 (30s)
+[18:14:24] measuring pg_none_large_r50_rep5 (120s)
+recorded pg_none_large_r50_rep5: tps=2455.115516
+[18:16:28] warm-up   pg_none_large_r90_rep1 (30s)
+[18:16:58] measuring pg_none_large_r90_rep1 (120s)
+recorded pg_none_large_r90_rep1: tps=7486.662056
+[18:19:01] warm-up   pg_none_large_r90_rep3 (30s)
+[18:19:32] measuring pg_none_large_r90_rep3 (120s)
+recorded pg_none_large_r90_rep3: tps=5989.928826
+[18:21:35] warm-up   pg_none_small_r90_rep1 (30s)
+[18:22:05] measuring pg_none_small_r90_rep1 (120s)
+recorded pg_none_small_r90_rep1: tps=27047.562022
+[18:24:09] warm-up   pg_none_small_r50_rep5 (30s)
+[18:24:39] measuring pg_none_small_r50_rep5 (120s)
+recorded pg_none_small_r50_rep5: tps=9124.371895
+[18:26:42] warm-up   pg_none_small_r50_rep3 (30s)
+[18:27:12] measuring pg_none_small_r50_rep3 (120s)
+recorded pg_none_small_r50_rep3: tps=9054.606201
+[18:29:15] warm-up   pg_none_small_r50_rep4 (30s)
+[18:29:45] measuring pg_none_small_r50_rep4 (120s)
+recorded pg_none_small_r50_rep4: tps=9113.427121
+[18:31:48] warm-up   pg_none_large_r90_rep4 (30s)
+[18:32:18] measuring pg_none_large_r90_rep4 (120s)
+recorded pg_none_large_r90_rep4: tps=7601.827165
+[18:34:21] warm-up   pg_none_small_r50_rep1 (30s)
+[18:34:51] measuring pg_none_small_r50_rep1 (120s)
+recorded pg_none_small_r50_rep1: tps=9061.254262
+[18:36:54] warm-up   pg_none_large_r50_rep3 (30s)
+[18:37:24] measuring pg_none_large_r50_rep3 (120s)
+recorded pg_none_large_r50_rep3: tps=4350.229722
+[18:39:28] warm-up   pg_none_small_r90_rep2 (30s)
+[18:39:58] measuring pg_none_small_r90_rep2 (120s)
+recorded pg_none_small_r90_rep2: tps=27219.606114
+[18:42:02] warm-up   pg_none_large_r90_rep2 (30s)
+[18:42:32] measuring pg_none_large_r90_rep2 (120s)
+recorded pg_none_large_r90_rep2: tps=7405.591526
+[18:44:35] warm-up   pg_none_small_r90_rep3 (30s)
+[18:45:05] measuring pg_none_small_r90_rep3 (120s)
+recorded pg_none_small_r90_rep3: tps=27463.038413
+[18:47:09] warm-up   pg_none_large_r50_rep1 (30s)
+[18:47:39] measuring pg_none_large_r50_rep1 (120s)
+recorded pg_none_large_r50_rep1: tps=4383.290163
+[18:49:43] warm-up   pg_none_large_r50_rep2 (30s)
+[18:50:13] measuring pg_none_large_r50_rep2 (120s)
+recorded pg_none_large_r50_rep2: tps=4385.30873
+[18:52:17] warm-up   pg_none_large_r90_rep5 (30s)
+[18:52:47] measuring pg_none_large_r90_rep5 (120s)
+recorded pg_none_large_r90_rep5: tps=5224.219439
+[18:54:50] warm-up   pg_none_small_r50_rep2 (30s)
+[18:55:20] measuring pg_none_small_r50_rep2 (120s)
+recorded pg_none_small_r50_rep2: tps=8969.067772
+[18:57:23] warm-up   pg_none_small_r90_rep5 (30s)
+[18:57:53] measuring pg_none_small_r90_rep5 (120s)
+recorded pg_none_small_r90_rep5: tps=27143.672022
+[18:59:57] warm-up   pg_none_small_r90_rep4 (30s)
+[19:00:27] measuring pg_none_small_r90_rep4 (120s)
+recorded pg_none_small_r90_rep4: tps=28380.011087
+[19:02:29] volume down: mode=plain
+[19:02:29] === pg / luks  (volume: luks) ===
+[19:02:36] volume up: mode=luks device=/dev/sdb target=/dev/mapper/t4a_crypt mnt=/mnt/t4a
+[19:02:39] PostgreSQL load: config=luks size=small rows=200000
+NOTICE:  database "bench_small" does not exist, skipping
+[19:02:40]   bench_small: rows 1-200000 of 200000 inserted
+[19:02:41] loaded bench_small: 200000 rows, 75273907 bytes
+[19:02:41] PostgreSQL load: config=luks size=large rows=12000000
+NOTICE:  database "bench_large" does not exist, skipping
+[19:02:42]   bench_large: rows 250001-500000 of 12000000 inserted
+[19:02:42]   bench_large: rows 1-250000 of 12000000 inserted
+[19:02:44]   bench_large: rows 750001-1000000 of 12000000 inserted
+[19:02:44]   bench_large: rows 500001-750000 of 12000000 inserted
+[19:02:46]   bench_large: rows 1000001-1250000 of 12000000 inserted
+[19:02:46]   bench_large: rows 1250001-1500000 of 12000000 inserted
+[19:02:48]   bench_large: rows 1500001-1750000 of 12000000 inserted
+[19:02:48]   bench_large: rows 1750001-2000000 of 12000000 inserted
+[19:02:49]   bench_large: rows 2250001-2500000 of 12000000 inserted
+[19:02:50]   bench_large: rows 2000001-2250000 of 12000000 inserted
+[19:02:51]   bench_large: rows 2500001-2750000 of 12000000 inserted
+[19:02:51]   bench_large: rows 2750001-3000000 of 12000000 inserted
+[19:02:53]   bench_large: rows 3000001-3250000 of 12000000 inserted
+[19:02:53]   bench_large: rows 3250001-3500000 of 12000000 inserted
+[19:02:54]   bench_large: rows 3500001-3750000 of 12000000 inserted
+[19:02:54]   bench_large: rows 3750001-4000000 of 12000000 inserted
+[19:02:56]   bench_large: rows 4000001-4250000 of 12000000 inserted
+[19:02:56]   bench_large: rows 4250001-4500000 of 12000000 inserted
+[19:02:57]   bench_large: rows 4750001-5000000 of 12000000 inserted
+[19:02:58]   bench_large: rows 4500001-4750000 of 12000000 inserted
+[19:02:59]   bench_large: rows 5000001-5250000 of 12000000 inserted
+[19:02:59]   bench_large: rows 5250001-5500000 of 12000000 inserted
+[19:03:01]   bench_large: rows 5750001-6000000 of 12000000 inserted
+[19:03:01]   bench_large: rows 5500001-5750000 of 12000000 inserted
+[19:03:02]   bench_large: rows 6250001-6500000 of 12000000 inserted
+[19:03:02]   bench_large: rows 6000001-6250000 of 12000000 inserted
+[19:03:04]   bench_large: rows 6500001-6750000 of 12000000 inserted
+[19:03:04]   bench_large: rows 6750001-7000000 of 12000000 inserted
+[19:03:05]   bench_large: rows 7000001-7250000 of 12000000 inserted
+[19:03:05]   bench_large: rows 7250001-7500000 of 12000000 inserted
+[19:03:07]   bench_large: rows 7500001-7750000 of 12000000 inserted
+[19:03:07]   bench_large: rows 7750001-8000000 of 12000000 inserted
+[19:03:08]   bench_large: rows 8000001-8250000 of 12000000 inserted
+[19:03:09]   bench_large: rows 8250001-8500000 of 12000000 inserted
+[19:03:10]   bench_large: rows 8500001-8750000 of 12000000 inserted
+[19:03:10]   bench_large: rows 8750001-9000000 of 12000000 inserted
+[19:03:11]   bench_large: rows 9000001-9250000 of 12000000 inserted
+[19:03:12]   bench_large: rows 9250001-9500000 of 12000000 inserted
+[19:03:13]   bench_large: rows 9500001-9750000 of 12000000 inserted
+[19:03:13]   bench_large: rows 9750001-10000000 of 12000000 inserted
+[19:03:14]   bench_large: rows 10000001-10250000 of 12000000 inserted
+[19:03:15]   bench_large: rows 10250001-10500000 of 12000000 inserted
+[19:03:16]   bench_large: rows 10750001-11000000 of 12000000 inserted
+[19:03:16]   bench_large: rows 10500001-10750000 of 12000000 inserted
+[19:03:18]   bench_large: rows 11000001-11250000 of 12000000 inserted
+[19:03:18]   bench_large: rows 11250001-11500000 of 12000000 inserted
+[19:03:19]   bench_large: rows 11750001-12000000 of 12000000 inserted
+[19:03:19]   bench_large: rows 11500001-11750000 of 12000000 inserted
+[19:03:34] loaded bench_large: 12000000 rows, 4145288883 bytes
+[19:03:36] warm-up   pg_luks_small_r90_rep3 (30s)
+[19:04:06] measuring pg_luks_small_r90_rep3 (120s)
+recorded pg_luks_small_r90_rep3: tps=26847.571673
+[19:06:10] warm-up   pg_luks_small_r50_rep3 (30s)
+[19:06:40] measuring pg_luks_small_r50_rep3 (120s)
+recorded pg_luks_small_r50_rep3: tps=8887.939488
+[19:08:43] warm-up   pg_luks_large_r90_rep2 (30s)
+[19:09:13] measuring pg_luks_large_r90_rep2 (120s)
+recorded pg_luks_large_r90_rep2: tps=7289.843082
+[19:11:16] warm-up   pg_luks_small_r50_rep1 (30s)
+[19:11:46] measuring pg_luks_small_r50_rep1 (120s)
+recorded pg_luks_small_r50_rep1: tps=9033.220273
+[19:13:49] warm-up   pg_luks_large_r50_rep2 (30s)
+[19:14:20] measuring pg_luks_large_r50_rep2 (120s)
+recorded pg_luks_large_r50_rep2: tps=4122.935306
+[19:16:23] warm-up   pg_luks_large_r50_rep4 (30s)
+[19:16:53] measuring pg_luks_large_r50_rep4 (120s)
+recorded pg_luks_large_r50_rep4: tps=4081.275803
+[19:18:57] warm-up   pg_luks_small_r50_rep4 (30s)
+[19:19:27] measuring pg_luks_small_r50_rep4 (120s)
+recorded pg_luks_small_r50_rep4: tps=8466.457347
+[19:21:30] warm-up   pg_luks_small_r90_rep2 (30s)
+[19:22:00] measuring pg_luks_small_r90_rep2 (120s)
+recorded pg_luks_small_r90_rep2: tps=27153.100134
+[19:24:04] warm-up   pg_luks_large_r90_rep1 (30s)
+[19:24:34] measuring pg_luks_large_r90_rep1 (120s)
+recorded pg_luks_large_r90_rep1: tps=6911.144782
+[19:26:37] warm-up   pg_luks_large_r90_rep4 (30s)
+[19:27:07] measuring pg_luks_large_r90_rep4 (120s)
+recorded pg_luks_large_r90_rep4: tps=7239.784326
+[19:29:11] warm-up   pg_luks_small_r90_rep5 (30s)
+[19:29:41] measuring pg_luks_small_r90_rep5 (120s)
+recorded pg_luks_small_r90_rep5: tps=26594.649191
+[19:31:45] warm-up   pg_luks_small_r90_rep4 (30s)
+[19:32:15] measuring pg_luks_small_r90_rep4 (120s)
+recorded pg_luks_small_r90_rep4: tps=27751.467639
+[19:34:19] warm-up   pg_luks_small_r50_rep2 (30s)
+[19:34:49] measuring pg_luks_small_r50_rep2 (120s)
+recorded pg_luks_small_r50_rep2: tps=8916.073456
+[19:36:52] warm-up   pg_luks_large_r90_rep3 (30s)
+[19:37:22] measuring pg_luks_large_r90_rep3 (120s)
+recorded pg_luks_large_r90_rep3: tps=7176.172364
+[19:39:25] warm-up   pg_luks_small_r90_rep1 (30s)
+[19:39:55] measuring pg_luks_small_r90_rep1 (120s)
+recorded pg_luks_small_r90_rep1: tps=27310.680905
+[19:41:59] warm-up   pg_luks_large_r90_rep5 (30s)
+[19:42:29] measuring pg_luks_large_r90_rep5 (120s)
+recorded pg_luks_large_r90_rep5: tps=7240.907445
+[19:44:32] warm-up   pg_luks_large_r50_rep1 (30s)
+[19:45:03] measuring pg_luks_large_r50_rep1 (120s)
+recorded pg_luks_large_r50_rep1: tps=4153.84918
+[19:47:06] warm-up   pg_luks_large_r50_rep5 (30s)
+[19:47:36] measuring pg_luks_large_r50_rep5 (120s)
+recorded pg_luks_large_r50_rep5: tps=3736.396289
+[19:49:40] warm-up   pg_luks_large_r50_rep3 (30s)
+[19:50:10] measuring pg_luks_large_r50_rep3 (120s)
+recorded pg_luks_large_r50_rep3: tps=3815.814132
+[19:52:14] warm-up   pg_luks_small_r50_rep5 (30s)
+[19:52:44] measuring pg_luks_small_r50_rep5 (120s)
+recorded pg_luks_small_r50_rep5: tps=8653.066862
+[19:54:45] volume down: mode=luks
+[19:54:45] matrix finished: 60 runs in /home/viktori/T4A_project/lab/results/runs.csv

@@ -1,0 +1,46 @@
+[10:10:07] === threat test: pg / none ===
+[10:10:08] volume up: mode=plain device=/dev/loop5 target=/dev/loop5 mnt=/mnt/t4a
+[10:10:11] PostgreSQL load: config=none size=small rows=200000
+NOTICE:  database "bench_small" does not exist, skipping
+[10:10:13]   bench_small: rows 1-200000 of 200000 inserted
+[10:10:14] loaded bench_small: 200000 rows, 75273907 bytes
+[10:10:21] volume down: mode=plain
+[10:10:30] === threat test: pg / luks ===
+[10:10:37] volume up: mode=luks device=/dev/loop5 target=/dev/mapper/t4a_crypt mnt=/mnt/t4a
+[10:10:39] PostgreSQL load: config=luks size=small rows=200000
+NOTICE:  database "bench_small" does not exist, skipping
+[10:10:40]   bench_small: rows 1-200000 of 200000 inserted
+[10:10:42] loaded bench_small: 200000 rows, 75273907 bytes
+[10:10:46] volume down: mode=luks
+[10:10:56] === threat test: pg / pgcrypto_pgp ===
+[10:10:56] volume up: mode=plain device=/dev/loop5 target=/dev/loop5 mnt=/mnt/t4a
+[10:10:59] PostgreSQL load: config=pgcrypto_pgp size=small rows=200000
+NOTICE:  database "bench_small" does not exist, skipping
+[10:11:23]   bench_small: rows 1-200000 of 200000 inserted
+[10:11:24] loaded bench_small: 200000 rows, 90404531 bytes
+[10:11:31] volume down: mode=plain
+[10:11:41] === threat test: maria / none ===
+[10:11:41] volume up: mode=plain device=/dev/loop5 target=/dev/loop5 mnt=/mnt/t4a
+[10:11:50] MariaDB load: config=none size=small rows=200000
+[10:11:51]   bench_small: rows 1-200000 of 200000 inserted
+Table	Op	Msg_type	Msg_text
+bench_small.customer	analyze	status	OK
+[10:11:51] loaded bench_small: 200000 rows, 63520768 bytes
+[10:11:55] volume down: mode=plain
+[10:12:05] === threat test: maria / luks ===
+[10:12:11] volume up: mode=luks device=/dev/loop5 target=/dev/mapper/t4a_crypt mnt=/mnt/t4a
+[10:12:20] MariaDB load: config=luks size=small rows=200000
+[10:12:22]   bench_small: rows 1-200000 of 200000 inserted
+Table	Op	Msg_type	Msg_text
+bench_small.customer	analyze	status	OK
+[10:12:22] loaded bench_small: 200000 rows, 63520768 bytes
+[10:12:26] volume down: mode=luks
+[10:12:35] === threat test: maria / native ===
+[10:12:35] volume up: mode=plain device=/dev/loop5 target=/dev/loop5 mnt=/mnt/t4a
+[10:12:46] MariaDB load: config=native size=small rows=200000
+[10:12:48]   bench_small: rows 1-200000 of 200000 inserted
+Table	Op	Msg_type	Msg_text
+bench_small.customer	analyze	status	OK
+[10:12:49] loaded bench_small: 200000 rows, 63520768 bytes
+[10:12:51] volume down: mode=plain
+[10:13:01] threat results: /home/viktori/T4A_project/lab/results/threat_canary.csv

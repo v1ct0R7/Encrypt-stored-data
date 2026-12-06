@@ -1,0 +1,10 @@
+/dev/mapper/t4a_crypt is active.
+  type:    LUKS2
+  cipher:  aes-xts-plain64
+  keysize: 512 [bits]
+  key location: keyring
+  device:  /dev/sdb
+  sector size:  512 [bytes]
+  offset:  32768 [512-byte units] (16777216 [bytes])
+  size:    62881792 [512-byte units] (32195477504 [bytes])
+  mode:    read/write

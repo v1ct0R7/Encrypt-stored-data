@@ -1,0 +1,26 @@
+pgbench (17.12 (Debian 17.12-1.pgdg13+1))
+progress: 10.0 s, 8164.9 tps, lat 1.949 ms stddev 1.827, 0 failed
+progress: 20.0 s, 8255.4 tps, lat 1.930 ms stddev 2.051, 0 failed
+progress: 30.0 s, 8280.4 tps, lat 1.925 ms stddev 1.952, 0 failed
+progress: 40.0 s, 8212.2 tps, lat 1.941 ms stddev 1.918, 0 failed
+progress: 50.0 s, 8208.8 tps, lat 1.942 ms stddev 1.930, 0 failed
+progress: 60.0 s, 8206.6 tps, lat 1.942 ms stddev 1.952, 0 failed
+progress: 70.0 s, 8080.0 tps, lat 1.972 ms stddev 1.975, 0 failed
+progress: 80.0 s, 8082.2 tps, lat 1.973 ms stddev 2.006, 0 failed
+progress: 90.0 s, 8390.3 tps, lat 1.900 ms stddev 1.919, 0 failed
+progress: 100.0 s, 8371.9 tps, lat 1.904 ms stddev 1.918, 0 failed
+progress: 110.0 s, 8357.5 tps, lat 1.908 ms stddev 1.907, 0 failed
+progress: 120.0 s, 7859.8 tps, lat 2.028 ms stddev 2.006, 0 failed
+transaction type: /bench/workload.sql
+scaling factor: 1
+query mode: simple
+number of clients: 16
+number of threads: 2
+maximum number of tries: 1
+duration: 120 s
+number of transactions actually processed: 984716
+number of failed transactions: 0 (0.000%)
+latency average = 1.942 ms
+latency stddev = 1.948 ms
+initial connection time = 16.079 ms
+tps = 8205.447193 (without initial connection time)

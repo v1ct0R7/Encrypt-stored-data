@@ -1,0 +1,55 @@
+dbms,config,scenario,canary,found,detail,data_origin
+pg,none,dba_direct_select,pii,1,SELECT pii as superuser,real
+pg,none,dba_direct_select,email,1,SELECT pii as superuser,real
+pg,none,dba_server_side_key,pii,1,SELECT app_read(1) as superuser (key kept in the database),real
+pg,none,dba_server_side_key,email,1,SELECT app_read(1) as superuser (key kept in the database),real
+pg,none,logical_backup,pii,1,pg_dump of table customer; stored outside the volume,real
+pg,none,logical_backup,email,1,pg_dump of table customer; stored outside the volume,real
+pg,none,physical_backup,pii,1,pg_basebackup copy stored outside the volume,real
+pg,none,physical_backup,email,1,pg_basebackup copy stored outside the volume,real
+pg,none,stolen_disk,pii,1,raw /var/lib/t4a/disk_threats.img scanned with the volume closed (no key),real
+pg,none,stolen_disk,email,1,raw /var/lib/t4a/disk_threats.img scanned with the volume closed (no key),real
+pg,luks,dba_direct_select,pii,1,SELECT pii as superuser,real
+pg,luks,dba_direct_select,email,1,SELECT pii as superuser,real
+pg,luks,dba_server_side_key,pii,1,SELECT app_read(1) as superuser (key kept in the database),real
+pg,luks,dba_server_side_key,email,1,SELECT app_read(1) as superuser (key kept in the database),real
+pg,luks,logical_backup,pii,1,pg_dump of table customer; stored outside the volume,real
+pg,luks,logical_backup,email,1,pg_dump of table customer; stored outside the volume,real
+pg,luks,physical_backup,pii,1,pg_basebackup copy stored outside the volume,real
+pg,luks,physical_backup,email,1,pg_basebackup copy stored outside the volume,real
+pg,luks,stolen_disk,pii,0,raw /var/lib/t4a/disk_threats.img scanned with the volume closed (no key),real
+pg,luks,stolen_disk,email,0,raw /var/lib/t4a/disk_threats.img scanned with the volume closed (no key),real
+pg,pgcrypto_pgp,dba_direct_select,pii,0,SELECT pii as superuser,real
+pg,pgcrypto_pgp,dba_direct_select,email,1,SELECT pii as superuser,real
+pg,pgcrypto_pgp,dba_server_side_key,pii,1,SELECT app_read(1) as superuser (key kept in the database),real
+pg,pgcrypto_pgp,dba_server_side_key,email,1,SELECT app_read(1) as superuser (key kept in the database),real
+pg,pgcrypto_pgp,logical_backup,pii,0,pg_dump of table customer; stored outside the volume,real
+pg,pgcrypto_pgp,logical_backup,email,1,pg_dump of table customer; stored outside the volume,real
+pg,pgcrypto_pgp,physical_backup,pii,0,pg_basebackup copy stored outside the volume,real
+pg,pgcrypto_pgp,physical_backup,email,1,pg_basebackup copy stored outside the volume,real
+pg,pgcrypto_pgp,stolen_disk,pii,0,raw /var/lib/t4a/disk_threats.img scanned with the volume closed (no key),real
+pg,pgcrypto_pgp,stolen_disk,email,1,raw /var/lib/t4a/disk_threats.img scanned with the volume closed (no key),real
+maria,none,dba_direct_select,pii,1,SELECT pii as root,real
+maria,none,dba_direct_select,email,1,SELECT pii as root,real
+maria,none,logical_backup,pii,1,mariadb-dump of table customer; stored outside the volume,real
+maria,none,logical_backup,email,1,mariadb-dump of table customer; stored outside the volume,real
+maria,none,physical_backup,pii,1,mariadb-backup copy stored outside the volume,real
+maria,none,physical_backup,email,1,mariadb-backup copy stored outside the volume,real
+maria,none,stolen_disk,pii,1,raw /var/lib/t4a/disk_threats.img scanned with the volume closed (no key),real
+maria,none,stolen_disk,email,1,raw /var/lib/t4a/disk_threats.img scanned with the volume closed (no key),real
+maria,luks,dba_direct_select,pii,1,SELECT pii as root,real
+maria,luks,dba_direct_select,email,1,SELECT pii as root,real
+maria,luks,logical_backup,pii,1,mariadb-dump of table customer; stored outside the volume,real
+maria,luks,logical_backup,email,1,mariadb-dump of table customer; stored outside the volume,real
+maria,luks,physical_backup,pii,1,mariadb-backup copy stored outside the volume,real
+maria,luks,physical_backup,email,1,mariadb-backup copy stored outside the volume,real
+maria,luks,stolen_disk,pii,0,raw /var/lib/t4a/disk_threats.img scanned with the volume closed (no key),real
+maria,luks,stolen_disk,email,0,raw /var/lib/t4a/disk_threats.img scanned with the volume closed (no key),real
+maria,native,dba_direct_select,pii,1,SELECT pii as root,real
+maria,native,dba_direct_select,email,1,SELECT pii as root,real
+maria,native,logical_backup,pii,1,mariadb-dump of table customer; stored outside the volume,real
+maria,native,logical_backup,email,1,mariadb-dump of table customer; stored outside the volume,real
+maria,native,physical_backup,pii,0,mariadb-backup copy stored outside the volume,real
+maria,native,physical_backup,email,0,mariadb-backup copy stored outside the volume,real
+maria,native,stolen_disk,pii,0,raw /var/lib/t4a/disk_threats.img scanned with the volume closed (no key),real
+maria,native,stolen_disk,email,0,raw /var/lib/t4a/disk_threats.img scanned with the volume closed (no key),real
