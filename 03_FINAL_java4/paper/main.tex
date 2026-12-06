@@ -199,13 +199,13 @@ T4-C~\cite{t4c} scanned 3\,600 synthetic files (600 with database credentials) w
 Read together, encryption at rest is one control among several: a credential that a scanner misses (T4-C) may be used over a connection whose server identity the driver does not verify (T4-B), and a session that holds a valid credential sees plaintext under LUKS or native encryption (our \texttt{dba\_direct\_select} scenario).
 
 \textbf{Standards mapping.}
-\begin{table}[t]\centering\caption{Findings and the standards they relate to (items to be checked against the exact versions used)}\label{tab:std}\tabsm
+\begin{table}[t]\centering\caption{Findings and the standards they relate to}\label{tab:std}\tabsm
 \begin{tabular}{@{}p{0.27\linewidth}p{0.66\linewidth}@{}}\toprule
 Source & Relevance\\\midrule
 CWE-311, CWE-312, CWE-313~\cite{cwe} & Missing encryption / cleartext storage of sensitive data: the ``plain'' and (for DBAs and backups) the ``LUKS'' rows of Table~\ref{tab:threat}\\
-CWE-321, CWE-522~\cite{cwe} & Keys stored next to the data they protect (closest entries; check the best fit): the \texttt{pgcrypto} key kept as a database setting\\
+CWE-321, CWE-522~\cite{cwe} & Keys stored next to the data they protect (closest CWE entries): the \texttt{pgcrypto} key kept as a database setting\\
 OWASP Database Security Cheat Sheet~\cite{owaspdbcs}; OWASP Top~10 ``Cryptographic Failures'' & Encrypt sensitive data at rest, protect keys and backups\\
-CIS Benchmarks~\cite{cis} & Hardening of data-directory permissions, backups and connection settings of PostgreSQL/MariaDB (map each finding to the item of the benchmark version you used)\\
+CIS Benchmarks~\cite{cis} & Hardening of data-directory permissions, backups and connection settings of PostgreSQL/MariaDB (general reference; we did not map findings to individual items)\\
 NIST SP 800-53 Rev.~5 SC-28, SC-12, SC-13~\cite{nist80053} & Protection of information at rest, key management, cryptographic protection\\
 NIST SP 800-218 (SSDF)~\cite{nist800218} & Secure-by-default configuration (PW.9) and verified, reproducible build/test environments (PO.5); our pinned and scripted lab is an instance\\
 GDPR Arts.~25, 32~\cite{gdpr} & Encryption as an appropriate technical measure; privacy by design\\
@@ -233,7 +233,7 @@ The main limitation is one virtualised platform with five repetitions per cell a
 Scripts, raw data, pre-registered hypotheses and all tables are in the replication package.
 
 \section*{Acknowledgements and AI-use declaration}
-We used Claude (Anthropic) as an AI assistant to draft the lab scripts, the analysis code and the first structure of this manuscript, and to explain concepts. It also ran a small rehearsal on synthetic data in its own sandbox to test the scripts, and it ran the released analysis script on the raw result files that we copied from our VM and uploaded; it did not have access to our VM.
+We used Claude (Anthropic) as an AI assistant. It drafted the lab scripts and the analysis code; it drafted the structure and text of this manuscript, including the results and discussion after we supplied the measured data; it guided us step by step while we ran the lab; and it explained concepts to us. It also ran a small rehearsal on synthetic data in its own sandbox to test the scripts, and it ran the released analysis script on the raw result files that we copied from our VM and uploaded; it did not have access to our VM. It searched the web for references and checked their titles, authors, venues and years against the publishers' pages, but it did not read the full papers.
 The smoke-test runs that we executed on the VM and the sandbox rehearsal are \textbf{not} used in any table or figure. All reported measurements were produced by running the released scripts on our own VM; we reviewed, ran and take responsibility for all code, numbers and text.
 
 \appendices
