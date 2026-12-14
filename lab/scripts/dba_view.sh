@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Live RQ3 illustration for the demo (~30 s). Builds a tiny THROW-AWAY pgcrypto database on its own small image file
+# Live RQ3 illustration (~30 s; not part of the measurements). Builds a tiny THROW-AWAY pgcrypto database on its own small image file
 # (never touches the benchmark disk, writes nothing into results/, uses only synthetic data) and shows what a
 # privileged DBA sees:  (1) the encrypted column  (2) plaintext through app_read()  (3) the key itself, next to the data.
-#   usage:  sudo scripts/demo_dba.sh          (do not run it while a matrix/threat run is using the volume)
+#   usage:  sudo scripts/dba_view.sh          (do not run it while a matrix/threat run is using the volume)
 export SMOKE=1                                   # tiny data set (20 000 rows) and results/smoke only
 source "$(dirname "$0")/common.sh"; source "$T4A_ROOT/scripts/db.sh"
 need_root; ensure_secrets

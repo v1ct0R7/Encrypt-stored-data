@@ -1,0 +1,22 @@
+% gjeneruar nga lab/analysis/analyze.py dhe përkthyer në shqip (numrat pa ndryshim, presje dhjetore)
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Sistemi & \multicolumn{2}{c}{të mëdha $-$ të vogla} \\
+\cmidrule(lr){2-3}
+ & 50\% lexime & 90\% lexime \\
+\midrule
+PG + LUKS & -7,5 [-30,3; 7,2] & -8,0 [-24,1; 3,8] \\
+PG + pgcrypto & -31,4 [-53,2; -19,0] & -41,7 [-53,0; -33,0] \\
+MariaDB + LUKS & -14,2 [-29,9; -1,6] & 10,9 [7,8; 13,6] \\
+MariaDB native & -15,5 [-31,3; -2,8] & 15,2 [7,4; 23,7] \\
+\midrule
+Sistemi & \multicolumn{2}{c}{50\% $-$ 90\% lexime} \\
+\cmidrule(lr){2-3}
+ & të dhëna të vogla & të dhëna të mëdha \\
+\midrule
+PG + LUKS & 1,9 [-1,0; 4,7] & 2,4 [-23,3; 24,2] \\
+PG + pgcrypto & -32,5 [-33,8; -31,1] & -22,2 [-44,6; -4,8] \\
+MariaDB + LUKS & 12,7 [8,4; 16,8] & -12,5 [-27,5; -0,4] \\
+MariaDB native & 11,4 [7,5; 15,1] & -19,3 [-37,1; -4,5] \\
+\bottomrule
+\end{tabular}

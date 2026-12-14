@@ -1,0 +1,437 @@
+[00] 2026-12-06 10:12:50 Connecting to MariaDB server host: 127.0.0.1, user: root, password: set, port: 53306, socket: /run/mysqld/mysqld.sock
+[00] 2026-12-06 10:12:50 Using server version 11.4.14-MariaDB-ubu2404
+mariadb-backup based on MariaDB server 11.4.14-MariaDB debian-linux-gnu (x86_64)
+[00] 2026-12-06 10:12:50 uses posix_fadvise().
+[00] 2026-12-06 10:12:50 cd to /var/lib/mysql/
+[00] 2026-12-06 10:12:50 Loading encryption plugin
+[00] 2026-12-06 10:12:50 	 Encryption plugin parameter :  '--file_key_management_encryption_algorithm=aes_cbc'
+[00] 2026-12-06 10:12:50 	 Encryption plugin parameter :  '--file_key_management_filekey='
+[00] 2026-12-06 10:12:50 	 Encryption plugin parameter :  '--file_key_management_filename=/etc/mysql/encryption/keyfile'
+[00] 2026-12-06 10:12:50 open files limit requested 0, set to 1024
+[00] 2026-12-06 10:12:50 mariabackup: using the following InnoDB configuration:
+[00] 2026-12-06 10:12:50 innodb_data_home_dir = 
+[00] 2026-12-06 10:12:50 innodb_data_file_path = ibdata1:12M:autoextend
+[00] 2026-12-06 10:12:50 innodb_log_group_home_dir = ./
+2026-12-06 10:12:50 0 [Note] InnoDB: Number of transaction pools: 1
+mariadb-backup: io_uring_queue_init() failed with EPERM: sysctl kernel.io_uring_disabled has the value 2, or 1 and the user of the process is not a member of sysctl kernel.io_uring_group. (see man 2 io_uring_setup).
+create_uring failed: falling back to libaio
+2026-12-06 10:12:50 0 [Note] InnoDB: Using Linux native AIO
+2026-12-06 10:12:50 0 [Note] InnoDB: Buffered log writes (block size=512 bytes)
+[00] 2026-12-06 10:12:50 mariabackup: Generating a list of tablespaces
+[00] 2026-12-06 10:12:50 DDL tracking : create 8 "./bench_small/customer.ibd"
+[00] 2026-12-06 10:12:50 Connecting to MariaDB server host: 127.0.0.1, user: root, password: set, port: 53306, socket: /run/mysqld/mysqld.sock
+[00] 2026-12-06 10:12:50 Connecting to MariaDB server host: 127.0.0.1, user: root, password: set, port: 53306, socket: /run/mysqld/mysqld.sock
+[00] 2026-12-06 10:12:50 Connecting to MariaDB server host: 127.0.0.1, user: root, password: set, port: 53306, socket: /run/mysqld/mysqld.sock
+[00] 2026-12-06 10:12:50 Starting BACKUP STAGE START
+[00] 2026-12-06 10:12:50 Acquiring BACKUP LOCKS...
+[00] 2026-12-06 10:12:50 Acquired locks for BACKUP STAGE START
+[00] 2026-12-06 10:12:50 Copying .//undo001 to /tmp/mbk/undo001
+[00] 2026-12-06 10:12:50         ...done
+[00] 2026-12-06 10:12:50 Copying .//undo002 to /tmp/mbk/undo002
+[00] 2026-12-06 10:12:50         ...done
+[00] 2026-12-06 10:12:50 Copying .//undo003 to /tmp/mbk/undo003
+[00] 2026-12-06 10:12:50         ...done
+[00] 2026-12-06 10:12:50 Copying ./mysql/innodb_table_stats.ibd to /tmp/mbk/mysql/innodb_table_stats.ibd
+[00] 2026-12-06 10:12:50         ...done
+[00] 2026-12-06 10:12:50 Copying ./mysql/innodb_index_stats.ibd to /tmp/mbk/mysql/innodb_index_stats.ibd
+[00] 2026-12-06 10:12:50         ...done
+[00] 2026-12-06 10:12:50 Copying ./mysql/transaction_registry.ibd to /tmp/mbk/mysql/transaction_registry.ibd
+[00] 2026-12-06 10:12:50         ...done
+[00] 2026-12-06 10:12:50 Copying ./mysql/gtid_slave_pos.ibd to /tmp/mbk/mysql/gtid_slave_pos.ibd
+[00] 2026-12-06 10:12:50         ...done
+[00] 2026-12-06 10:12:50 Copying ibdata1 to /tmp/mbk/ibdata1
+[00] 2026-12-06 10:12:50         ...done
+[00] 2026-12-06 10:12:50 Copying /var/lib/mysql//aria_log_control to /tmp/mbk/aria_log_control
+[00] 2026-12-06 10:12:50         ...done
+[00] 2026-12-06 10:12:50 Loading aria_log_control.
+[00] 2026-12-06 10:12:50 aria_log_control: last_log_number: 1
+[00] 2026-12-06 10:12:50 Start scanning aria tables.
+[00] 2026-12-06 10:12:50 Start scanning aria log files.
+[00] 2026-12-06 10:12:50 Found 1 aria log files, minimum log number 1, maximum log number 1
+[00] 2026-12-06 10:12:50 Stop scanning aria tables.
+[00] 2026-12-06 10:12:50 aria table file ./sys/sys_config.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./sys/sys_config.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/plugin.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/plugin.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/global_priv.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/global_priv.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/func.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/func.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/time_zone_leap_second.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/time_zone_leap_second.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/time_zone_name.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/time_zone_name.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/servers.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/servers.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/db.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/db.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/procs_priv.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/procs_priv.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/roles_mapping.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/roles_mapping.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/time_zone.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/time_zone.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/proc.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/proc.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/proxies_priv.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/proxies_priv.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/time_zone_transition_type.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/time_zone_transition_type.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/event.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/event.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/time_zone_transition.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/time_zone_transition.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/columns_priv.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/columns_priv.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/tables_priv.MAI is copied successfully.
+[00] 2026-12-06 10:12:50 aria table file ./mysql/tables_priv.MAD is copied successfully.
+[00] 2026-12-06 10:12:50 Start copying aria log file tail: /var/lib/mysql//aria_log.00000001
+[00] 2026-12-06 10:12:50 Stop copying aria log file tail: /var/lib/mysql//aria_log.00000001, copied 4890624 bytes
+[00] 2026-12-06 10:12:50 Finished BACKUP STAGE START
+[00] 2026-12-06 10:12:50 Starting BACKUP STAGE FLUSH
+[00] 2026-12-06 10:12:51 Acquired locks for BACKUP STAGE FLUSH
+[00] 2026-12-06 10:12:51 Start scanning common engine tables, need backup locks: 0, collect log and stat tables: 1
+[00] 2026-12-06 10:12:51 Log table found: mysql.general_log
+[00] 2026-12-06 10:12:51 Collect log table file: ./mysql/general_log.CSV
+[00] 2026-12-06 10:12:51 Log table found: mysql.slow_log
+[00] 2026-12-06 10:12:51 Collect log table file: ./mysql/slow_log.CSV
+[00] 2026-12-06 10:12:51 Collect log table file: ./mysql/slow_log.CSM
+[00] 2026-12-06 10:12:51 Collect log table file: ./mysql/general_log.CSM
+[00] 2026-12-06 10:12:51 Stop scanning common engine tables
+[00] 2026-12-06 10:12:51 Start copying aria log file tail: /var/lib/mysql//aria_log.00000001
+[00] 2026-12-06 10:12:51 Stop copying aria log file tail: /var/lib/mysql//aria_log.00000001, copied 0 bytes
+[00] 2026-12-06 10:12:51 aria table file ./mysql/help_relation.MAI is copied successfully.
+[00] 2026-12-06 10:12:51 aria table file ./mysql/help_relation.MAD is copied successfully.
+[00] 2026-12-06 10:12:51 aria table file ./mysql/help_category.MAI is copied successfully.
+[00] 2026-12-06 10:12:51 aria table file ./mysql/help_category.MAD is copied successfully.
+[00] 2026-12-06 10:12:51 aria table file ./mysql/help_keyword.MAI is copied successfully.
+[00] 2026-12-06 10:12:51 aria table file ./mysql/help_keyword.MAD is copied successfully.
+[00] 2026-12-06 10:12:51 aria table file ./mysql/help_topic.MAI is copied successfully.
+[00] 2026-12-06 10:12:51 aria table file ./mysql/help_topic.MAD is copied successfully.
+[00] 2026-12-06 10:12:51 Finished BACKUP STAGE FLUSH
+[00] 2026-12-06 10:12:51 Started BACKUP STAGE BLOCK_DDL
+[00] 2026-12-06 10:12:51 Acquired locks for BACKUP STAGE BLOCK_DDL
+[00] 2026-12-06 10:12:51 Getting InnoDB LSN
+[00] 2026-12-06 10:12:51 InnoDB LSN: 66694222, Flushing Logs
+[00] 2026-12-06 10:12:51 Flushed Logs
+[00] 2026-12-06 10:12:51 Start scanning common engine tables, need backup locks: 1, collect log and stat tables: 0
+[00] 2026-12-06 10:12:51 Stop scanning common engine tables
+[00] 2026-12-06 10:12:51 Starting to backup non-InnoDB tables and files
+[00] 2026-12-06 10:12:51 Copied file ./mysql/slow_log.CSV for log table `mysql`.`slow_log`, 0 bytes
+[01] 2026-12-06 10:12:51 Copying ./bench_small/db.opt to /tmp/mbk/bench_small/db.opt
+[00] 2026-12-06 10:12:51 Copied file ./mysql/general_log.CSV for log table `mysql`.`general_log`, 0 bytes
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./bench_small/customer.frm to /tmp/mbk/bench_small/customer.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024innodb_buffer_stats_by_schema.frm to /tmp/mbk/sys/x@0024innodb_buffer_stats_by_schema.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/privileges_by_table_by_level.frm to /tmp/mbk/sys/privileges_by_table_by_level.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024user_summary_by_statement_type.frm to /tmp/mbk/sys/x@0024user_summary_by_statement_type.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024host_summary_by_statement_latency.frm to /tmp/mbk/sys/x@0024host_summary_by_statement_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/memory_by_user_by_current_bytes.frm to /tmp/mbk/sys/memory_by_user_by_current_bytes.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/io_global_by_wait_by_latency.frm to /tmp/mbk/sys/io_global_by_wait_by_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024memory_global_by_current_bytes.frm to /tmp/mbk/sys/x@0024memory_global_by_current_bytes.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/io_global_by_wait_by_bytes.frm to /tmp/mbk/sys/io_global_by_wait_by_bytes.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/host_summary_by_file_io_type.frm to /tmp/mbk/sys/host_summary_by_file_io_type.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024ps_digest_95th_percentile_by_avg_us.frm to /tmp/mbk/sys/x@0024ps_digest_95th_percentile_by_avg_us.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/schema_redundant_indexes.frm to /tmp/mbk/sys/schema_redundant_indexes.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/user_summary.frm to /tmp/mbk/sys/user_summary.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024user_summary_by_file_io.frm to /tmp/mbk/sys/x@0024user_summary_by_file_io.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024io_global_by_file_by_latency.frm to /tmp/mbk/sys/x@0024io_global_by_file_by_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024io_by_thread_by_latency.frm to /tmp/mbk/sys/x@0024io_by_thread_by_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/waits_by_user_by_latency.frm to /tmp/mbk/sys/waits_by_user_by_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/io_global_by_file_by_latency.frm to /tmp/mbk/sys/io_global_by_file_by_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/db.opt to /tmp/mbk/sys/db.opt
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024waits_by_host_by_latency.frm to /tmp/mbk/sys/x@0024waits_by_host_by_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024io_global_by_file_by_bytes.frm to /tmp/mbk/sys/x@0024io_global_by_file_by_bytes.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024schema_tables_with_full_table_scans.frm to /tmp/mbk/sys/x@0024schema_tables_with_full_table_scans.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/host_summary_by_file_io.frm to /tmp/mbk/sys/host_summary_by_file_io.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024wait_classes_global_by_avg_latency.frm to /tmp/mbk/sys/x@0024wait_classes_global_by_avg_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024host_summary.frm to /tmp/mbk/sys/x@0024host_summary.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024memory_by_host_by_current_bytes.frm to /tmp/mbk/sys/x@0024memory_by_host_by_current_bytes.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024host_summary_by_statement_type.frm to /tmp/mbk/sys/x@0024host_summary_by_statement_type.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/statements_with_sorting.frm to /tmp/mbk/sys/statements_with_sorting.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/waits_by_host_by_latency.frm to /tmp/mbk/sys/waits_by_host_by_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/host_summary_by_statement_latency.frm to /tmp/mbk/sys/host_summary_by_statement_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/innodb_buffer_stats_by_schema.frm to /tmp/mbk/sys/innodb_buffer_stats_by_schema.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024statements_with_sorting.frm to /tmp/mbk/sys/x@0024statements_with_sorting.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/memory_by_thread_by_current_bytes.frm to /tmp/mbk/sys/memory_by_thread_by_current_bytes.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/user_summary_by_file_io_type.frm to /tmp/mbk/sys/user_summary_by_file_io_type.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024statement_analysis.frm to /tmp/mbk/sys/x@0024statement_analysis.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/sys_config.frm to /tmp/mbk/sys/sys_config.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/version.frm to /tmp/mbk/sys/version.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024statements_with_errors_or_warnings.frm to /tmp/mbk/sys/x@0024statements_with_errors_or_warnings.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024schema_index_statistics.frm to /tmp/mbk/sys/x@0024schema_index_statistics.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/memory_by_host_by_current_bytes.frm to /tmp/mbk/sys/memory_by_host_by_current_bytes.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024host_summary_by_file_io.frm to /tmp/mbk/sys/x@0024host_summary_by_file_io.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024schema_flattened_keys.frm to /tmp/mbk/sys/x@0024schema_flattened_keys.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024ps_schema_table_statistics_io.frm to /tmp/mbk/sys/x@0024ps_schema_table_statistics_io.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024host_summary_by_file_io_type.frm to /tmp/mbk/sys/x@0024host_summary_by_file_io_type.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024innodb_buffer_stats_by_table.frm to /tmp/mbk/sys/x@0024innodb_buffer_stats_by_table.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/statements_with_temp_tables.frm to /tmp/mbk/sys/statements_with_temp_tables.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/schema_unused_indexes.frm to /tmp/mbk/sys/schema_unused_indexes.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/schema_object_overview.frm to /tmp/mbk/sys/schema_object_overview.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/statements_with_errors_or_warnings.frm to /tmp/mbk/sys/statements_with_errors_or_warnings.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024latest_file_io.frm to /tmp/mbk/sys/x@0024latest_file_io.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/ps_check_lost_instrumentation.frm to /tmp/mbk/sys/ps_check_lost_instrumentation.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/innodb_buffer_stats_by_table.frm to /tmp/mbk/sys/innodb_buffer_stats_by_table.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/host_summary_by_statement_type.frm to /tmp/mbk/sys/host_summary_by_statement_type.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/io_global_by_file_by_bytes.frm to /tmp/mbk/sys/io_global_by_file_by_bytes.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/user_summary_by_stages.frm to /tmp/mbk/sys/user_summary_by_stages.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024io_global_by_wait_by_bytes.frm to /tmp/mbk/sys/x@0024io_global_by_wait_by_bytes.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024statements_with_temp_tables.frm to /tmp/mbk/sys/x@0024statements_with_temp_tables.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/statement_analysis.frm to /tmp/mbk/sys/statement_analysis.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/io_by_thread_by_latency.frm to /tmp/mbk/sys/io_by_thread_by_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/host_summary_by_stages.frm to /tmp/mbk/sys/host_summary_by_stages.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/statements_with_full_table_scans.frm to /tmp/mbk/sys/statements_with_full_table_scans.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/schema_table_lock_waits.frm to /tmp/mbk/sys/schema_table_lock_waits.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024wait_classes_global_by_latency.frm to /tmp/mbk/sys/x@0024wait_classes_global_by_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024waits_global_by_latency.frm to /tmp/mbk/sys/x@0024waits_global_by_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024user_summary_by_statement_latency.frm to /tmp/mbk/sys/x@0024user_summary_by_statement_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024statements_with_full_table_scans.frm to /tmp/mbk/sys/x@0024statements_with_full_table_scans.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/metrics.frm to /tmp/mbk/sys/metrics.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/session.frm to /tmp/mbk/sys/session.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/processlist.frm to /tmp/mbk/sys/processlist.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024memory_global_total.frm to /tmp/mbk/sys/x@0024memory_global_total.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/memory_global_by_current_bytes.frm to /tmp/mbk/sys/memory_global_by_current_bytes.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/wait_classes_global_by_latency.frm to /tmp/mbk/sys/wait_classes_global_by_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024waits_by_user_by_latency.frm to /tmp/mbk/sys/x@0024waits_by_user_by_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024session.frm to /tmp/mbk/sys/x@0024session.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024schema_table_statistics_with_buffer.frm to /tmp/mbk/sys/x@0024schema_table_statistics_with_buffer.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024user_summary.frm to /tmp/mbk/sys/x@0024user_summary.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/user_summary_by_file_io.frm to /tmp/mbk/sys/user_summary_by_file_io.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/innodb_lock_waits.frm to /tmp/mbk/sys/innodb_lock_waits.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024memory_by_thread_by_current_bytes.frm to /tmp/mbk/sys/x@0024memory_by_thread_by_current_bytes.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/wait_classes_global_by_avg_latency.frm to /tmp/mbk/sys/wait_classes_global_by_avg_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024user_summary_by_file_io_type.frm to /tmp/mbk/sys/x@0024user_summary_by_file_io_type.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024innodb_lock_waits.frm to /tmp/mbk/sys/x@0024innodb_lock_waits.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/memory_global_total.frm to /tmp/mbk/sys/memory_global_total.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/waits_global_by_latency.frm to /tmp/mbk/sys/waits_global_by_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/schema_table_statistics_with_buffer.frm to /tmp/mbk/sys/schema_table_statistics_with_buffer.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/user_summary_by_statement_type.frm to /tmp/mbk/sys/user_summary_by_statement_type.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/latest_file_io.frm to /tmp/mbk/sys/latest_file_io.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024user_summary_by_stages.frm to /tmp/mbk/sys/x@0024user_summary_by_stages.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024ps_digest_avg_latency_distribution.frm to /tmp/mbk/sys/x@0024ps_digest_avg_latency_distribution.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/schema_index_statistics.frm to /tmp/mbk/sys/schema_index_statistics.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024schema_table_lock_waits.frm to /tmp/mbk/sys/x@0024schema_table_lock_waits.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024processlist.frm to /tmp/mbk/sys/x@0024processlist.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024io_global_by_wait_by_latency.frm to /tmp/mbk/sys/x@0024io_global_by_wait_by_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/schema_tables_with_full_table_scans.frm to /tmp/mbk/sys/schema_tables_with_full_table_scans.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/host_summary.frm to /tmp/mbk/sys/host_summary.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/session_ssl_status.frm to /tmp/mbk/sys/session_ssl_status.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/schema_table_statistics.frm to /tmp/mbk/sys/schema_table_statistics.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/user_summary_by_statement_latency.frm to /tmp/mbk/sys/user_summary_by_statement_latency.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024schema_table_statistics.frm to /tmp/mbk/sys/x@0024schema_table_statistics.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/schema_auto_increment_columns.frm to /tmp/mbk/sys/schema_auto_increment_columns.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024memory_by_user_by_current_bytes.frm to /tmp/mbk/sys/x@0024memory_by_user_by_current_bytes.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024host_summary_by_stages.frm to /tmp/mbk/sys/x@0024host_summary_by_stages.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/statements_with_runtimes_in_95th_percentile.frm to /tmp/mbk/sys/statements_with_runtimes_in_95th_percentile.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./sys/x@0024statements_with_runtimes_in_95th_percentile.frm to /tmp/mbk/sys/x@0024statements_with_runtimes_in_95th_percentile.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/help_category.frm to /tmp/mbk/mysql/help_category.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/help_relation.frm to /tmp/mbk/mysql/help_relation.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/db.opt to /tmp/mbk/mysql/db.opt
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/transaction_registry.frm to /tmp/mbk/mysql/transaction_registry.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/slow_log.frm to /tmp/mbk/mysql/slow_log.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/tables_priv.frm to /tmp/mbk/mysql/tables_priv.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/innodb_table_stats.frm to /tmp/mbk/mysql/innodb_table_stats.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/help_keyword.frm to /tmp/mbk/mysql/help_keyword.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/index_stats.frm to /tmp/mbk/mysql/index_stats.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/func.frm to /tmp/mbk/mysql/func.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/event.frm to /tmp/mbk/mysql/event.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/user.frm to /tmp/mbk/mysql/user.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/time_zone_name.frm to /tmp/mbk/mysql/time_zone_name.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/global_priv.frm to /tmp/mbk/mysql/global_priv.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/time_zone.frm to /tmp/mbk/mysql/time_zone.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/table_stats.frm to /tmp/mbk/mysql/table_stats.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/plugin.frm to /tmp/mbk/mysql/plugin.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/db.frm to /tmp/mbk/mysql/db.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/gtid_slave_pos.frm to /tmp/mbk/mysql/gtid_slave_pos.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/innodb_index_stats.frm to /tmp/mbk/mysql/innodb_index_stats.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/help_topic.frm to /tmp/mbk/mysql/help_topic.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/roles_mapping.frm to /tmp/mbk/mysql/roles_mapping.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/general_log.frm to /tmp/mbk/mysql/general_log.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/time_zone_transition_type.frm to /tmp/mbk/mysql/time_zone_transition_type.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/servers.frm to /tmp/mbk/mysql/servers.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/time_zone_transition.frm to /tmp/mbk/mysql/time_zone_transition.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/proxies_priv.frm to /tmp/mbk/mysql/proxies_priv.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/columns_priv.frm to /tmp/mbk/mysql/columns_priv.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/proc.frm to /tmp/mbk/mysql/proc.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/procs_priv.frm to /tmp/mbk/mysql/procs_priv.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/column_stats.frm to /tmp/mbk/mysql/column_stats.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./mysql/time_zone_leap_second.frm to /tmp/mbk/mysql/time_zone_leap_second.frm
+[01] 2026-12-06 10:12:51         ...done
+[01] 2026-12-06 10:12:51 Copying ./performance_schema/db.opt to /tmp/mbk/performance_schema/db.opt
+[01] 2026-12-06 10:12:51         ...done
+[00] 2026-12-06 10:12:51 Finished backing up non-InnoDB tables and files
+[00] 2026-12-06 10:12:51 Copying ./bench_small/customer.ibd to /tmp/mbk/bench_small/customer.new
+[00] 2026-12-06 10:12:51         ...done
+[00] 2026-12-06 10:12:51 Start copying aria log file tail: /var/lib/mysql//aria_log.00000001
+[00] 2026-12-06 10:12:51 Stop copying aria log file tail: /var/lib/mysql//aria_log.00000001, copied 0 bytes
+[00] 2026-12-06 10:12:51 Finished BACKUP STAGE BLOCK_DDL
+[00] 2026-12-06 10:12:51 Starting BACKUP STAGE BLOCK_COMMIT
+[00] 2026-12-06 10:12:51 Acquired locks for BACKUP STAGE BLOCK_COMMIT
+[00] 2026-12-06 10:12:51 Copied file ./mysql/slow_log.CSV for log table `mysql`.`slow_log`, 0 bytes
+[00] 2026-12-06 10:12:51 Copied file ./mysql/slow_log.CSM for log table `mysql`.`slow_log`, 35 bytes
+[00] 2026-12-06 10:12:51 Copied file ./mysql/general_log.CSV for log table `mysql`.`general_log`, 0 bytes
+[00] 2026-12-06 10:12:51 Copied file ./mysql/general_log.CSM for log table `mysql`.`general_log`, 35 bytes
+[00] 2026-12-06 10:12:51 Getting InnoDB LSN
+[00] 2026-12-06 10:12:51 InnoDB LSN: 66694222, Flushing Logs
+[00] 2026-12-06 10:12:51 Flushed Logs
+[00] 2026-12-06 10:12:51 mariabackup: The latest check point (for incremental): '51739'
+mariabackup: Stopping log copying thread
+[00] 2026-12-06 10:12:51 Start copying statistics aria tables.
+[00] 2026-12-06 10:12:51 aria table file ./mysql/table_stats.MAI is copied successfully.
+[00] 2026-12-06 10:12:51 aria table file ./mysql/table_stats.MAD is copied successfully.
+[00] 2026-12-06 10:12:51 aria table file ./mysql/column_stats.MAI is copied successfully.
+[00] 2026-12-06 10:12:51 aria table file ./mysql/column_stats.MAD is copied successfully.
+[00] 2026-12-06 10:12:51 aria table file ./mysql/index_stats.MAI is copied successfully.
+[00] 2026-12-06 10:12:51 aria table file ./mysql/index_stats.MAD is copied successfully.
+[00] 2026-12-06 10:12:51 Stop copying statistics aria tables.
+[00] 2026-12-06 10:12:51 Start copying aria log file tail: /var/lib/mysql//aria_log.00000001
+[00] 2026-12-06 10:12:51 Stop copying aria log file tail: /var/lib/mysql//aria_log.00000001, copied 8192 bytes
+[00] 2026-12-06 10:12:51 Executing FLUSH NO_WRITE_TO_BINLOG ENGINE LOGS...
+[00] 2026-12-06 10:12:51 Finishing BACKUP STAGE BLOCK_COMMIT
+[00] 2026-12-06 10:12:51 Starting BACKUP STAGE END
+[00] 2026-12-06 10:12:51 Executing BACKUP STAGE END
+[00] 2026-12-06 10:12:51 All tables unlocked
+[00] 2026-12-06 10:12:51 Backup created in directory '/tmp/mbk/'
+[00] 2026-12-06 10:12:51 Writing backup-my.cnf
+[00] 2026-12-06 10:12:51         ...done
+[00] 2026-12-06 10:12:51 Writing mariadb_backup_info
+[00] 2026-12-06 10:12:51         ...done
+[00] 2026-12-06 10:12:51 Redo log (from LSN 51739 to 66694222) was copied.
+2026-12-06 10:12:51 0 [Note] InnoDB: Starting shutdown...
+[00] 2026-12-06 10:12:51 completed OK!

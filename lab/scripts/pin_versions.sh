@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Resolve the image tags of config/baseline.env to immutable digests -> config/pinned_versions.env
 # After pinning, every script uses the digest, so the lab cannot silently change when a tag is re-published.
-# Commit config/pinned_versions.env to Git in Week 0 and share it with your team (T4-B, T4-C).
+# Commit config/pinned_versions.env to Git before the first measurement and share it with the teammates (T4-B, T4-C).
 source "$(dirname "$0")/common.sh"
 OUT="$T4A_ROOT/config/pinned_versions.env"
 echo "# generated $(date -Is) by scripts/pin_versions.sh" > "$OUT"

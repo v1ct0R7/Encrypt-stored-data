@@ -1,0 +1,14 @@
+% gjeneruar nga lab/analysis/analyze.py dhe përkthyer në shqip (numrat pa ndryshim, presje dhjetore)
+\begin{tabular}{@{}lp{4,4cm}rl@{}}
+\toprule
+ID & Hipoteza & Qeliza & Verdikti \\
+\midrule
+H1.1 & Overhead-i i xhiros së LUKS $<$ 10 \% kur të dhënat hyjnë në RAM (kufiri i sipërm i CI 95 \%, të dyja DBMS, të dyja përzierjet) & 4/4 & Mbështetur \\
+H1.2 & Overhead-i i xhiros së enkriptimit native të MariaDB $<$ 10 \% kur të dhënat hyjnë në RAM & 2/2 & Mbështetur \\
+H1.3 & Overhead-i në nivel kolone (pgcrypto) e tejkalon atë të LUKS në çdo qelizë (CI i diferencës $>$ 0) & 3/4 & Pjesërisht \\
+H2.1 & Overhead-i në nivel disku dhe DBMS-je është më i madh për të dhëna më të mëdha se RAM sesa për të dhëna në RAM (CI i diferencës $>$ 0) & 2/6 & Pjesërisht \\
+H2.2 & Overhead-i në nivel kolone nuk varet nga madhësia: CI i (të mëdha - të vogla) qëndron brenda +/-5 pp & 0/2 & Nuk u mbështet \\
+H2.3 & Për të dhëna më të mëdha se RAM, përzierja me më shumë shkrime ka overhead më të lartë në nivel disku/DBMS-je sesa ajo me më shumë lexime & 0/3 & Nuk u mbështet \\
+H3.1 & Mbulimi i vëzhguar i kërcënimeve është i barabartë me parashikimin e para-regjistruar (threat/expected.csv), kanarinë pas kanarine & 54/54 & Mbështetur \\
+\bottomrule
+\end{tabular}

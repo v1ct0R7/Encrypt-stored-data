@@ -1,0 +1,282 @@
+% =============================================================================================================
+% T4-A: punimi final, VERSIONI NË SHQIP (formati IEEE conference, IEEEtran).
+% Kompilo me:  latexmk -pdf main.tex   (ose ngarko dosjen në Overleaf; kompilatori: pdfLaTeX)
+% Është përkthim i versionit anglisht; numrat, formulat, kodi, citimet (\cite) dhe etiketat janë të pandryshuara.
+% Tabelat dhe figurat vijnë nga lab/analysis/analyze.py -> generated/*.tex dhe figures/*.pdf (etiketat në shqip, të njëjtat të dhëna).
+% Konventa: presje dhjetore (3,0 %), intervalet e besimit ndahen me pikëpresje: [1,1; 5,2].
+% =============================================================================================================
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[shorthands=off]{babel}
+\babelprovide[import,main]{albanian}   % shqip: në babel të ri gjuha ngarkohet nga skedari .ini (TeX Live 2022+, p.sh. Overleaf)
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\-\do\.}
+\usepackage[hidelinks]{hyperref}
+
+% --- emrat e seksioneve, figurave dhe tabelave në shqip --------------------------------------------------------
+\providecommand{\abstractname}{Përmbledhje}
+\providecommand{\IEEEkeywordsname}{Fjalët kyçe}
+\addto\captionsalbanian{%
+  \def\abstractname{Përmbledhje}%
+  \def\refname{Burimet}%
+  \def\figurename{Fig.}%
+  \def\tablename{Tabela}%
+  \def\appendixname{Shtojca}%
+}
+\renewcommand{\IEEEkeywordsname}{Fjalët kyçe}
+\setlength{\emergencystretch}{2em}   % kolona të ngushta pa ndarje rreshtash: lejon pak hapësirë shtesë në vend të rreshtave të tejkaluar
+
+% --- shënues ---------------------------------------------------------------------------------------------
+\newcommand{\TBD}[1]{\textcolor{red}{[PËR T'U PLOTËSUAR: #1]}}
+\newcommand{\gen}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1.tex}}{\TBD{ekzekuto \texttt{make analyze} për të krijuar generated/#1.tex}}}
+\newcommand{\fig}[2]{\IfFileExists{figures/#1.pdf}{\includegraphics[width=#2]{figures/#1.pdf}}{\fbox{\parbox{0.9\linewidth}{\TBD{figura #1 krijohet nga \texttt{make analyze}}}}}}
+\newcommand{\pp}{\,\mathrm{pp}}
+\newcommand{\tabsm}{\scriptsize\setlength{\tabcolsep}{3pt}}
+\newcommand{\sq}[1]{\guillemotleft#1\guillemotright}   % thonjëza shqipe «...»
+
+\begin{document}
+
+\title{Sa kushton vërtet enkriptimi në prehje?\\
+Krahasim i performancës dhe i mbulimit të kërcënimeve për enkriptimin\\
+në nivel disku, DBMS-je dhe kolone në PostgreSQL dhe MariaDB}
+
+\author{\IEEEauthorblockN{Elvis Murati\IEEEauthorrefmark{1}, Evis Xhafa\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}MSc Siguria Kibernetike, Universiteti FSHN\\ Lënda: Siguria e Softuerit dhe e Databazave (detyrë kërkimore në grup, tema T4-A)}}
+
+\maketitle
+
+\begin{abstract}
+Enkriptimi i një baze të dhënash \sq{në prehje} kërkohet nga rregulloret, megjithatë ekipet nuk bien dakord se \emph{ku} duhet bërë: në shtresën e blloqeve (LUKS), brenda DBMS-së (enkriptimi InnoDB i MariaDB) ose për çdo kolonë (PostgreSQL \texttt{pgcrypto}).
+I matim të tria në një makinë virtuale, me të dhëna sintetike identike dhe ngarkesë OLTP identike, për dy madhësi të dhënash (brenda RAM-it dhe më të mëdha se RAM-i) dhe dy përzierje leximesh/shkrimesh, me pesë përsëritje për qelizë, dhe raportojmë koston në xhiro (\emph{throughput}), latencë, CPU dhe hapësirë ruajtjeje me intervale besimi bootstrap.
+Një eksperiment me vargje-kanarinë kontrollon se cilin nga katër kërcënimet (disku i vjedhur, backup-i logjik, backup-i fizik, DBA i privilegjuar) e ndalon secila mundësi.
+Për të dhëna brenda RAM-it, LUKS dhe enkriptimi native i MariaDB e ndryshuan xhiron me $-7$ deri $+6\,\%$ (kufiri i sipërm i besimit nën 10\,\% në të gjashtë qelizat), ndërsa \texttt{pgcrypto} kushtoi 38\,\% dhe 71\,\% me 50 dhe 90\,\% lexime. Te të dhënat më të mëdha, bazat e paqëndrueshme i zgjerojnë intervalet deri në $\pm$19 pikë përqindjeje.
+LUKS dhe enkriptimi native ndalën vetëm diskun e vjedhur (native edhe backup-in fizik); vetëm \texttt{pgcrypto} ua fshehu vlerat një superpërdoruesi të bazës së të dhënave, derisa çelësi u lexua nga vetë baza. Të 54 rezultatet e parashikuara u vëzhguan.
+Kodi, të dhënat dhe hipotezat e para-regjistruara janë publikuar.
+\end{abstract}
+
+\begin{IEEEkeywords}
+enkriptim në prehje, LUKS, enkriptim transparent i të dhënave, pgcrypto, MariaDB, PostgreSQL, overhead i performancës, model kërcënimesh
+\end{IEEEkeywords}
+
+%% ====================================================================================================== I
+\section{Hyrje}
+Disqet e vjedhura, backup-et e rrjedhura dhe administratorët kureshtarë janë mënyrat klasike me të cilat ekspozohet përmbajtja e ruajtur e bazave të të dhënave.
+Enkriptimi i të dhënave në prehje trajton një pjesë të tyre dhe kërkohet shprehimisht nga NIST SP~800-53 (kontrolli SC-28)~\cite{nist80053} dhe, si
+\sq{masë teknike e përshtatshme}, nga Neni~32 i GDPR~\cite{gdpr}; ai është gjithashtu tema e CWE-311/312/313~\cite{cwe}.
+Pyetja praktike për një zhvillues ose DBA është \emph{cilën shtresë} të përdorë. Enkriptimi i diskut është transparent, por mbron vetëm nga qasja offline; enkriptimi në nivel DBMS-je (shpesh quhet TDE) është gjithashtu transparent për aplikacionin; enkriptimi në nivel kolone e ndryshon skemën dhe pyetjet,
+por është i vetmi nga të tria që mund t'ua fshehë vlerat një superpërdoruesi të bazës së të dhënave. Secila zgjedhje justifikohet zakonisht me folklorin e performancës (\sq{LUKS nuk kushton asgjë me AES-NI},
+\sq{\texttt{pgcrypto} është i ngadaltë}) dhe jo me matje të krahasueshme.
+
+\textbf{Pyetjet kërkimore.}
+\textbf{RQ1:} Sa është overhead-i në xhiro dhe në latencë i enkriptimit në nivel disku (LUKS), në nivel DBMS-je (enkriptimi i të dhënave në prehje i MariaDB) dhe në nivel kolone (\texttt{pgcrypto})?
+\textbf{RQ2:} Si ndryshon ky overhead me madhësinë e të dhënave dhe me përzierjen e leximeve/shkrimeve?
+\textbf{RQ3:} Cilat kërcënime i adreson në të vërtetë secila mundësi?
+
+\textbf{Kontributet.} (C1) Sipas njohurive tona, dhe në bazë të kërkimit në literaturë të përshkruar në Seksionin~\ref{sec:related}, matja e parë krah për krah e tri shtresave të enkriptimit
+në pajisje identike dhe me ngarkesë identike në DBMS me kod të hapur, me variancë dhe intervale besimi në vend të ekzekutimeve të vetme.
+(C2) Një harness i ripërdorshëm dhe mbrojtës me kanarina, që \emph{ekzekuton} skenarët e kërcënimit (skanim i diskut të papërpunuar, backup logjik dhe fizik, SELECT i privilegjuar) dhe e krahason rezultatin me një parashikim të fiksuar në Git para matjeve.
+(C3) Hipoteza të para-regjistruara dhe të vlerësuara mekanikisht (Seksioni~\ref{sec:hyp}). (C4) Një paketë përsëritjeje që i rigjeneron të gjitha tabelat dhe figurat me \texttt{make all}.
+
+%% ====================================================================================================== II
+\section{Konteksti dhe punimet e lidhura}\label{sec:related}
+\subsection{Tri shtresat}
+\emph{Niveli i diskut.} LUKS2 në Linux përdor objektivin dm-crypt të kernelit nën sistemin e skedarëve; me XTS-AES të paracaktuar çdo bllok enkriptohet në shkrim dhe dekriptohet në lexim,
+pavarësisht nga DBMS-ja. Çelësi zhbllokohet një herë; pas kësaj volumi i montuar është tekst i hapur për çdo proces të hostit.
+\emph{Niveli i DBMS-së.} MariaDB enkripton tablespace-t e InnoDB dhe (opsionalisht) redo log-un faqe pas faqeje, me çelësa që jep një plugin i menaxhimit të çelësave~\cite{mariadbear}.
+PostgreSQL~17 komunitar, versioni që përdorim, nuk ka enkriptim transparent të të dhënave të integruar; ofruesit shpërndajnë extension-e~\cite{percona2026}.
+\emph{Niveli i kolonës.} Moduli \texttt{pgcrypto} ofron enkriptim simetrik të stilit OpenPGP (\texttt{pgp\_sym\_encrypt}) dhe primitiva të papërpunuara~\cite{pgcryptodoc};
+aplikacioni (ose një funksion SQL) duhet t'i aplikojë ato, dhe çelësi duhet të jetë i disponueshëm kudo ku dekriptohen të dhënat.
+
+\subsection{Studimet më të afërta të publikuara}
+Tabela~\ref{tab:related} jep punimet më të afërta që gjetëm (kërkim në IEEE Xplore, ACM DL, Springer/MDPI, faqet e indeksimit të tezave të universiteteve suedeze dhe kërkim i përgjithshëm në ueb, nëntor 2026).
+\begin{table}[t]\centering\caption{Punimet më të afërta dhe dallimi i këtij studimi}\label{tab:related}\tabsm
+\begin{tabular}{@{}p{0.25\linewidth}p{0.33\linewidth}p{0.33\linewidth}@{}}\toprule
+Studimi & Çfarë u mat / u ndërtua & Dallimi nga ky studim\\\midrule
+Carvalho et al.\ 2025~\cite{carvalho2025} & TDE në Oracle, MySQL, SQL~Server; pyetje leximi TPC-H në tri faktorë shkalle & Kryesisht edicione komerciale/enterprise, vetëm lexime analitike; pa shtresë disku ose kolone, pa shkrime, pa analizë kërcënimesh\\
+Istifan \& Makovac 2022~\cite{istifan2022} & Enkriptim AES-128/192/256 i të dhënave në prehje në MySQL dhe MariaDB, xhiro OLTP me HammerDB (tezë; u lexua abstrakti) & Krahason gjatësitë e çelësave vetëm brenda DBMS-së; sa tregon abstrakti, pa opsion në nivel disku ose kolone dhe pa lidhje me kërcënimet\\
+Daoud \& Huen 2022~\cite{daoud2022} & dm-crypt kundrejt partisionit të pa-enkriptuar në një SSD NVMe: gjerësi bande, CPU, latencë & I/O i papërpunuar i blloqeve, pa ngarkesë DBMS\\
+Percona 2026~\cite{percona2026} & Libër i bardhë i ofruesit për extension-in \texttt{pg\_tde} të PostgreSQL & Një extension i vetëm i ofruesit, pa krahasim me LUKS ose me nivelin e kolonës, pa përsëritje/variancë të raportuar në dokument\\
+Antonopoulos et al.\ 2020~\cite{antonopoulos2020} & Always Encrypted (enkriptim kolone nga ana e klientit, enclaves) në Azure SQL Database & Shërbim cloud me kod të mbyllur; dizajn dhe inxhinieri e enkriptimit të kolonës, jo krahasim i tri shtresave\\
+Vinayagamurthy et al.\ 2019~\cite{vinayagamurthy2019} & StealthDB: PostgreSQL i enkriptuar me SGX; rreth 30\,\% më pak xhiro TPC-C se PostgreSQL i pandryshuar (sipas raportimit të autorëve) & Qëllim tjetër mbrojtjeje (përpunim i enkriptuar i pyetjeve në enclave), harduer i veçantë\\
+\bottomrule\end{tabular}\end{table}
+Asnjëri prej tyre nuk i vendos enkriptimin në nivel disku, DBMS-je dhe kolone në të njëjtin harduer dhe ngarkesë, nuk e ndryshon madhësinë e të dhënave dhe përzierjen lexime/shkrime, \emph{dhe} nuk e kontrollon me eksperiment mbulimin e pretenduar të kërcënimeve.
+\emph{Metodologjia e matjes.} Numrat e performancës nga makinat virtuale janë të zhurmshëm: Laaber et al.~\cite{laaber2019} e sasiojnë këtë për benchmark-et në cloud, dhe Bulej et al.~\cite{bulej2020}
+propozojnë benchmark-un duet për ta ulur. Ne e trajtojmë të njëjtin problem me ekzekutime të përsëritura, renditje të rastësishme me seed të fiksuar të konfigurimeve dhe të ekzekutimeve brenda secilit konfigurim, dhe analizë të qartë të variancës (Seksioni~\ref{sec:design}).
+Skenari i DBA-së së privilegjuar është një rast i parimeve të privilegjit më të vogël dhe të ndarjes së privilegjeve të Saltzer dhe Schroeder~\cite{saltzer1975}: një shtresë që është transparente për çdo proces të hostit nuk mund t'i ndajë detyrat që nuk i sheh. Prandaj një kontroll duhet gjykuar nga ajo që \emph{parandalon}, jo nga ajo që \emph{enkripton}.
+
+%% ====================================================================================================== III
+\section{Dizajni i studimit}\label{sec:design}
+\subsection{Hipotezat (të fiksuara para çdo matjeje)}\label{sec:hyp}
+Pragjet më poshtë u ngarkuan në Git (commit \texttt{53a3474}, 5~dhjetor 2026, 16:43~UTC) dhe u dërguan në repozitorin privat para se të niste matrica e plotë e matjeve (shih historikun e repozitorit). Vetëm 12 ekzekutimet manuale të Demos dhe ekzekutimet e shkurtra të validimit të skripteve (smoke) i paraprijnë këtij commit-i; ato janë arkivuar veçmas dhe nuk përdoren në asnjë tabelë apo figurë. \sq{Overhead} është humbja e xhiros $1-\bar{x}_{cfg}/\bar{x}_{\text{bazë}}$ kundrejt \emph{së njëjtës DBMS pa enkriptim} (konfigurimi \sq{bazë}).
+\begin{itemize}\setlength\itemsep{0pt}
+\item \textbf{H1.1} Overhead-i i xhiros së LUKS është $<10\,\%$ kur të dhënat hyjnë në RAM (kufiri i sipërm i CI 95\,\%, të dyja DBMS, të dyja përzierjet). \emph{Arsyetimi:} me cache të ngrohtë, leximet nuk arrijnë kurrë shtresën e blloqeve.
+\item \textbf{H1.2} Overhead-i i enkriptimit native të MariaDB është $<10\,\%$ kur të dhënat hyjnë në RAM.
+\item \textbf{H1.3} Overhead-i në nivel kolone (\texttt{pgcrypto}) e tejkalon atë të LUKS në çdo qelizë (CI i diferencës $>0$). \emph{Arsyetimi:} shifra ekzekutohet në SQL për çdo rresht të prekur, plus derivimi i çelësit për çdo thirrje.
+\item \textbf{H2.1} Overhead-i në nivel disku dhe DBMS-je është më i madh për të dhëna më të mëdha se RAM-i sesa për të dhëna brenda RAM-it. \emph{Arsyetimi:} vetëm atëherë çdo lexim dhe shkrim kalon nga shifra.
+\item \textbf{H2.2} Overhead-i në nivel kolone nuk varet nga madhësia: CI i (të mëdha$-$të vogla) qëndron brenda $\pm5\pp$. \emph{Arsyetimi:} kostoja është CPU për rresht, jo për I/O.
+\item \textbf{H2.3} Për të dhëna më të mëdha se RAM-i, përzierja me më shumë shkrime ka overhead më të lartë në nivel disku/DBMS-je sesa ajo me më shumë lexime.
+\item \textbf{H3.1} Mbulimi i vëzhguar i kërcënimeve është i barabartë me parashikimin në skedarin e repozitorit \texttt{threat/expected.csv}, kanarinë pas kanarine (Seksioni~\ref{sec:threat}).
+\end{itemize}
+
+\subsection{Sistemet e testuara}
+Tabela~\ref{tab:cfg} tregon gjashtë konfigurimet. Të gjitha ekzekutohen në një VM VirtualBox (2~vCPU, 1642\,MB RAM, guest Ubuntu~26.04.1~LTS me kernel 7.0.0-44-generic, AES-NI e ekspozuar te guest-i; CPU i hostit siç e sheh guest-i: Intel Core i7-1270P i gjeneratës së 12-të).
+Të dhënat e benchmark-ut ndodhen në një disk virtual me madhësi fikse 30\,GB; opsioni \sq{Use Host I/O Cache} i VirtualBox nuk është aktivizuar.
+PostgreSQL~17.12 dhe MariaDB~11.4.14 ekzekutohen në kontejnerë Docker~29.1.3 të fiksuar me digest imazhi (\texttt{sha256:0d938e97\ldots} dhe \texttt{sha256:221c31c8\ldots}; vlerat e plota në \texttt{config/pinned\_versions.env}). Drejtoria e të dhënave e çdo konfigurimi ndodhet në \emph{të njëjtën} pajisje blloqesh dhe në të njëjtin sistem skedarësh (ext4, \texttt{noatime});
+i vetmi dallim mes konfigurimeve \sq{bazë} dhe \sq{LUKS} është shtresa dm-crypt (LUKS2, \texttt{aes-xts-plain64}, çelës 512-bit, pra AES-256-XTS).
+\begin{table}[t]\centering\caption{Konfigurimet}\label{tab:cfg}\tabsm
+\begin{tabular}{@{}p{0.31\linewidth}p{0.14\linewidth}p{0.45\linewidth}@{}}\toprule
+Emri & Shtresa & Implementimi\\\midrule
+PG bazë / MariaDB bazë & asnjë (baza e secilës DBMS) & i pandryshuar\\
+PG + LUKS / MariaDB + LUKS & disk & dm-crypt/LUKS2 nën ext4\\
+MariaDB native & DBMS & \texttt{innodb\_\allowbreak encrypt\_\allowbreak tables=FORCE}, \texttt{innodb\_\allowbreak encrypt\_\allowbreak log=ON}, \texttt{file\_\allowbreak key\_\allowbreak management}\\
+PG + pgcrypto & kolonë & \texttt{pgp\_sym\_encrypt/decrypt} te kolona e ndjeshme\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Të dhënat dhe ngarkesa}
+Një tabelë sintetike \texttt{customer(id, name, email, pii, balance, notes)} që zë rreth 346\,B (PostgreSQL) dhe 324\,B (MariaDB) për rresht në konfigurimin bazë (madhësia e bazës së të dhënave së bashku me indekset, pjesëtuar me 12\,M rreshtat e bashkësisë së madhe); \texttt{pii} është kolona \sq{e ndjeshme} dhe e vetmja e enkriptuar nga \texttt{pgcrypto}.
+\emph{E vogël} = 200\,000 rreshta (hyn në RAM dhe në buffer pool); \emph{e madhe} = 12\,M rreshta (3,6--4,7\,GiB në disk, pra 2,3--2,9$\times$ RAM-i i VM-së).
+Ngarkesa është një përzierje leximesh dhe përditësimesh pikësore me autocommit dhe fsync në commit, identike në të dyja DBMS (skript i personalizuar \texttt{pgbench}, skript Lua \texttt{sysbench}): 90\,\% dhe 50\,\% lexime.
+Aplikacioni kalon gjithmonë nga dy funksione (\texttt{app\_read}, \texttt{app\_write}) në mënyrë që skripti i benchmark-ut të jetë byte për byte i njëjtë në të gjitha konfigurimet.
+Nuk përdoren të dhëna reale; të gjitha sekretet janë vlera sintetike të hedhshme.
+
+\subsection{Procedura}
+Për çdo ekzekutim: pastrohet cache-i i faqeve të OS-it, riniset DBMS-ja, ngrohje 30\,s, matje 120\,s me 16 klientë; \texttt{vmstat} regjistron CPU-në e hostit. Çdo qelizë (DBMS, konfigurim, madhësi, përzierje) përsëritet \textbf{pesë} herë;
+renditja është e rastësishme në dy nivele me seed të fiksuar: konfigurimet e çdo DBMS përziejhen, çdo konfigurim ngarkohet një herë me të dyja madhësitë e të dhënave, dhe 20 ekzekutimet e tij (2 madhësi $\times$ 2 përzierje $\times$ 5 përsëritje) përziejhen.
+Renditja është e riprodhueshme dhe regjistrohet në \texttt{runs.csv}, por \emph{nuk} është një permutim i vetëm i të gjitha 120 ekzekutimeve, prandaj zhvendosja e ngadaltë e hostit mes blloqeve të konfigurimeve nuk mesatarizohet (Seksioni~\ref{sec:threats}). Latencat e transaksioneve për PostgreSQL vijnë nga regjistri për çdo transaksion (percentile të sakta, të interpoluara linearisht, të llogaritura me bibliotekën standarde të Python);
+percentilet e sysbench bazohen në histogram (kufizim i konstruktit, Seksioni~\ref{sec:threats}).
+
+\subsection{Statistika}
+Për çdo qelizë raportojmë mesataren, SD të mostrës, CV dhe intervalin $t$ 95\,\%. Overhead-i dhe CI 95\,\% i tij përdorin bootstrap të përqindjeve (10\,000 rimostrime të pesë përsëritjeve, seed i fiksuar);
+testi $t$ i Welch dhe testi $U$ i Mann--Whitney e krahasojnë konfigurimin me bazën, $g$ i Hedges jep madhësinë e efektit, dhe vlerat $p$ rregullohen sipas Holm brenda çdo metrike.
+Me $n=5$ intervalet janë të vrazhda; prandaj hipotezat i vendosim sipas CI-së, jo vetëm sipas $p<0{,}05$, dhe çdo prag e deklarojmë paraprakisht.
+
+\subsection{Eksperimenti i kërcënimeve (RQ3)}\label{sec:threat}
+Dy vargje sintetike-kanarinë vendosen në rreshtin 1: njëri në kolonën e ndjeshme dhe tjetri në një kolonë që asnjë mundësi nuk e enkripton. Një skenar \emph{ekspozon} një kanarinë nëse vargu mund të gjendet në atë që merr sulmuesi:
+(i) \emph{disku i vjedhur}: pajisja e papërpunuar skanohet me volumin të mbyllur dhe pa çelës; (ii) \emph{backup logjik}: \texttt{pg\_dump}/\texttt{mariadb-dump}; (iii) \emph{backup fizik}: \texttt{pg\_basebackup}/\texttt{mariadb-backup};
+(iv) \emph{DBA i privilegjuar}: një \texttt{SELECT} nga superpërdorues dhe, për \texttt{pgcrypto}, një superpërdorues që thërret funksionin e dekriptimit të aplikacionit (çelësi ruhet si cilësim i bazës së të dhënave, modeli i zakonshëm \sq{çelësi pranë të dhënave}).
+Para skanimit të diskut, pajisja e papërpunuar mbushet me zero, në mënyrë që teksti i hapur nga një konfigurim i mëparshëm të mos mbijetojë dhe të simulojë një rrjedhje.
+Përdoret vetëm laboratori ynë i hedhshëm; nuk ka asnjë exploit apo mjet sulmi.
+
+%% ====================================================================================================== IV
+\section{Rezultatet}
+\subsection{RQ1: overhead-i i tri shtresave}
+\begin{table*}[t]\centering\caption{Humbja e xhiros (\%) dhe rritja e latencës p95 (\%) kundrejt së njëjtës DBMS pa enkriptim; overhead-i mesatar [CI 95\,\% bootstrap]; $^{*}$: $p<0{,}05$ i Welch i rregulluar sipas Holm; L = pjesa e leximeve.}\label{tab:overhead}\scriptsize
+\gen{table_overhead}\end{table*}
+\begin{figure}[t]\centering\fig{fig_overhead_tps}{\linewidth}\caption{Humbja e xhiros kundrejt konfigurimit bazë të së njëjtës DBMS, për çdo qelizë; shtyllat tregojnë humbjen e mesatares së pesë përsëritjeve, vijat e gabimit CI 95\,\% bootstrap. Vlerat negative nënkuptojnë më të shpejtë se baza (shih Seksionin~\ref{sec:threats}). Të mëdha = të dhëna më të mëdha se RAM-i.}\label{fig:ov}\end{figure}
+\textbf{Përgjigja për RQ1.} Për të dhëna që hyjnë në RAM, enkriptimi në nivel disku dhe DBMS-je është i lirë. LUKS e uli xhiron e PostgreSQL me 3,0\,\% [1,1; 5,2] te 50\,\% lexime dhe me 1,2\,\% [$-0{,}7$; 3,2] te 90\,\% lexime; MariaDB humbi 6,1\,\% [2,9; 9,3] me LUKS dhe 5,6\,\% [2,6; 8,5] me enkriptim native te 50\,\% lexime.
+Te 90\,\% lexime të dyja variantet e MariaDB ishin \emph{më të shpejta} se MariaDB bazë ($-6{,}6$\,\% [$-8{,}9$; $-3{,}6$] dhe $-5{,}8$\,\% [$-7{,}8$; $-3{,}3$]). Enkriptimi nuk mund ta bëjë një bazë të dhënash më të shpejtë, prandaj këtë e lexojmë si efekt blloku të dizajnit tonë (Seksioni~\ref{sec:threats}) dhe si kufi prej rreth 6\,\% të asaj që mund të zgjidhë këtu një krahasim i vetëm, jo si përfitim.
+\texttt{pgcrypto} në nivel kolone ishte pa dyshim opsioni më i kushtueshëm: 38,4\,\% [37,3; 39,6] te 50\,\% lexime dhe 70,9\,\% [70,3; 71,5] te 90\,\% lexime. H1.1 dhe H1.2 mbështeten në çdo qelizë (kufiri më i madh i sipërm është 9,3\,\%, afër kufirit 10\,\%), H1.3 në tri nga katër qelizat (jo te 50\,\% lexime me të dhëna të mëdha, ku intervali i \texttt{pgcrypto} shtrihet nga $-15{,}0$ në 19,2\,\%; Tabela~\ref{tab:hyp}).
+Te të dhënat më të mëdha se RAM-i, tri nga katër bazat pa enkriptim shpërndahen fort (CV 16--22\,\%), prandaj intervalet janë të gjera (deri në $\pm$19 pikë përqindjeje). Tri intervale e përjashtojnë zeron, të gjitha te 90\,\% lexime (MariaDB LUKS 4,4\,\% [3,3; 5,5], MariaDB native 9,4\,\% [2,0; 17,4], \texttt{pgcrypto} 29,6\,\% [17,9; 37,9]); pas rregullimit Holm mbetet statistikisht i rëndësishëm vetëm MariaDB LUKS.
+Kufijtë e sipërm të intervaleve të LUKS dhe native te të dhënat e mëdha shkojnë nga 2,2 në 17,4\,\%, prandaj një overhead prej 10\,\% ose më shumë nuk mund të përjashtohet aty.
+\begin{table}[t]\centering\caption{Latenca p95 (ms), mesatarja $\pm$ SD e pesë përsëritjeve}\label{tab:lat}\tabsm\gen{table_latency}\end{table}
+\begin{figure}[t]\centering\fig{fig_cpu}{\linewidth}\caption{CPU e zënë e hostit (user+system), mesatarja e pesë përsëritjeve për qelizë, gjatë intervalit të matur 120\,s; vlera është në nivel hosti, prandaj përfshin edhe gjeneratorin e ngarkesës.}\label{fig:cpu}\end{figure}
+\textbf{CPU dhe latenca.} Me të dhëna të vogla dhe 90\,\% lexime VM-ja është e kufizuar nga CPU (PostgreSQL bazë 90,0\,\% CPU e hostit e zënë, MariaDB bazë 90,7\,\%), dhe LUKS nuk e rriti këtë ngarkesë (PostgreSQL $-0{,}6$\,pp [$-1{,}9$; 1,0], MariaDB $-4{,}0$\,pp [$-4{,}8$; $-3{,}2$]).
+Me \texttt{pgcrypto} pjesa e zënë u rrit nga 41,3 në 78,7\,\% te 50\,\% lexime dhe nga 90,0 në 99,0\,\% (ngopje) te 90\,\% lexime. CPU shtesë është kryesisht kohë user (CPU user e PostgreSQL 27,6 $\to$ 56,3\,\% te 50\,\% lexime, 55,2 $\to$ 66,2\,\% te 90\,\%), pra shifra ekzekutohet brenda motorit SQL, jo në kernel (Fig.~\ref{fig:cpu}); vlera e CPU është në nivel hosti dhe përfshin gjeneratorin e ngarkesës.
+Bishti i shpërndarjes nuk vuan më shumë se mesatarja. Për \texttt{pgcrypto} me të dhëna të vogla p95 u rrit me 44,1\,\% [41,3; 46,9] dhe 110,6\,\% [105,9; 115,2] dhe p99 me 46,0\,\% dhe 101,0\,\%, ndërsa latenca mesatare u rrit me 62,5\,\% dhe 249,8\,\%. LUKS e ndryshoi p95 me 3,3\,\% [0,9; 6,0] dhe 1,8\,\% [$-0{,}6$; 4,2] në PostgreSQL dhe me 6,4\,\% [3,3; 9,9] dhe $-2{,}4$\,\% [$-4{,}4$; $-0{,}2$] në MariaDB (Tabela~\ref{tab:overhead}).
+
+\subsection{RQ2: shkallëzimi me madhësinë e të dhënave dhe me përzierjen lexime/shkrime}
+\begin{table}[t]\centering\caption{Ndryshimi i overhead-it mes niveleve të faktorëve (pikë përqindjeje, CI 95\,\% bootstrap)}\label{tab:scaling}\tabsm\gen{table_scaling}\end{table}
+\begin{table}[t]\centering\caption{Kostoja e ruajtjes (madhësia e bazës së të dhënave pas ngarkimit)}\label{tab:storage}\tabsm\gen{table_storage}\end{table}
+\textbf{Përgjigja për RQ2.} Overhead-i \emph{nuk} rritet në mënyrë të thjeshtë me madhësinë e të dhënave, dhe pritshmëria e para-regjistruar u plotësua vetëm pjesërisht (Tabela~\ref{tab:scaling}). Për enkriptimin në nivel disku dhe DBMS-je, të dhënat e mëdha e rritën overhead-in te 90\,\% lexime në MariaDB (LUKS +10,9\,pp [7,8; 13,6], native +15,2\,pp [7,4; 23,7]),
+por te 50\,\% lexime ndryshimi ishte negativ (LUKS $-14{,}2$\,pp [$-29{,}9$; $-1{,}6$], native $-15{,}5$\,pp [$-31{,}3$; $-2{,}8$]) dhe për LUKS në PostgreSQL intervali përmban zeron ($-7{,}5$\,pp [$-30{,}3$; 7,2] dhe $-8{,}0$\,pp [$-24{,}1$; 3,8]). Prandaj H2.1 mbështetet në 2 nga 6 qeliza.
+Vlerat negative ia atribuojmë bazave pa enkriptim te të dhënat e mëdha, që shpërndahen fort te 50\,\% lexime (CV 16--22\,\%), dhe jo një përfitimi nga enkriptimi: me bazën të paqëndrueshme, një diferencë prej 15\,pp nuk mund të interpretohet.
+Për \texttt{pgcrypto} humbja \emph{relative} zvogëlohet me madhësinë ($-31{,}4$\,pp [$-53{,}2$; $-19{,}0$] te 50\,\% lexime, $-41{,}7$\,pp [$-53{,}0$; $-33{,}0$] te 90\,\%), pra H2.2 (pavarësia nga madhësia) nuk mbështetet. Në terma absolutë \texttt{pgcrypto} prapë hoqi xhiro te të dhënat e mëdha (3836 $\to$ 3540 dhe 6742 $\to$ 4749 tps), por PostgreSQL bazë është tashmë i kufizuar nga I/O aty (iowait i hostit 46--56\,\% kundrejt 5--29\,\% për të dhëna të vogla), gjë që e fsheh një pjesë të kostos së CPU.
+Përzierja me më shumë shkrime nuk dha overhead më të lartë te të dhënat e mëdha (H2.3, 0 nga 3 qeliza: MariaDB LUKS $-12{,}5$\,pp [$-27{,}5$; $-0{,}4$], native $-19{,}3$\,pp [$-37{,}1$; $-4{,}5$], PostgreSQL LUKS +2,4\,pp [$-23{,}3$; 24,2]); te të dhënat e vogla MariaDB tregoi të kundërtën (+12,7\,pp [8,4; 16,8] dhe +11,4\,pp [7,5; 15,1]), pjesërisht sepse vlerat negative te 90\,\% lexime të diskutuara më sipër hyjnë në diferencë.
+Ruajtja: LUKS dhe enkriptimi native i MariaDB nuk e ndryshuan madhësinë e bazës së të dhënave ($-0{,}1$ deri $+0{,}1$\,\%), ndërsa kolona me tekst të shifruar e \texttt{pgcrypto} e zmadhoi bazën e PostgreSQL me 20,1\,\% (e vogël) dhe 22,2\,\% (e madhe) (Tabela~\ref{tab:storage}).
+
+\subsection{RQ3: mbulimi i kërcënimeve}
+\begin{table}[t]\centering\caption{Mbulimi i vëzhguar. M: asnjë kanarinë nuk u gjet (e mbrojtur); P: kanarina e ndjeshme e mbrojtur, kanarina e pa-enkriptuar e ekspozuar (pjesërisht); E: kanarina e ndjeshme e ekspozuar; --: skenari është përcaktuar vetëm për PostgreSQL.}\label{tab:threat}\tabsm\gen{table_threat}\end{table}
+\textbf{Përgjigja për RQ3.} Të 54 vëzhgimet me kanarina (6 sisteme, 2 kanarina, 4 ose 5 skenarë) janë të barabarta me parashikimin në \texttt{threat/expected.csv}, i cili u ngarkua para matjeve; H3.1 mbështetet pa asnjë qelizë që devijon (Tabela~\ref{tab:threat}). Përputhja tregon se harness-i funksionon, por nuk është befasi: parashikimet rrjedhin nga vendi ku ndodhet secila shtresë.
+\emph{Disku i vjedhur.} PostgreSQL dhe MariaDB bazë i ekspozojnë të dyja kanarinat në pajisjen e papërpunuar; LUKS dhe enkriptimi native i MariaDB nuk ekspozojnë asnjërën. Me \texttt{pgcrypto} vlera e enkriptuar \texttt{pii} mungon në pajisjen e papërpunuar, por kanarina e pa-enkriptuar \texttt{email} gjendet: enkriptimi i kolonës mbron vetëm kolonën mbi të cilën aplikohet.
+\emph{Backup logjik.} \texttt{pg\_dump} dhe \texttt{mariadb-dump} përmbajnë tekst të hapur në çdo sistem përveç \texttt{pgcrypto}, ku dump-i mban tekst të shifruar për \texttt{pii} (dhe tekst të hapur për \texttt{email}); një volum LUKS i montuar dhe enkriptimi i tablespace-it të MariaDB janë të padukshëm për dump-in.
+\emph{Backup fizik.} Një \texttt{pg\_basebackup} i volumit LUKS dhe një \texttt{mariadb-backup} i volumit LUKS përmbajnë tekst të hapur, sepse backup-i lexohet përmes sistemit të skedarëve të montuar; backup-i native i MariaDB kopjon tablespace-t e enkriptuar dhe nuk ekspozon asnjë kanarinë, dhe backup-i i \texttt{pgcrypto} fsheh vetëm \texttt{pii}.
+\emph{DBA i privilegjuar.} Një \texttt{SELECT} nga superpërdorues kthen tekst të hapur në çdo sistem përveç \texttt{pgcrypto}, kolona \texttt{pii} e të cilit kthen tekst të shifruar; pasi superpërdoruesi thërret funksionin e dekriptimit të aplikacionit, mbrojtja e \texttt{pgcrypto} humbet, sepse çelësi ruhet si cilësim i bazës së të dhënave (modeli i dobët \sq{çelësi pranë të dhënave} që e zgjodhëm qëllimisht).
+Asnjë shtresë nuk i mbyll të gjithë skenarët, dhe vetëm enkriptimi native i MariaDB i mbyll bashkë skenarin e diskut të vjedhur dhe atë të backup-it fizik.
+
+\subsection{Hipotezat}
+\begin{table}[t]\centering\caption{Verdikti mekanik mbi hipotezat e para-regjistruara. Qeliza: qelizat që plotësojnë kriterin / qelizat e vlerësuara; Pjesërisht: disa, por jo të gjitha qelizat.}\label{tab:hyp}\tabsm\gen{table_hypotheses}\end{table}
+
+%% ====================================================================================================== V
+\section{Diskutimi}
+\textbf{Implikime për zhvilluesit dhe DBA-të.} Për kërcënimet e diskut të vjedhur dhe të harduerit të hequr nga përdorimi, LUKS dhe enkriptimi native i MariaDB e mbyllën skenarin në testin tonë, dhe për të dhëna që hyjnë në RAM kostoja e tyre e matur në xhiro ishte më së shumti 6,1\,\% (vlerë pikësore; kufiri i sipërm i besimit 9,3\,\%). Te të dhënat më të mëdha se RAM-i intervalet tona arrijnë 17\,\%, prandaj një ngarkesë e kufizuar nga disku duhet matur para vendimit.
+Asnjëra shtresë nuk ndihmoi kundër backup-it logjik ose DBA-së së privilegjuar, sepse të dhënat janë tekst i hapur sapo volumi montohet ose tablespace-i hapet nga serveri; vetëm enkriptimi native i MariaDB e mbajti të palexueshëm edhe backup-in fizik.
+Enkriptimi në nivel kolone ishte e vetmja mundësi që e ndryshoi rezultatin për DBA-në, por kushtoi 38--71\,\% të xhiros te të dhënat brenda RAM-it, mbrojti vetëm kolonën mbi të cilën u aplikua dhe e humbi vlerën sapo çelësi u bë i lexueshëm nga e njëjta bazë të dhënash (laboratori ynë e përdor qëllimisht këtë model të dobët për ta treguar); menaxhimi i çelësave, jo shifra, vendos vlerën e tij.
+Tri shtresat adresojnë kërcënime të ndryshme, prandaj janë plotësuese, jo alternativa.
+
+\textbf{Lidhja me nën-temat e tjera të T4.} Pyetjet në këtë studim ekzekutohen mbi një lidhje lokale të pa-enkriptuar; kostoja e TLS e matur nga nën-tema T4-B shtohet mbi numrat këtu, dhe parazgjedhjet e driver-ave që ajo gjen vendosin nëse lidhja e një kredenciali të vjedhur mbrohet fare.
+Çelësat e përdorur këtu (\texttt{luks.key}, çelësi i \texttt{pgcrypto}, skedari i çelësit të MariaDB) janë pikërisht lloji i sekretit që nën-tema T4-C e kërkon në kod dhe në konfigurim; prandaj laboratori ynë nuk i fut kurrë në commit.
+\textbf{Numrat nga T4-B dhe T4-C.} Tri nën-temat përdorën mjedise testimi të ndryshme, prandaj i raportojmë numrat kryesorë krah për krah dhe nuk i mbledhim (Shtojca~\ref{app:joint}).
+T4-B~\cite{t4b} testoi 15 komponentë klientë të bazave të të dhënave (13 driver të pavarur dhe dy integrime ORM) në Python, Java, JavaScript dhe Go. Pesë prej tyre (MariaDB Connector/J, node-postgres, mysql2, Prisma dhe go-sql-driver/mysql) lidheshin pa TLS si parazgjedhje, dhe të pesë driver-at e Python pranuan një certifikatë të pabesuar dhe një emër hosti të gabuar edhe pse u negociua TLS~1.3 (5/5 prova secila për Psycopg~3 dhe MySQL Connector/Python, një provë secila për tre të tjerët); katër driver-a Python u kthyen gjithashtu në tekst të hapur kur serveri nuk ofroi TLS (5/5 prova secili).
+Me verifikim të qartë, të gjitha 39 vëzhgimet e Python përputheshin me rezultatin e pritur dhe çdo komponent Java, JavaScript dhe Go refuzoi 5/5 certifikata të pabesuara dhe, përveç mysql2 me host IP-literal, 5/5 mospërputhje të emrit të hostit. TLS i verifikuar e rriti kohën mediane të hapjes së një lidhjeje të re nga 25,5 në 79,5\,ms (+212\,\%) për Psycopg~3/PostgreSQL dhe nga 15,0 në 26,5\,ms (+77\,\%) për MySQL Connector/Python, ndërsa overhead-i median në lidhjet e vendosura ishte 4--33\,\% me intervale të gjera (gjashtë nga dymbëdhjetë intervale përfshijnë zeron). Klientët tanë të benchmark-ut i mbajnë lidhjet hapur, prandaj kjo kosto e ngritjes nuk është pjesë e shifrave tona të xhiros.
+
+T4-C~\cite{t4c} skanoi 3\,600 skedarë sintetikë (600 me kredenciale të bazave të të dhënave) me Gitleaks~8.30.0, TruffleHog~3.100.1 dhe detect-secrets~1.5.0. Si parazgjedhje Gitleaks nuk gjeti asnjë nga 600 dhe TruffleHog 11 (recall 1,8\,\%); të akorduar, gjetën 229 (38,2\,\%) dhe 240 (40,0\,\%), secili me 261 false positive, dhe humbën çdo kredencial në skedarët YAML, Properties, INI, Java, JavaScript dhe SQL, ndërsa detect-secrets i gjeti të 600 por ngriti 559 (parazgjedhje) dhe 615 (të akorduar) false positive.
+Një kontroll lokal pre-commit bllokoi të 600 commit-et pozitivë dhe 615 nga 3\,000 të pastrit; këto janë rezultate të vëzhguara të commit-eve, jo zbulime të verifikuara të hook-ut.
+
+Të lexuara së bashku, enkriptimi në prehje është një kontroll mes shumë të tjerëve: një kredencial që një skaner e humb (T4-C) mund të përdoret mbi një lidhje ku driver-i nuk verifikon identitetin e serverit (T4-B), dhe një sesion që mban një kredencial të vlefshëm sheh tekst të hapur nën LUKS ose enkriptimin native (skenari ynë \texttt{dba\_direct\_select}).
+
+\textbf{Lidhja me standardet.}
+\begin{table}[t]\centering\caption{Gjetjet dhe standardet me të cilat lidhen}\label{tab:std}\tabsm
+\begin{tabular}{@{}p{0.27\linewidth}p{0.66\linewidth}@{}}\toprule
+Burimi & Rëndësia\\\midrule
+CWE-311, CWE-312, CWE-313~\cite{cwe} & Enkriptim që mungon / ruajtje e të dhënave të ndjeshme në tekst të hapur: rreshtat \sq{bazë} dhe (për DBA dhe backup) \sq{LUKS} të Tabelës~\ref{tab:threat}\\
+CWE-321, CWE-522~\cite{cwe} & Çelësa të ruajtur pranë të dhënave që mbrojnë (hyrjet më të afërta të CWE): çelësi i \texttt{pgcrypto} i ruajtur si cilësim i bazës së të dhënave\\
+OWASP Database Security Cheat Sheet~\cite{owaspdbcs}; OWASP Top~10 \sq{Cryptographic Failures} & Enkripto të dhënat e ndjeshme në prehje, mbro çelësat dhe backup-et\\
+CIS Benchmarks~\cite{cis} & Forcimi i lejeve të drejtorisë së të dhënave, i backup-eve dhe i cilësimeve të lidhjes në PostgreSQL/MariaDB (referencë e përgjithshme; nuk i lidhëm gjetjet me pika individuale)\\
+NIST SP 800-53 Rev.~5 SC-28, SC-12, SC-13~\cite{nist80053} & Mbrojtja e informacionit në prehje, menaxhimi i çelësave, mbrojtja kriptografike\\
+NIST SP 800-218 (SSDF)~\cite{nist800218} & Konfigurim i sigurt si parazgjedhje (PW.9) dhe mjedise ndërtimi/testimi të verifikuara e të riprodhueshme (PO.5); laboratori ynë i fiksuar dhe i skriptuar është një shembull\\
+GDPR Nenet~25, 32~\cite{gdpr} & Enkriptimi si masë teknike e përshtatshme; privatësia nga dizajni\\
+\bottomrule\end{tabular}\end{table}
+
+%% ====================================================================================================== VI
+\section{Kërcënime ndaj vlefshmërisë}\label{sec:threats}
+\textbf{E brendshme.} Të gjitha ekzekutimet ndajnë një VM; fqinjët e zhurmshëm, frekuenca e CPU dhe cache-i i hostit mund të ndryshojnë mes ekzekutimeve~\cite{laaber2019}. Masat zbutëse: renditje e rastësishme me seed e konfigurimeve dhe e ekzekutimeve brenda secilit konfigurim, pesë përsëritje, pastrim i cache-it të faqeve dhe rinisje e DBMS-së para çdo ekzekutimi,
+dhe kontroll i koeficientit të variacionit (qelizat me CV$>5\,\%$ shënohen në regjistrin e analizës). Pesë qeliza e tejkalojnë, të gjitha te të dhënat e mëdha: PostgreSQL bazë te 50\,\% lexime (21,9\,\%) dhe 90\,\% lexime (15,9\,\%), MariaDB bazë te 50\,\% lexime (16,2\,\%), MariaDB native te 90\,\% lexime (11,0\,\%) dhe PostgreSQL me \texttt{pgcrypto} te 90\,\% lexime (7,4\,\%); asnjë ekzekutim nuk u hoq. Çdo konfigurim matet si një bllok i vetëm, prandaj zhvendosja e ngadaltë e hostit mes blloqeve ngatërrohet me konfigurimin; ne krahasojmë pra vetëm raporte brenda një DBMS. Efekti i blokut duket: te MariaDB me 90\,\% lexime dhe të dhëna të vogla blloku bazë, i matur i pari, ishte 5,8--6,6\,\% më i ngadaltë se të dy blloqet e enkriptuara, gjë që nuk mund të jetë kosto e enkriptimit dhe jep madhësinë e efektit.
+Blloku MariaDB LUKS u ndërpre një herë, pas ekzekutimit të tij të parë, nga një ndërprerje aksidentale e terminalit nga ana jonë. Ekzekutimi në vazhdim kishte përfunduar normalisht (120,01\,s) dhe u mbajt; matrica mund të rifillojë, prandaj volumi LUKS u rindërtua dhe të njëjtat të dhëna u ngarkuan sërish (madhësi identike e bazës së të dhënave, 3\,890\,216\,960\,B), dhe 19 ekzekutimet e mbetura u matën rreth 3,5\,h më vonë (vulat kohore në \texttt{runs.csv}). I/O i diskut virtual kalon nga hipervizori, prandaj xhiroja absolute nuk krahasohet me harduerin e zhveshur (bare metal), dhe nuk mund ta vëzhgojmë cache-in e shkrimit të vetë pajisjes së hostit.
+Matrica e performancës përdor drejtpërdrejt diskun virtual të dedikuar, prandaj nuk ka shtresë loop nën volumin bazë ose LUKS. Eksperimenti i kërcënimeve, që kërkon vetëm bashkësinë e vogël të të dhënave, ekzekutohet në një imazh loop të veçantë prej 6\,GB që mbishkruhet me zero para çdo konfigurimi; ajo shtresë nuk ndikon asnjë shifër xhiroje.
+Gjeneratorët e ngarkesës së MariaDB dhe PostgreSQL ndryshojnë (sysbench kundrejt pgbench), prandaj overhead-i llogaritet gjithmonë vetëm kundrejt bazës së vetë DBMS-së dhe të dyja DBMS nuk renditen mes tyre.
+\textbf{E jashtme.} Një platformë harduerike me AES-NI të ekspozuar te guest-i, një lloj disku të virtualizuar, dy madhësi të dhënash dhe dy përzierje, vetëm operacione pikësore, të dhëna sintetike, localhost pa TLS, versione minore aktuale. Rezultatet nuk transferohen te skanimet analitike (shih~\cite{carvalho2025}), te shifra të tjera ose te harduer pa udhëzime AES.
+\textbf{E konstruktit.} Humbja e xhiros është një zëvendësues (proxy) i kostos që përjeton një aplikacion. \texttt{pgp\_sym\_*} përfshin derivim çelësi për çdo thirrje, prandaj një variant \texttt{pgcrypto} me shifër të papërpunuar do të ishte më i lirë, por nuk është i autentikuar; ne matim API-n e dokumentuar të nivelit të lartë.
+p50/p99 i sysbench vijnë nga një histogram dhe janë më pak të sakta se regjistri për çdo transaksion i PostgreSQL. CPU është në nivel hosti. Eksperimenti me kanarina provon \emph{praninë e një vargu}, jo mungesën e çdo rrjedhjeje (për shembull swap, core dump ose arkivat WAL janë jashtë skenarëve të testuar); menaxhimi i çelësave nuk vlerësohet.
+\textbf{Përfundim.} Me $n=5$ intervalet bootstrap janë të gjera; bëhen disa krahasime, prandaj rregullimi Holm; pragjet u fiksuan paraprakisht.
+
+%% ====================================================================================================== VII
+\section{Etika, publikimi i përgjegjshëm dhe përfundimi}
+Të gjitha eksperimentet u ekzekutuan në makinën tonë virtuale lokale me të dhëna sintetike; asnjë sistem i palës së tretë nuk u prek, nuk u përdorën të dhëna personale reale apo sekrete reale dhe nuk u shkrua asnjë exploit ose mjet sulmi (skenarët e kërcënimit lexojnë vetëm diskun tonë dhe backup-et tona).
+Nuk vëzhguam asnjë cenueshmëri të produktit. Po ta kishim gjetur, do ta kishim raportuar te kontakti i sigurisë i ofruesit dhe do të kishim pritur një rregullim para se të publikonim detajet.
+\textbf{Përfundim.} Matëm tri shtresa të enkriptimit në prehje në një VM me të dhëna dhe ngarkesë identike. Për RQ1, LUKS dhe enkriptimi native i MariaDB e ndryshuan xhiron brenda RAM-it me $-7$ deri $+6$\,\% (kufiri i sipërm nën 10\,\% në të gjashtë qelizat), ndërsa \texttt{pgcrypto} kushtoi 38\,\% dhe 71\,\%.
+Për RQ2, overhead-i nuk u rrit në mënyrë të qëndrueshme me madhësinë e të dhënave: te të dhënat më të mëdha se RAM-i varianca e bazave pa enkriptim (CV deri 22\,\%) kufizon atë që mund të konkludohet, dhe vetëm humbja relative e \texttt{pgcrypto} u zvogëlua qartë. Për RQ3, të 54 rezultatet e parashikuara me kanarina u vëzhguan: enkriptimi në nivel disku ndalon vetëm diskun e vjedhur, enkriptimi native i MariaDB edhe backup-in fizik, dhe vetëm \texttt{pgcrypto} ia fsheh të dhënat një superpërdoruesi të bazës, por vetëm për sa kohë çelësi mbahet jashtë bazës së të dhënave.
+Kufizimi kryesor është një platformë e virtualizuar me pesë përsëritje për qelizë dhe blloqe matjeje sipas konfigurimit. Rekomandimi ynë është ta zgjedhim shtresën fillimisht sipas kërcënimit: një shtresë disku ose DBMS-je për media të vjedhura, dhe enkriptim kolone me çelës të mbajtur jashtë vetëm aty ku një DBA bën pjesë në modelin e kërcënimeve.
+Skriptet, të dhënat e papërpunuara, hipotezat e para-regjistruara dhe të gjitha tabelat janë në paketën e përsëritjes.
+
+\section*{Falënderime dhe deklaratë e përdorimit të AI-së}
+Kemi përdorur Claude (Anthropic) si asistent AI. Ai hartoi skriptet e laboratorit dhe kodin e analizës; hartoi strukturën dhe tekstin e këtij dorëshkrimi, përfshirë rezultatet dhe diskutimin pasi ne i dhamë të dhënat e matura; na udhëzoi hap pas hapi gjatë ekzekutimit të laboratorit; dhe na i shpjegoi konceptet. Ai ekzekutoi gjithashtu një provë të vogël me të dhëna sintetike në sandbox-in e vet për të testuar skriptet, dhe ekzekutoi skriptin e publikuar të analizës në skedarët e papërpunuar të rezultateve që kopjuam nga VM-ja jonë dhe i ngarkuam; ai nuk kishte qasje në VM-në tonë. Ai kërkoi në ueb për referenca dhe i kontrolloi titujt, autorët, vendet e botimit dhe vitet kundrejt faqeve të botuesve, por nuk i lexoi punimet e plota.
+Ekzekutimet provë (smoke-test) që kryem në VM dhe prova në sandbox \textbf{nuk} përdoren në asnjë tabelë apo figurë. Të gjitha matjet e raportuara u prodhuan duke ekzekutuar skriptet e publikuara në VM-në tonë; ne i shqyrtuam, i ekzekutuam dhe marrim përgjegjësi për të gjithë kodin, numrat dhe tekstin.
+
+\appendices
+\section{Udhëzime për përsëritjen}
+Në një VM të ri Ubuntu~26.04.1~LTS me Docker, \texttt{cryptsetup}, Python~3 dhe një disk virtual të dedikuar bosh (këtu \texttt{/dev/sdb}; pajisja fshihet):\\
+\texttt{git clone https://github.com/v1ct0R7/}\\\texttt{Encrypt-stored-data.git \&\& cd Encrypt-stored-data/lab}\\
+\texttt{sudo make pin}\\\texttt{sudo T4A\_DEVICE=/dev/sdb T4A\_CONFIRM\_WIPE=yes make all}\\
+\texttt{make all} regjistron mjedisin, ekzekuton matricën me 120 ekzekutime (rreth 5,5\,h kohë reale në VM-në tonë, pa numëruar një ndërprerje prej 3,5\,h), testet e kërcënimeve, analizën dhe kompilon këtë punim. Blloku i konfigurimit efektiv i \texttt{results/env.txt} tregon një \texttt{T4A\_DEVICE} bosh sepse u regjistrua në një thirrje të veçantë; matrica përdori \texttt{/dev/sdb} (shih regjistrat e performancës dhe \texttt{luks\_status\_pg.txt}, \texttt{luks\_status\_maria.txt}). Një provë 1-minutëshe pa Docker apo LUKS: \texttt{make rehearsal}.
+\section{Seksion i përbashkët me T4-B dhe T4-C}
+\label{app:joint}
+Tabela~\ref{tab:joint} vendos rezultatin kryesor të çdo nën-teme pranë të tjerave: kostoja dhe mbulimi i ruajtjes së enkriptuar (T4-A), parazgjedhjet dhe kostoja e lidhjeve të enkriptuara (T4-B) dhe rreziku i mbetur nga kredencialet e rrjedhura të bazave të të dhënave (T4-C). Studimet përdorën mjedise testimi të ndryshme, prandaj rreshtat janë dëshmi plotësuese për një argument mbrojtjeje në thellësi dhe jo një eksperiment i vetëm i kombinuar; përqindjet nuk duhen mbledhur.
+\begin{table}[!t]\centering\caption{Pamje e përbashkët e tri nën-temave}\label{tab:joint}\tabsm
+\begin{tabular}{@{}p{0.8cm}p{2.5cm}p{4.9cm}@{}}
+\toprule
+ & Mjedisi i testimit & Rezultati kryesor \\ \midrule
+T4-A & Një VM; PostgreSQL 17.12, MariaDB 11.4.14; 120 ekzekutime, 54 vëzhgime me kanarina & Ndryshim i xhiros brenda RAM-it $-7$ deri $+6$\,\% (LUKS, native) kundrejt humbjes 38--71\,\% (\texttt{pgcrypto}); shtresat e diskut/DBMS-së ndalojnë diskun e vjedhur, vetëm \texttt{pgcrypto} me çelës të jashtëm ua fsheh të dhënat DBA-ve \\
+T4-B & Docker lokal; PostgreSQL 15, MySQL 8.0; 15 komponentë, 120\,000 matje me kohë & 5 nga 15 komponentë: pa TLS si parazgjedhje; parazgjedhjet e Python pranuan certifikatë të pabesuar dhe emër hosti të gabuar; TLS i verifikuar: lidhje e re +212\,\% (PostgreSQL) dhe +77\,\% (MySQL) \\
+T4-C & 3\,600 skedarë sintetikë; 3 skanerë, 2 konfigurime secili & Recall i Gitleaks dhe TruffleHog të akorduar 38--40\,\%; detect-secrets 100\,\% me 559--615 false positive; pre-commit bllokoi 600/600 commit pozitivë dhe 615/3\,000 të pastër \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

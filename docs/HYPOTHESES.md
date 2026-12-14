@@ -41,3 +41,7 @@ A **NOT SUPPORTED** hypothesis is a legitimate result and must be reported as su
 * Cells with CV > 5 % of TPS are flagged by the analysis; we report them and discuss the cause. We do **not** drop runs after seeing them. Re-runs are only allowed for documented infrastructure failures (e.g. disk full, container crash), and the failed run stays in `results/raw`.
 * If the VM does not expose AES-NI, this is reported as a limitation, and (if feasible) a second hardware setting is added as an extra, not as a replacement.
 * Demo data (12 manual runs, PostgreSQL, small data, Week 2) are archived in `results_demo_week2/` (committed with this file) and are **not** mixed into the final matrix.
+
+---
+*Editorial note added after the measurements (14 December 2026). Nothing above this line was changed after commit `53a3474`; no threshold was modified. The 12 preliminary manual runs mentioned above are now stored in `lab/preliminary_runs/` (they were archived under another folder name when this file was written). They are not used in any table or figure.*
+

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Full performance matrix:  DBMS x config x size x mix x repetitions.
 #   6 configs x 2 sizes x 2 mixes x 5 reps = 120 runs.  Resumable: runs already in results/runs.csv are skipped.
-# Optional filters (unset = the full matrix); they are used for the Week-2 demo and for debugging:
+# Optional filters (unset = the full matrix); they are used for partial runs and for debugging:
 #   DBMS="pg" | "maria"      ONLY_CONFIGS="none luks"      ONLY_SIZES="small"      MAX_REP=2      SMOKE=1 (tiny rehearsal)
 # Run order is random but seeded (SEED in baseline.env) -> reproducible, and free of time-drift bias.
 source "$(dirname "$0")/common.sh"; source "$T4A_ROOT/scripts/db.sh"

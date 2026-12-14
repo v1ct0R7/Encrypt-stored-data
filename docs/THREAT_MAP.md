@@ -27,14 +27,14 @@ The last row is the important lesson: *column-level encryption only changes the 
 | Query on encrypted values (indexes, range, join) | ✔ | ✔ | ✔ | ✘ (ciphertext is randomised; needs decrypt-then-compare) | functional cost of column-level encryption |
 | Key theft / weak key management | — | key file / passphrase | key file on same host in the lab | key in DB setting | NIST SP 800-53 SC-12; the main real-world weakness |
 
-## Standards (check numbers against the exact version you cite)
+## Standards
 
 | Standard | Item | Used for |
 |---|---|---|
 | CWE | 311 Missing Encryption of Sensitive Data; 312 Cleartext Storage of Sensitive Information; 313 Cleartext Storage in a File or on Disk | the weakness that all three options address, to different degrees |
-| CWE | 321 (hard-coded key), 522 (insufficiently protected credentials) | key stored next to the data |
+| CWE | 321 (hard-coded key), 522 (insufficiently protected credentials) | closest CWE entries for a key stored next to the data |
 | OWASP | Database Security Cheat Sheet; Top 10 *Cryptographic Failures* | recommendations to encrypt and to protect keys/backups |
 | NIST SP 800-53 Rev. 5 | SC-28 (protection of information at rest), SC-12 (key management), SC-13 (cryptographic protection) | control families |
 | NIST SP 800-218 SSDF | PW.9 secure settings by default; PO.5 secure environments | configuration defaults and reproducible environments |
-| CIS Benchmarks | PostgreSQL / MariaDB / Docker | data-directory permissions, backups, defaults — map by topic and cite the item number of the version you read |
+| CIS Benchmarks | PostgreSQL / MariaDB / Docker | data-directory permissions, backups, defaults (general reference; the findings were not mapped to individual items) |
 | GDPR | Art. 25, Art. 32(1)(a) | "appropriate technical measures", incl. encryption |

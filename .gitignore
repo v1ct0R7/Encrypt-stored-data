@@ -1,17 +1,20 @@
-# LaTeX build files
-*.aux
-*.log
-*.out
-*.bbl
-*.blg
-*.fls
-*.fdb_latexmk
-*.synctex.gz
-*.toc
+# LaTeX build files (the PDF of the paper is built from the sources)
+paper/**/*.aux
+paper/**/*.log
+paper/**/*.out
+paper/**/*.bbl
+paper/**/*.blg
+paper/**/*.fls
+paper/**/*.fdb_latexmk
+paper/**/*.synctex.gz
+paper/**/*.toc
 # Python
 __pycache__/
-# Throw-away synthetic secrets and rehearsal output (see lab/.gitignore)
+# Throw-away synthetic secrets created by the scripts (never commit)
 lab/secrets/
+# Rehearsal output and test fixtures are not results
 lab/results/smoke/
 lab/tests/synthetic/
+# Backups of the threat tests (they contain the canary strings) and per-run scratch
 lab/results/tmp_backup/
+lab/results/raw/*/txlogs/

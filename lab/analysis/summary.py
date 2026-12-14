@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print the numbers of results/tables/*.csv as plain readable text (for the demo / for checking the paper's tables).
+"""Print the numbers of results/tables/*.csv as plain readable text (for checking the paper's tables).
 It only REFORMATS what analyze.py already computed; it calculates nothing new.   usage: summary.py [--tables results/tables]"""
 import argparse
 from pathlib import Path
@@ -30,7 +30,7 @@ def main():
     a = ap.parse_args()
     desc, ov = read(a.tables, "descriptive.csv"), read(a.tables, "overhead.csv")
     if desc is None or ov is None:
-        raise SystemExit(f"no tables in {a.tables}: run  make analyze-demo  (or make analyze) first")
+        raise SystemExit(f"no tables in {a.tables}: run  make analyze  first")
 
     for dbms in sorted(desc.dbms.unique()):
         for size in ["small", "large"]:

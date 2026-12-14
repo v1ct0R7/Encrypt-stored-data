@@ -15,7 +15,7 @@ Statistics (per cell = DBMS x data size x read/write mix, n = repetitions per co
   * RQ3: canary experiment compared with the predictions in threat/expected.csv.
 
 Integrity: any row whose data_origin is not "real" (smoke tests, synthetic fixtures) is refused unless
---allow-synthetic is given AND the output goes outside 03_FINAL_java4; figures are then watermarked.
+--allow-synthetic is given AND the output goes outside the paper/ folder; figures are then watermarked.
 """
 import argparse
 import math
@@ -124,7 +124,7 @@ def load_runs(path, allow_synth, paper_dir):
             print(f"REFUSED: {path} contains data_origin={sorted(origins - {'real'})}. "
                   f"Only measurements from real runs may be analysed for the paper.", file=sys.stderr)
             sys.exit(3)
-        if "03_FINAL" in str(Path(paper_dir).resolve()):
+        if Path(paper_dir).resolve() == (Path(__file__).resolve().parents[2] / "paper"):
             sys.exit("REFUSED: synthetic/smoke data must not be written into the paper folder")
     df["cpu_busy"] = df.cpu_user + df.cpu_sys
     return df, origins != {"real"}

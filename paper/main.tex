@@ -1,7 +1,6 @@
 % =============================================================================================================
-% T4-A final paper (IEEE conference format, 6-8 pages).  Compile with:  latexmk -pdf main.tex   (or upload the folder to Overleaf)
-% Everything in RED is a placeholder that can only be filled AFTER the real measurements exist (Week 3).
-% Every table/figure comes from ../../lab/analysis/analyze.py -> generated/*.tex and figures/*.pdf - never type numbers by hand.
+% T4-A final paper (IEEE conference format, 8 pages).  Compile with:  latexmk -pdf main.tex   (or upload the folder to Overleaf)
+% Every table/figure comes from ../lab/analysis/analyze.py -> generated/*.tex and figures/*.pdf - no numbers are typed by hand.
 % =============================================================================================================
 \documentclass[conference]{IEEEtran}
 \usepackage{cite}
@@ -189,7 +188,7 @@ Neither layer helped against a logical backup or a privileged DBA, because the d
 Column-level encryption was the only option that changed the DBA result, but it cost 38--71\,\% of throughput on in-RAM data, protected only the column it was applied to, and lost its value as soon as the key was readable from the same database (our lab deliberately uses this weak pattern to show it); key management, not the cipher, decides its worth.
 The three layers address different threats and are therefore complementary, not alternatives.
 
-\textbf{Link to the other sub-topics of T4.} The queries in this study run over a local unencrypted connection; the TLS cost measured by sub-topic T4-B (below) is therefore not contained in our numbers, and the driver defaults it finds decide whether the connection of a stolen credential is protected at all.
+\textbf{Link to the other sub-topics of T4.} The queries in this study run over a local unencrypted connection; the TLS cost measured by sub-topic T4-B is additive to the numbers here, and the driver defaults it finds decide whether the connection of a stolen credential is protected at all.
 The keys used here (\texttt{luks.key}, the \texttt{pgcrypto} key, the MariaDB key file) are exactly the kind of secret that sub-topic T4-C looks for in code and configuration; our lab therefore never commits them.
 \textbf{Numbers from T4-B and T4-C.} The three sub-topics used different test beds, so we report their headline numbers side by side and do not add them (Appendix~\ref{app:joint}).
 T4-B~\cite{t4b} tested 15 database client components (13 independent drivers and two ORM integrations) in Python, Java, JavaScript and Go. Five of them (MariaDB Connector/J, node-postgres, mysql2, Prisma and go-sql-driver/mysql) connected without TLS by default, and all five Python drivers accepted an untrusted certificate and a wrong hostname although TLS~1.3 was negotiated (5/5 trials each for Psycopg~3 and MySQL Connector/Python, one trial each for the other three); four Python drivers also fell back to plaintext when the server offered no TLS (5/5 trials each). With explicit verification, all 39 Python observations matched the expected outcome and every Java, JavaScript and Go component rejected 5/5 untrusted certificates and, except mysql2 with an IP-literal host, 5/5 hostname mismatches. Verified TLS raised the median time to open a new connection from 25.5 to 79.5\,ms (+212\,\%) for Psycopg~3/PostgreSQL and from 15.0 to 26.5\,ms (+77\,\%) for MySQL Connector/Python, whereas the median overhead on established connections was 4--33\,\% with wide intervals (six of twelve intervals include zero). Our benchmark clients keep their connections open, so this set-up cost is not part of our throughput figures.

@@ -1,0 +1,13 @@
+% gjeneruar nga lab/analysis/analyze.py dhe përkthyer në shqip (numrat pa ndryshim, presje dhjetore)
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Sistemi & \shortstack{Disku\\ i vjedhur} & \shortstack{Backup\\ logjik} & \shortstack{Backup\\ fizik} & \shortstack{SELECT\\ nga DBA} & \shortstack{DBA +\\ çelësi\\ i ruajtur} \\
+\midrule
+PG bazë & E& E& E& E& E \\
+PG + LUKS & M& E& E& E& E \\
+PG + pgcrypto & P& P& P& P& E \\
+MariaDB bazë & E& E& E& E& -- \\
+MariaDB + LUKS & M& E& E& E& -- \\
+MariaDB native & M& E& M& E& -- \\
+\bottomrule
+\end{tabular}
